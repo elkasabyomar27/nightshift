@@ -29,7 +29,7 @@ def main() -> None:
 
     port = free_port(args.port)
     address = f"http://127.0.0.1:{port}"
-    print(f"Nightshift is running at {address}  (Ctrl+C to stop)")
+    print(f"Nightshift is running at {address}  (Ctrl+C to stop)", flush=True)
     if not args.no_browser:
         threading.Timer(1.0, webbrowser.open, [address]).start()
     uvicorn.run(create_app(), host="127.0.0.1", port=port, log_level="warning")

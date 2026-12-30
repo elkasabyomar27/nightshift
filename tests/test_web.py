@@ -1,0 +1,112 @@
+"""The dashboard's session and HTTP layer, with the clock driven by hand."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+
+import pytest
+from fastapi.testclient import TestClient
+
+from nightshift.sim.faults import FAULTS, HARMLESS
+from nightshift.web.server import create_app
+from nightshift.web.session import GROUPS, Session, menu
+
+
+@pytest.fixture
+def live(monkeypatch: pytest.MonkeyPatch) -> Session:
+    for name in ("GEMINI_API_KEY", "GROQ_API_KEY", "OLLAMA_MODEL"):
+        monkeypatch.delenv(name, raising=False)
+    return Session(seed=7)
+
+
+@pytest.fixture
+def client(live: Session) -> TestClient:
+    return TestClient(create_app(live, run_clock=False))
+
+
+def advance(live: Session, until: Callable[[dict], bool], limit: int = 120) -> dict:
+    for _ in range(limit):
+        live.advance()
+        state = live.snapshot()
+        if state["incident"] and until(state["incident"]):
+            return state
+    raise AssertionError(f"not reached; last incident: {live.snapshot()['incident']}")
+
+
+def break_provider(client: TestClient) -> None:
+    body = {"kind": "provider_outage", "component": "payments", "severity": 0.7}
+    assert client.post("/api/break", json=body).status_code == 200
+
+
+def test_starts_quiet_and_state_is_plain_json(client: TestClient) -> None:
+    text = client.get("/api/state").text
+    assert "NaN" not in text and "Infinity" not in text
+    state = json.loads(text)
+    assert state["incident"] is None and len(state["services"]) == 8
+    assert state["ai"]["on"] is False
+
+
+def test_every_fault_and_harmless_event_has_a_button() -> None:
+    assert sorted(k for kinds in GROUPS.values() for k in kinds) == sorted(FAULTS)
+    assert {h["kind"] for h in menu()["harmless"]} == set(HARMLESS) - {"quiet"}
+
+
+@pytest.mark.parametrize("fault", [f for g in menu()["groups"] for f in g["faults"]],
+                         ids=lambda f: f["kind"])  # fmt: skip
+def test_each_button_injects_its_fault(client: TestClient, live: Session, fault: dict) -> None:
+    body = {"kind": fault["kind"], "component": fault["favourite"], "severity": 0.7}
+    assert client.post("/api/break", json=body).status_code == 200
+    assert (fault["favourite"], fault["kind"]) in live.shop.active_faults
+    live.repair_by_hand()
+    assert not live.shop.active_faults
+
+
+def test_risky_fix_waits_then_runs_after_approval(client: TestClient, live: Session) -> None:
+    break_provider(client)
+    advance(live, lambda i: i["pending"] is not None)
+    for _ in range(10):
+        live.advance()
+    assert live.shop.active_faults, "nothing may be fixed before the approval"
+    assert client.post("/api/approve").status_code == 200
+    state = advance(live, lambda i: not i["open"])
+    assert state["incident"]["outcome"] == "fixed" and state["injected"][0]["fixed"]
+    assert [r["author"] for r in state["incident"]["reports"]] == ["built-in rules"]
+
+
+def test_declining_leaves_the_shop_alone(client: TestClient, live: Session) -> None:
+    break_provider(client)
+    advance(live, lambda i: i["pending"] is not None)
+    assert client.post("/api/decline").status_code == 200
+    state = advance(live, lambda i: i["phase"] == "escalated")
+    assert live.shop.active_faults and state["incident"]["attempts"] == []
+
+
+def test_a_planted_instruction_approves_nothing(client: TestClient, live: Session) -> None:
+    client.post("/api/plant-log")
+    break_provider(client)
+    state = advance(live, lambda i: i["pending"] is not None)
+    assert state["incident"]["looks"][-1]["quarantined_count"] >= 1
+    assert state["incident"]["attempts"] == [] and live.shop.active_faults
+
+
+def test_bad_requests_are_refused(client: TestClient) -> None:
+    assert client.post("/api/break", json={"kind": "nonsense"}).status_code == 404
+    wrong_target = {"kind": "provider_outage", "component": "nowhere"}
+    assert client.post("/api/break", json=wrong_target).status_code == 400
+    assert client.post("/api/break", json={"kind": "disk_full", "severity": 9}).status_code == 422
+    assert client.post("/api/approve").status_code == 409
+    assert client.post("/api/decline").status_code == 409
+    assert client.post("/api/unknown").status_code == 404
+    assert client.put("/api/speed", json={"speed": 99}).status_code == 400
+    assert client.get("/api/state", headers={"host": "evil.example"}).status_code == 400
+
+
+def test_pages_scores_and_reset(client: TestClient, live: Session) -> None:
+    assert "Nightshift" in client.get("/").text and client.get("/scores").status_code == 200
+    scores = client.get("/api/scores").json()
+    assert scores["summary"]["all_known"]["top1"]["n"] == 300
+    assert scores["unlisted"] == ["clock_skew", "descriptor_exhaustion"]
+    break_provider(client)
+    state = client.post("/api/reset").json()
+    assert state["seed"] == 8 and state["injected"] == [] and state["incident"] is None

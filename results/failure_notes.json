@@ -1,0 +1,40 @@
+{
+  "about": "Written by hand after the held-out run, from results/heldout_runs.jsonl. Nothing was changed afterwards.",
+  "notes": [
+    {
+      "title": "Network delay is mistaken for packet loss",
+      "count": "7 of 12 network delays",
+      "why": "Both make a link slow. Delays that build up gradually look mild at the first look, which is what packet loss usually looks like. Both have the same repair, so all 12 were still fixed."
+    },
+    {
+      "title": "A slow query is mistaken for a noisy neighbour",
+      "count": "6 of 12 slow queries",
+      "why": "Both leave the database busy and slow. Without a telling log line the difference is only a matter of degree. Two of the six were never fixed."
+    },
+    {
+      "title": "A mild retry storm blames the wrong service",
+      "count": "6 of 12 retry storms",
+      "why": "The extra calls are thin and several services call the same dependency. Confidence was below 50 % every time, so a person was asked first."
+    },
+    {
+      "title": "A full disk is not recognised as the second fault",
+      "count": "8 of the 11 double faults left unfixed",
+      "why": "The evidence weights were learned only from first looks, when a disk is still filling. By the second look it is full and failing, a picture the ranker never saw, so it says it does not know and hands over."
+    },
+    {
+      "title": "New kinds of fault still trigger guesses",
+      "count": "13 of 24 unknown faults",
+      "why": "It found the right service all 24 times, but in 13 runs it ran at least one useless fix unattended before handing over. Ruling out one cause makes the next look more certain than it is."
+    },
+    {
+      "title": "A short cache flush raises an alarm",
+      "count": "9 of 12 harmless cache flushes",
+      "why": "The hit ratio really does drop for about half a minute, which is as long as the detector waits. These were all of the false alarms."
+    },
+    {
+      "title": "Slow-building faults are judged too early",
+      "count": "83 % right when the fault took over 90 seconds to build, 90 % otherwise",
+      "why": "The first diagnosis is made about 40 seconds after detection, whether or not the fault has finished growing."
+    }
+  ]
+}

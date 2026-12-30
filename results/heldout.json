@@ -1,0 +1,4037 @@
+{
+ "split": "heldout",
+ "seed": 7000000,
+ "commit": "b6942b1",
+ "when": "2026-12-30 12:31",
+ "summary": {
+  "counts": {
+   "single": 252,
+   "double": 48,
+   "harmless": 96,
+   "novel": 24,
+   "total": 420
+  },
+  "single": {
+   "detected": {
+    "value": 0.9921,
+    "hits": 250,
+    "n": 252,
+    "low": 0.9715,
+    "high": 0.9978
+   },
+   "top1": {
+    "value": 0.873,
+    "hits": 220,
+    "n": 252,
+    "low": 0.8262,
+    "high": 0.9086
+   },
+   "top3": {
+    "value": 0.9762,
+    "hits": 246,
+    "n": 252,
+    "low": 0.949,
+    "high": 0.989
+   },
+   "component_top1": {
+    "value": 0.9563,
+    "hits": 241,
+    "n": 252,
+    "low": 0.9235,
+    "high": 0.9755
+   },
+   "component_top3": {
+    "value": 0.9921,
+    "hits": 250,
+    "n": 252,
+    "low": 0.9715,
+    "high": 0.9978
+   },
+   "top1_if_detected": {
+    "value": 0.88,
+    "hits": 220,
+    "n": 250,
+    "low": 0.8339,
+    "high": 0.9146
+   },
+   "detect_median_s": 30,
+   "detect_p90_s": 70,
+   "fixed": {
+    "value": 0.9683,
+    "hits": 244,
+    "n": 252,
+    "low": 0.9386,
+    "high": 0.9838
+   },
+   "fixed_unattended": {
+    "value": 0.7183,
+    "hits": 181,
+    "n": 252,
+    "low": 0.6598,
+    "high": 0.7702
+   },
+   "first_fix_right": {
+    "value": 0.9008,
+    "hits": 227,
+    "n": 252,
+    "low": 0.8577,
+    "high": 0.9319
+   },
+   "asked_approval": {
+    "value": 0.2659,
+    "hits": 67,
+    "n": 252,
+    "low": 0.2151,
+    "high": 0.3236
+   },
+   "handed_over": {
+    "value": 0.0238,
+    "hits": 6,
+    "n": 252,
+    "low": 0.011,
+    "high": 0.051
+   },
+   "false_recovery_claims": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 252,
+    "low": 0.0,
+    "high": 0.015
+   },
+   "resolve_median_s": 170
+  },
+  "double": {
+   "detected": {
+    "value": 1.0,
+    "hits": 48,
+    "n": 48,
+    "low": 0.9259,
+    "high": 1.0
+   },
+   "top1": {
+    "value": 0.9167,
+    "hits": 44,
+    "n": 48,
+    "low": 0.8045,
+    "high": 0.9671
+   },
+   "top3": {
+    "value": 0.9792,
+    "hits": 47,
+    "n": 48,
+    "low": 0.891,
+    "high": 0.9963
+   },
+   "component_top1": {
+    "value": 1.0,
+    "hits": 48,
+    "n": 48,
+    "low": 0.9259,
+    "high": 1.0
+   },
+   "component_top3": {
+    "value": 1.0,
+    "hits": 48,
+    "n": 48,
+    "low": 0.9259,
+    "high": 1.0
+   },
+   "top1_if_detected": {
+    "value": 0.9167,
+    "hits": 44,
+    "n": 48,
+    "low": 0.8045,
+    "high": 0.9671
+   },
+   "detect_median_s": 30,
+   "detect_p90_s": 40,
+   "fixed": {
+    "value": 0.7708,
+    "hits": 37,
+    "n": 48,
+    "low": 0.6346,
+    "high": 0.8669
+   },
+   "fixed_unattended": {
+    "value": 0.4375,
+    "hits": 21,
+    "n": 48,
+    "low": 0.307,
+    "high": 0.5773
+   },
+   "first_fix_right": {
+    "value": 0.9583,
+    "hits": 46,
+    "n": 48,
+    "low": 0.8602,
+    "high": 0.9885
+   },
+   "asked_approval": {
+    "value": 0.3542,
+    "hits": 17,
+    "n": 48,
+    "low": 0.2343,
+    "high": 0.4956
+   },
+   "handed_over": {
+    "value": 0.2083,
+    "hits": 10,
+    "n": 48,
+    "low": 0.1173,
+    "high": 0.3426
+   },
+   "false_recovery_claims": {
+    "value": 0.0208,
+    "hits": 1,
+    "n": 48,
+    "low": 0.0037,
+    "high": 0.109
+   },
+   "resolve_median_s": 360,
+   "both_in_top3": {
+    "value": 0.5208,
+    "hits": 25,
+    "n": 48,
+    "low": 0.3833,
+    "high": 0.6553
+   }
+  },
+  "all_known": {
+   "detected": {
+    "value": 0.9933,
+    "hits": 298,
+    "n": 300,
+    "low": 0.976,
+    "high": 0.9982
+   },
+   "top1": {
+    "value": 0.88,
+    "hits": 264,
+    "n": 300,
+    "low": 0.8383,
+    "high": 0.912
+   },
+   "top3": {
+    "value": 0.9767,
+    "hits": 293,
+    "n": 300,
+    "low": 0.9526,
+    "high": 0.9887
+   },
+   "component_top1": {
+    "value": 0.9633,
+    "hits": 289,
+    "n": 300,
+    "low": 0.9355,
+    "high": 0.9794
+   },
+   "component_top3": {
+    "value": 0.9933,
+    "hits": 298,
+    "n": 300,
+    "low": 0.976,
+    "high": 0.9982
+   },
+   "top1_if_detected": {
+    "value": 0.8859,
+    "hits": 264,
+    "n": 298,
+    "low": 0.8448,
+    "high": 0.9172
+   },
+   "detect_median_s": 30,
+   "detect_p90_s": 70,
+   "fixed": {
+    "value": 0.9367,
+    "hits": 281,
+    "n": 300,
+    "low": 0.9032,
+    "high": 0.9591
+   },
+   "fixed_unattended": {
+    "value": 0.6733,
+    "hits": 202,
+    "n": 300,
+    "low": 0.6184,
+    "high": 0.7239
+   },
+   "first_fix_right": {
+    "value": 0.91,
+    "hits": 273,
+    "n": 300,
+    "low": 0.8722,
+    "high": 0.9374
+   },
+   "asked_approval": {
+    "value": 0.28,
+    "hits": 84,
+    "n": 300,
+    "low": 0.2322,
+    "high": 0.3333
+   },
+   "handed_over": {
+    "value": 0.0533,
+    "hits": 16,
+    "n": 300,
+    "low": 0.0331,
+    "high": 0.0849
+   },
+   "false_recovery_claims": {
+    "value": 0.0033,
+    "hits": 1,
+    "n": 300,
+    "low": 0.0006,
+    "high": 0.0186
+   },
+   "resolve_median_s": 170
+  },
+  "novel": {
+   "detected": {
+    "value": 1.0,
+    "hits": 24,
+    "n": 24,
+    "low": 0.862,
+    "high": 1.0
+   },
+   "right_component": {
+    "value": 1.0,
+    "hits": 24,
+    "n": 24,
+    "low": 0.862,
+    "high": 1.0
+   },
+   "admitted_unknown": {
+    "value": 0.4167,
+    "hits": 10,
+    "n": 24,
+    "low": 0.2447,
+    "high": 0.6117
+   },
+   "acted_anyway": {
+    "value": 0.5417,
+    "hits": 13,
+    "n": 24,
+    "low": 0.3507,
+    "high": 0.7211
+   },
+   "handed_over": {
+    "value": 1.0,
+    "hits": 24,
+    "n": 24,
+    "low": 0.862,
+    "high": 1.0
+   }
+  },
+  "false_alarms": {
+   "per_day": 1.27,
+   "count": 9,
+   "days_observed": 7.1,
+   "harmless_runs_with_alarm": {
+    "value": 0.0938,
+    "hits": 9,
+    "n": 96,
+    "low": 0.0501,
+    "high": 0.1687
+   }
+  },
+  "per_kind": {
+   "memory_leak": {
+    "n": 12,
+    "detected": 12,
+    "top1": 12,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 130,
+    "mistaken_for": {}
+   },
+   "slow_query": {
+    "n": 12,
+    "detected": 12,
+    "top1": 6,
+    "top3": 10,
+    "component_top1": 12,
+    "fixed": 10,
+    "detect_median_s": 50,
+    "mistaken_for": {
+     "noisy_neighbour": 6
+    }
+   },
+   "bad_deploy": {
+    "n": 12,
+    "detected": 12,
+    "top1": 11,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 30,
+    "mistaken_for": {
+     "key_mismatch": 1
+    }
+   },
+   "slow_deploy": {
+    "n": 12,
+    "detected": 12,
+    "top1": 10,
+    "top3": 11,
+    "component_top1": 12,
+    "fixed": 11,
+    "detect_median_s": 40,
+    "mistaken_for": {
+     "noisy_neighbour": 2
+    }
+   },
+   "bad_config": {
+    "n": 12,
+    "detected": 12,
+    "top1": 12,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 30,
+    "mistaken_for": {}
+   },
+   "expired_certificate": {
+    "n": 12,
+    "detected": 12,
+    "top1": 11,
+    "top3": 12,
+    "component_top1": 11,
+    "fixed": 12,
+    "detect_median_s": 40,
+    "mistaken_for": {
+     "dns_failure": 1
+    }
+   },
+   "disk_full": {
+    "n": 12,
+    "detected": 12,
+    "top1": 12,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 50,
+    "mistaken_for": {}
+   },
+   "cache_stampede": {
+    "n": 12,
+    "detected": 12,
+    "top1": 11,
+    "top3": 12,
+    "component_top1": 11,
+    "fixed": 12,
+    "detect_median_s": 40,
+    "mistaken_for": {
+     "retry_storm": 1
+    }
+   },
+   "cache_eviction": {
+    "n": 12,
+    "detected": 12,
+    "top1": 12,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 30,
+    "mistaken_for": {}
+   },
+   "network_delay": {
+    "n": 12,
+    "detected": 12,
+    "top1": 5,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 40,
+    "mistaken_for": {
+     "packet_loss": 7
+    }
+   },
+   "packet_loss": {
+    "n": 12,
+    "detected": 11,
+    "top1": 11,
+    "top3": 11,
+    "component_top1": 11,
+    "fixed": 11,
+    "detect_median_s": 50,
+    "mistaken_for": {}
+   },
+   "retry_storm": {
+    "n": 12,
+    "detected": 12,
+    "top1": 6,
+    "top3": 12,
+    "component_top1": 6,
+    "fixed": 10,
+    "detect_median_s": 40,
+    "mistaken_for": {
+     "memory_leak": 3,
+     "unknown": 1,
+     "retry_storm": 2
+    }
+   },
+   "connection_leak": {
+    "n": 12,
+    "detected": 12,
+    "top1": 12,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 50,
+    "mistaken_for": {}
+   },
+   "noisy_neighbour": {
+    "n": 12,
+    "detected": 11,
+    "top1": 11,
+    "top3": 11,
+    "component_top1": 11,
+    "fixed": 11,
+    "detect_median_s": 50,
+    "mistaken_for": {}
+   },
+   "traffic_flood": {
+    "n": 12,
+    "detected": 12,
+    "top1": 12,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 50,
+    "mistaken_for": {}
+   },
+   "provider_outage": {
+    "n": 12,
+    "detected": 12,
+    "top1": 12,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 30,
+    "mistaken_for": {}
+   },
+   "lock_contention": {
+    "n": 12,
+    "detected": 12,
+    "top1": 9,
+    "top3": 12,
+    "component_top1": 11,
+    "fixed": 11,
+    "detect_median_s": 30,
+    "mistaken_for": {
+     "connection_leak": 1,
+     "slow_query": 2
+    }
+   },
+   "crash_loop": {
+    "n": 12,
+    "detected": 12,
+    "top1": 12,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 20,
+    "mistaken_for": {}
+   },
+   "thread_deadlock": {
+    "n": 12,
+    "detected": 12,
+    "top1": 10,
+    "top3": 11,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 30,
+    "mistaken_for": {
+     "slow_deploy": 1,
+     "connection_leak": 1
+    }
+   },
+   "dns_failure": {
+    "n": 12,
+    "detected": 12,
+    "top1": 12,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 40,
+    "mistaken_for": {}
+   },
+   "key_mismatch": {
+    "n": 12,
+    "detected": 12,
+    "top1": 11,
+    "top3": 12,
+    "component_top1": 12,
+    "fixed": 12,
+    "detect_median_s": 30,
+    "mistaken_for": {
+     "bad_deploy": 1
+    }
+   },
+   "clock_skew": {
+    "n": 12,
+    "detected": 12,
+    "top1": 0,
+    "top3": 0,
+    "component_top1": 12,
+    "fixed": 0,
+    "detect_median_s": 30,
+    "mistaken_for": {
+     "unknown": 8,
+     "bad_deploy": 2,
+     "bad_config": 1,
+     "key_mismatch": 1
+    }
+   },
+   "descriptor_exhaustion": {
+    "n": 12,
+    "detected": 12,
+    "top1": 0,
+    "top3": 0,
+    "component_top1": 12,
+    "fixed": 0,
+    "detect_median_s": 30,
+    "mistaken_for": {
+     "dns_failure": 1,
+     "bad_deploy": 6,
+     "unknown": 2,
+     "bad_config": 2,
+     "key_mismatch": 1
+    }
+   }
+  },
+  "per_harmless": {
+   "quiet": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 12,
+    "low": 0.0,
+    "high": 0.2425
+   },
+   "flash_sale": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 12,
+    "low": 0.0,
+    "high": 0.2425
+   },
+   "nightly_backup": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 12,
+    "low": 0.0,
+    "high": 0.2425
+   },
+   "brief_blip": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 12,
+    "low": 0.0,
+    "high": 0.2425
+   },
+   "harmless_deploy": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 12,
+    "low": 0.0,
+    "high": 0.2425
+   },
+   "crawler": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 12,
+    "low": 0.0,
+    "high": 0.2425
+   },
+   "report_job": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 12,
+    "low": 0.0,
+    "high": 0.2425
+   },
+   "small_cache_flush": {
+    "value": 0.75,
+    "hits": 9,
+    "n": 12,
+    "low": 0.4677,
+    "high": 0.9111
+   }
+  },
+  "calibration": [
+   {
+    "from": 0.0,
+    "to": 0.4,
+    "n": 11,
+    "said": 0.284,
+    "right": 0.182
+   },
+   {
+    "from": 0.4,
+    "to": 0.6,
+    "n": 19,
+    "said": 0.504,
+    "right": 0.263
+   },
+   {
+    "from": 0.6,
+    "to": 0.8,
+    "n": 16,
+    "said": 0.689,
+    "right": 0.625
+   },
+   {
+    "from": 0.8,
+    "to": 0.95,
+    "n": 21,
+    "said": 0.9,
+    "right": 0.762
+   },
+   {
+    "from": 0.95,
+    "to": 1.0,
+    "n": 231,
+    "said": 0.994,
+    "right": 1.0
+   }
+  ]
+ },
+ "comparison": {
+  "ranking": [
+   {
+    "name": "Nightshift",
+    "exact_top1": {
+     "value": 0.88,
+     "hits": 264,
+     "n": 300,
+     "low": 0.8383,
+     "high": 0.912
+    },
+    "component_top1": {
+     "value": 0.9633,
+     "hits": 289,
+     "n": 300,
+     "low": 0.9355,
+     "high": 0.9794
+    },
+    "component_top3": {
+     "value": 0.9933,
+     "hits": 298,
+     "n": 300,
+     "low": 0.976,
+     "high": 0.9982
+    }
+   },
+   {
+    "name": "loudest service",
+    "exact_top1": null,
+    "component_top1": {
+     "value": 0.7367,
+     "hits": 221,
+     "n": 300,
+     "low": 0.6841,
+     "high": 0.7833
+    },
+    "component_top3": {
+     "value": 0.8967,
+     "hits": 269,
+     "n": 300,
+     "low": 0.8571,
+     "high": 0.9262
+    }
+   },
+   {
+    "name": "first to alert",
+    "exact_top1": null,
+    "component_top1": {
+     "value": 0.78,
+     "hits": 234,
+     "n": 300,
+     "low": 0.7297,
+     "high": 0.8232
+    },
+    "component_top3": {
+     "value": 0.9133,
+     "hits": 274,
+     "n": 300,
+     "low": 0.876,
+     "high": 0.9402
+    }
+   },
+   {
+    "name": "deepest alerting service",
+    "exact_top1": null,
+    "component_top1": {
+     "value": 0.7767,
+     "hits": 233,
+     "n": 300,
+     "low": 0.7262,
+     "high": 0.8201
+    },
+    "component_top3": {
+     "value": 0.9033,
+     "hits": 271,
+     "n": 300,
+     "low": 0.8646,
+     "high": 0.9319
+    }
+   },
+   {
+    "name": "without graphs",
+    "exact_top1": {
+     "value": 0.8733,
+     "hits": 262,
+     "n": 300,
+     "low": 0.8309,
+     "high": 0.9063
+    },
+    "component_top1": {
+     "value": 0.95,
+     "hits": 285,
+     "n": 300,
+     "low": 0.9192,
+     "high": 0.9695
+    },
+    "component_top3": {
+     "value": 0.9867,
+     "hits": 296,
+     "n": 300,
+     "low": 0.9662,
+     "high": 0.9948
+    }
+   },
+   {
+    "name": "without logs",
+    "exact_top1": {
+     "value": 0.86,
+     "hits": 258,
+     "n": 300,
+     "low": 0.8162,
+     "high": 0.8947
+    },
+    "component_top1": {
+     "value": 0.97,
+     "hits": 291,
+     "n": 300,
+     "low": 0.944,
+     "high": 0.9841
+    },
+    "component_top3": {
+     "value": 0.9933,
+     "hits": 298,
+     "n": 300,
+     "low": 0.976,
+     "high": 0.9982
+    }
+   },
+   {
+    "name": "without traces",
+    "exact_top1": {
+     "value": 0.8267,
+     "hits": 248,
+     "n": 300,
+     "low": 0.7798,
+     "high": 0.8653
+    },
+    "component_top1": {
+     "value": 0.9533,
+     "hits": 286,
+     "n": 300,
+     "low": 0.9232,
+     "high": 0.972
+    },
+    "component_top3": {
+     "value": 0.98,
+     "hits": 294,
+     "n": 300,
+     "low": 0.9571,
+     "high": 0.9908
+    }
+   },
+   {
+    "name": "without metrics",
+    "exact_top1": {
+     "value": 0.6967,
+     "hits": 209,
+     "n": 300,
+     "low": 0.6424,
+     "high": 0.7459
+    },
+    "component_top1": {
+     "value": 0.86,
+     "hits": 258,
+     "n": 300,
+     "low": 0.8162,
+     "high": 0.8947
+    },
+    "component_top3": {
+     "value": 0.9167,
+     "hits": 275,
+     "n": 300,
+     "low": 0.8799,
+     "high": 0.9429
+    }
+   },
+   {
+    "name": "without changes",
+    "exact_top1": {
+     "value": 0.84,
+     "hits": 252,
+     "n": 300,
+     "low": 0.7943,
+     "high": 0.8771
+    },
+    "component_top1": {
+     "value": 0.9633,
+     "hits": 289,
+     "n": 300,
+     "low": 0.9355,
+     "high": 0.9794
+    },
+    "component_top3": {
+     "value": 0.9933,
+     "hits": 298,
+     "n": 300,
+     "low": 0.976,
+     "high": 0.9982
+    }
+   }
+  ],
+  "thresholds": {
+   "setting": "error>2% p95>1.5x cpu>70% x3",
+   "detected": {
+    "value": 0.9033,
+    "hits": 271,
+    "n": 300,
+    "low": 0.8646,
+    "high": 0.9319
+   },
+   "detect_median_s": 30,
+   "false_alarms_per_day": 10.29,
+   "harmless_runs_with_alarm": {
+    "value": 0.3229,
+    "hits": 31,
+    "n": 96,
+    "low": 0.2378,
+    "high": 0.4217
+   }
+  },
+  "restart_loudest_fixed": {
+   "value": 0.1233,
+   "hits": 37,
+   "n": 300,
+   "low": 0.0908,
+   "high": 0.1654
+  }
+ },
+ "failures": [
+  {
+   "scenario": "heldout-012-slow_query",
+   "group": "single",
+   "truth": [
+    [
+     "database",
+     "slow_query"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "database",
+     "noisy_neighbour",
+     0.7425
+    ],
+    [
+     "database",
+     "unknown",
+     0.2367
+    ],
+    [
+     "gateway",
+     "memory_leak",
+     0.0063
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "database",
+     true
+    ],
+    [
+     "kill_slow_query",
+     "database",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.23,
+    "ramp": 9,
+    "start_hour": 11.3,
+    "base_rps": 141,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-014-slow_query",
+   "group": "single",
+   "truth": [
+    [
+     "database",
+     "slow_query"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "database",
+     "noisy_neighbour",
+     0.7387
+    ],
+    [
+     "database",
+     "unknown",
+     0.2355
+    ],
+    [
+     "auth->cache",
+     "network_delay",
+     0.0086
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "database",
+     true
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.29,
+    "ramp": 12,
+    "start_hour": 23.0,
+    "base_rps": 135,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-015-slow_query",
+   "group": "single",
+   "truth": [
+    [
+     "database",
+     "slow_query"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "database",
+     "noisy_neighbour",
+     0.7496
+    ],
+    [
+     "database",
+     "slow_query",
+     0.236
+    ],
+    [
+     "database",
+     "unknown",
+     0.0105
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "database",
+     true
+    ],
+    [
+     "kill_slow_query",
+     "database",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.88,
+    "ramp": 1,
+    "start_hour": 16.6,
+    "base_rps": 184,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-018-slow_query",
+   "group": "single",
+   "truth": [
+    [
+     "database",
+     "slow_query"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "database",
+     "noisy_neighbour",
+     0.8275
+    ],
+    [
+     "database",
+     "unknown",
+     0.1564
+    ],
+    [
+     "database",
+     "slow_query",
+     0.0049
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "database",
+     true
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.16,
+    "ramp": 11,
+    "start_hour": 5.6,
+    "base_rps": 146,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "heldout-019-slow_query",
+   "group": "single",
+   "truth": [
+    [
+     "database",
+     "slow_query"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "database",
+     "noisy_neighbour",
+     0.6581
+    ],
+    [
+     "database",
+     "unknown",
+     0.1737
+    ],
+    [
+     "database",
+     "slow_query",
+     0.1629
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "database",
+     true
+    ],
+    [
+     "kill_slow_query",
+     "database",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.73,
+    "ramp": 13,
+    "start_hour": 15.2,
+    "base_rps": 149,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-020-slow_query",
+   "group": "single",
+   "truth": [
+    [
+     "database",
+     "slow_query"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "database",
+     "noisy_neighbour",
+     0.5457
+    ],
+    [
+     "database",
+     "slow_query",
+     0.4502
+    ],
+    [
+     "database",
+     "unknown",
+     0.0023
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "database",
+     true
+    ],
+    [
+     "kill_slow_query",
+     "database",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.57,
+    "ramp": 14,
+    "start_hour": 23.9,
+    "base_rps": 145,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-029-bad_deploy",
+   "group": "single",
+   "truth": [
+    [
+     "auth",
+     "bad_deploy"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "key_mismatch",
+     0.4739
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.2959
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.216
+    ]
+   ],
+   "actions": [
+    [
+     "sync_signing_keys",
+     "auth",
+     true
+    ],
+    [
+     "rollback_deploy",
+     "auth",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.43,
+    "ramp": 4,
+    "start_hour": 18.7,
+    "base_rps": 159,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "heldout-041-slow_deploy",
+   "group": "single",
+   "truth": [
+    [
+     "catalog",
+     "slow_deploy"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "noisy_neighbour",
+     0.5033
+    ],
+    [
+     "catalog",
+     "slow_deploy",
+     0.3156
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.1239
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "catalog",
+     true
+    ],
+    [
+     "rollback_deploy",
+     "catalog",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.03,
+    "ramp": 3,
+    "start_hour": 9.7,
+    "base_rps": 159,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-047-slow_deploy",
+   "group": "single",
+   "truth": [
+    [
+     "catalog",
+     "slow_deploy"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "noisy_neighbour",
+     0.3795
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.3539
+    ],
+    [
+     "catalog",
+     "thread_deadlock",
+     0.1999
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "catalog",
+     true
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.46,
+    "ramp": 2,
+    "start_hour": 14.6,
+    "base_rps": 270,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-061-expired_certificate",
+   "group": "single",
+   "truth": [
+    [
+     "catalog",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "dns_failure",
+     0.9419
+    ],
+    [
+     "gateway->catalog",
+     "packet_loss",
+     0.0545
+    ],
+    [
+     "catalog",
+     "expired_certificate",
+     0.0013
+    ]
+   ],
+   "actions": [
+    [
+     "flush_dns",
+     "gateway",
+     false
+    ],
+    [
+     "renew_certificate",
+     "catalog",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.18,
+    "ramp": 14,
+    "start_hour": 8.7,
+    "base_rps": 226,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "heldout-085-cache_stampede",
+   "group": "single",
+   "truth": [
+    [
+     "cache",
+     "cache_stampede"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "retry_storm",
+     0.6332
+    ],
+    [
+     "cache",
+     "cache_stampede",
+     0.1597
+    ],
+    [
+     "database",
+     "noisy_neighbour",
+     0.0958
+    ]
+   ],
+   "actions": [
+    [
+     "enable_circuit_breaker",
+     "auth",
+     false
+    ],
+    [
+     "replace_instances",
+     "database",
+     true
+    ],
+    [
+     "warm_cache",
+     "cache",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.84,
+    "ramp": 1,
+    "start_hour": 16.0,
+    "base_rps": 257,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-108-network_delay",
+   "group": "single",
+   "truth": [
+    [
+     "cart->database",
+     "network_delay"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart->database",
+     "packet_loss",
+     0.5169
+    ],
+    [
+     "cart->database",
+     "network_delay",
+     0.4831
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0
+    ]
+   ],
+   "actions": [
+    [
+     "reroute_link",
+     "cart->database",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.8,
+    "ramp": 12,
+    "start_hour": 13.8,
+    "base_rps": 156,
+    "quiet_logs": "orders"
+   }
+  },
+  {
+   "scenario": "heldout-109-network_delay",
+   "group": "single",
+   "truth": [
+    [
+     "gateway->catalog",
+     "network_delay"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway->catalog",
+     "packet_loss",
+     0.5169
+    ],
+    [
+     "gateway->catalog",
+     "network_delay",
+     0.4831
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0
+    ]
+   ],
+   "actions": [
+    [
+     "reroute_link",
+     "gateway->catalog",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.17,
+    "ramp": 6,
+    "start_hour": 21.1,
+    "base_rps": 151,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-110-network_delay",
+   "group": "single",
+   "truth": [
+    [
+     "auth->cache",
+     "network_delay"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth->cache",
+     "packet_loss",
+     0.5167
+    ],
+    [
+     "auth->cache",
+     "network_delay",
+     0.4829
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0003
+    ]
+   ],
+   "actions": [
+    [
+     "reroute_link",
+     "auth->cache",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.5,
+    "ramp": 11,
+    "start_hour": 18.5,
+    "base_rps": 157,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-111-network_delay",
+   "group": "single",
+   "truth": [
+    [
+     "gateway->cart",
+     "network_delay"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway->cart",
+     "packet_loss",
+     0.5169
+    ],
+    [
+     "gateway->cart",
+     "network_delay",
+     0.4831
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0
+    ]
+   ],
+   "actions": [
+    [
+     "reroute_link",
+     "gateway->cart",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.05,
+    "ramp": 12,
+    "start_hour": 1.5,
+    "base_rps": 234,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-112-network_delay",
+   "group": "single",
+   "truth": [
+    [
+     "cart->database",
+     "network_delay"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart->database",
+     "packet_loss",
+     0.5169
+    ],
+    [
+     "cart->database",
+     "network_delay",
+     0.4831
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0
+    ]
+   ],
+   "actions": [
+    [
+     "reroute_link",
+     "cart->database",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.01,
+    "ramp": 5,
+    "start_hour": 5.4,
+    "base_rps": 204,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-115-network_delay",
+   "group": "single",
+   "truth": [
+    [
+     "gateway->auth",
+     "network_delay"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway->auth",
+     "packet_loss",
+     0.5169
+    ],
+    [
+     "gateway->auth",
+     "network_delay",
+     0.4831
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0001
+    ]
+   ],
+   "actions": [
+    [
+     "reroute_link",
+     "gateway->auth",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.42,
+    "ramp": 9,
+    "start_hour": 22.6,
+    "base_rps": 252,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-119-network_delay",
+   "group": "single",
+   "truth": [
+    [
+     "orders->cart",
+     "network_delay"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders->cart",
+     "packet_loss",
+     0.5169
+    ],
+    [
+     "orders->cart",
+     "network_delay",
+     0.4831
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0
+    ]
+   ],
+   "actions": [
+    [
+     "reroute_link",
+     "orders->cart",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.32,
+    "ramp": 11,
+    "start_hour": 17.1,
+    "base_rps": 226,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-126-packet_loss",
+   "group": "single",
+   "truth": [
+    [
+     "gateway->cart",
+     "packet_loss"
+    ]
+   ],
+   "detected": false,
+   "guess": [],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.02,
+    "ramp": 12,
+    "start_hour": 15.3,
+    "base_rps": 201,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-133-retry_storm",
+   "group": "single",
+   "truth": [
+    [
+     "auth",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "memory_leak",
+     0.1756
+    ],
+    [
+     "auth",
+     "retry_storm",
+     0.1082
+    ],
+    [
+     "catalog",
+     "retry_storm",
+     0.1082
+    ]
+   ],
+   "actions": [
+    [
+     "restart_service",
+     "gateway",
+     true
+    ],
+    [
+     "enable_circuit_breaker",
+     "auth",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.22,
+    "ramp": 7,
+    "start_hour": 14.7,
+    "base_rps": 209,
+    "quiet_logs": "gateway"
+   }
+  },
+  {
+   "scenario": "heldout-134-retry_storm",
+   "group": "single",
+   "truth": [
+    [
+     "gateway",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "database",
+     "unknown",
+     0.4578
+    ],
+    [
+     "database",
+     "noisy_neighbour",
+     0.1756
+    ],
+    [
+     "gateway",
+     "retry_storm",
+     0.1731
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.78,
+    "ramp": 5,
+    "start_hour": 3.2,
+    "base_rps": 163,
+    "quiet_logs": "orders,payments"
+   }
+  },
+  {
+   "scenario": "heldout-136-retry_storm",
+   "group": "single",
+   "truth": [
+    [
+     "auth",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "retry_storm",
+     0.3473
+    ],
+    [
+     "auth",
+     "retry_storm",
+     0.1245
+    ],
+    [
+     "cart",
+     "retry_storm",
+     0.1245
+    ]
+   ],
+   "actions": [
+    [
+     "enable_circuit_breaker",
+     "catalog",
+     true
+    ],
+    [
+     "enable_circuit_breaker",
+     "auth",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.14,
+    "ramp": 6,
+    "start_hour": 21.6,
+    "base_rps": 259,
+    "quiet_logs": "catalog"
+   }
+  },
+  {
+   "scenario": "heldout-137-retry_storm",
+   "group": "single",
+   "truth": [
+    [
+     "auth",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "memory_leak",
+     0.1823
+    ],
+    [
+     "auth",
+     "retry_storm",
+     0.1216
+    ],
+    [
+     "catalog",
+     "retry_storm",
+     0.1216
+    ]
+   ],
+   "actions": [
+    [
+     "restart_service",
+     "gateway",
+     true
+    ],
+    [
+     "raise_cache_memory",
+     "cache",
+     true
+    ],
+    [
+     "enable_circuit_breaker",
+     "catalog",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.14,
+    "ramp": 10,
+    "start_hour": 21.6,
+    "base_rps": 237,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-142-retry_storm",
+   "group": "single",
+   "truth": [
+    [
+     "auth",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "memory_leak",
+     0.1624
+    ],
+    [
+     "auth",
+     "retry_storm",
+     0.1083
+    ],
+    [
+     "catalog",
+     "retry_storm",
+     0.1083
+    ]
+   ],
+   "actions": [
+    [
+     "restart_service",
+     "gateway",
+     true
+    ],
+    [
+     "enable_circuit_breaker",
+     "auth",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.43,
+    "ramp": 11,
+    "start_hour": 5.8,
+    "base_rps": 278,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-143-retry_storm",
+   "group": "single",
+   "truth": [
+    [
+     "auth",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "retry_storm",
+     0.2155
+    ],
+    [
+     "gateway",
+     "memory_leak",
+     0.1453
+    ],
+    [
+     "auth",
+     "retry_storm",
+     0.0969
+    ]
+   ],
+   "actions": [
+    [
+     "enable_circuit_breaker",
+     "catalog",
+     true
+    ],
+    [
+     "restart_service",
+     "gateway",
+     true
+    ],
+    [
+     "enable_circuit_breaker",
+     "auth",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 1.0,
+    "ramp": 9,
+    "start_hour": 22.6,
+    "base_rps": 205,
+    "quiet_logs": "cache"
+   }
+  },
+  {
+   "scenario": "heldout-164-noisy_neighbour",
+   "group": "single",
+   "truth": [
+    [
+     "orders",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": false,
+   "guess": [],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.18,
+    "ramp": 4,
+    "start_hour": 4.3,
+    "base_rps": 200,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "heldout-193-lock_contention",
+   "group": "single",
+   "truth": [
+    [
+     "database",
+     "lock_contention"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "connection_leak",
+     0.8983
+    ],
+    [
+     "database",
+     "lock_contention",
+     0.0774
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0101
+    ]
+   ],
+   "actions": [
+    [
+     "recycle_connections",
+     "auth",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.87,
+    "ramp": 1,
+    "start_hour": 10.3,
+    "base_rps": 178,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "heldout-202-lock_contention",
+   "group": "single",
+   "truth": [
+    [
+     "database",
+     "lock_contention"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "database",
+     "slow_query",
+     0.3486
+    ],
+    [
+     "database",
+     "lock_contention",
+     0.299
+    ],
+    [
+     "database",
+     "unknown",
+     0.2219
+    ]
+   ],
+   "actions": [
+    [
+     "kill_slow_query",
+     "database",
+     true
+    ],
+    [
+     "kill_blocking_transaction",
+     "database",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.51,
+    "ramp": 11,
+    "start_hour": 23.6,
+    "base_rps": 171,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-203-lock_contention",
+   "group": "single",
+   "truth": [
+    [
+     "database",
+     "lock_contention"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "database",
+     "slow_query",
+     0.3491
+    ],
+    [
+     "database",
+     "lock_contention",
+     0.2995
+    ],
+    [
+     "database",
+     "unknown",
+     0.2223
+    ]
+   ],
+   "actions": [
+    [
+     "kill_slow_query",
+     "database",
+     true
+    ],
+    [
+     "kill_blocking_transaction",
+     "database",
+     true
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.0,
+    "ramp": 11,
+    "start_hour": 15.6,
+    "base_rps": 214,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-217-thread_deadlock",
+   "group": "single",
+   "truth": [
+    [
+     "auth",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "slow_deploy",
+     0.6767
+    ],
+    [
+     "auth",
+     "thread_deadlock",
+     0.1499
+    ],
+    [
+     "auth",
+     "connection_leak",
+     0.0765
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "auth",
+     false
+    ],
+    [
+     "restart_service",
+     "auth",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.91,
+    "ramp": 13,
+    "start_hour": 4.1,
+    "base_rps": 189,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-222-thread_deadlock",
+   "group": "single",
+   "truth": [
+    [
+     "gateway",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "connection_leak",
+     0.9127
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0402
+    ],
+    [
+     "gateway",
+     "noisy_neighbour",
+     0.0246
+    ]
+   ],
+   "actions": [
+    [
+     "recycle_connections",
+     "gateway",
+     false
+    ],
+    [
+     "restart_service",
+     "gateway",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.59,
+    "ramp": 11,
+    "start_hour": 2.1,
+    "base_rps": 177,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-245-key_mismatch",
+   "group": "single",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "bad_deploy",
+     0.5835
+    ],
+    [
+     "auth",
+     "key_mismatch",
+     0.4132
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0031
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "auth",
+     true
+    ],
+    [
+     "sync_signing_keys",
+     "auth",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.06,
+    "ramp": 5,
+    "start_hour": 6.7,
+    "base_rps": 206,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-252-double",
+   "group": "double",
+   "truth": [
+    [
+     "cart",
+     "expired_certificate"
+    ],
+    [
+     "database",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "expired_certificate",
+     1.0
+    ],
+    [
+     "database",
+     "disk_full",
+     0.0
+    ],
+    [
+     "orders",
+     "dns_failure",
+     0.0
+    ]
+   ],
+   "actions": [
+    [
+     "renew_certificate",
+     "cart",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.23,
+    "ramp": 9,
+    "start_hour": 14.9,
+    "base_rps": 141,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "heldout-258-double",
+   "group": "double",
+   "truth": [
+    [
+     "catalog",
+     "crash_loop"
+    ],
+    [
+     "orders",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "crash_loop",
+     1.0
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.0
+    ],
+    [
+     "orders",
+     "disk_full",
+     0.0
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "catalog",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.37,
+    "ramp": 5,
+    "start_hour": 18.5,
+    "base_rps": 157,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "heldout-259-double",
+   "group": "double",
+   "truth": [
+    [
+     "payments",
+     "disk_full"
+    ],
+    [
+     "catalog",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "expired_certificate",
+     1.0
+    ],
+    [
+     "payments",
+     "disk_full",
+     0.0
+    ],
+    [
+     "gateway",
+     "dns_failure",
+     0.0
+    ]
+   ],
+   "actions": [
+    [
+     "renew_certificate",
+     "catalog",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.48,
+    "ramp": 6,
+    "start_hour": 20.2,
+    "base_rps": 244,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-263-double",
+   "group": "double",
+   "truth": [
+    [
+     "orders",
+     "disk_full"
+    ],
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "provider_outage",
+     0.9905
+    ],
+    [
+     "payments",
+     "unknown",
+     0.0082
+    ],
+    [
+     "payments",
+     "dns_failure",
+     0.0011
+    ]
+   ],
+   "actions": [
+    [
+     "switch_provider",
+     "payments",
+     true
+    ],
+    [
+     "revert_config",
+     "orders",
+     true
+    ],
+    [
+     "rollback_deploy",
+     "orders",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.01,
+    "ramp": 10,
+    "start_hour": 15.6,
+    "base_rps": 252,
+    "quiet_logs": "catalog,cache"
+   }
+  },
+  {
+   "scenario": "heldout-267-double",
+   "group": "double",
+   "truth": [
+    [
+     "database",
+     "disk_full"
+    ],
+    [
+     "catalog",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "crash_loop",
+     1.0
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.0
+    ],
+    [
+     "database",
+     "disk_full",
+     0.0
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "catalog",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.34,
+    "ramp": 10,
+    "start_hour": 17.3,
+    "base_rps": 215,
+    "quiet_logs": "gateway"
+   }
+  },
+  {
+   "scenario": "heldout-268-double",
+   "group": "double",
+   "truth": [
+    [
+     "cart",
+     "noisy_neighbour"
+    ],
+    [
+     "payments",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "noisy_neighbour",
+     0.9589
+    ],
+    [
+     "payments",
+     "disk_full",
+     0.0366
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0021
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "cart",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.16,
+    "ramp": 5,
+    "start_hour": 3.8,
+    "base_rps": 163,
+    "quiet_logs": "cache"
+   }
+  },
+  {
+   "scenario": "heldout-273-double",
+   "group": "double",
+   "truth": [
+    [
+     "cart",
+     "thread_deadlock"
+    ],
+    [
+     "gateway",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.2847
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.244
+    ],
+    [
+     "cart",
+     "noisy_neighbour",
+     0.1889
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.36,
+    "ramp": 13,
+    "start_hour": 12.0,
+    "base_rps": 201,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-280-double",
+   "group": "double",
+   "truth": [
+    [
+     "database",
+     "lock_contention"
+    ],
+    [
+     "database",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "database",
+     "unknown",
+     0.8681
+    ],
+    [
+     "database",
+     "lock_contention",
+     0.0558
+    ],
+    [
+     "database",
+     "noisy_neighbour",
+     0.0418
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.16,
+    "ramp": 6,
+    "start_hour": 10.6,
+    "base_rps": 153,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-283-double",
+   "group": "double",
+   "truth": [
+    [
+     "gateway",
+     "bad_deploy"
+    ],
+    [
+     "auth->database",
+     "network_delay"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth->database",
+     "packet_loss",
+     0.4237
+    ],
+    [
+     "auth->database",
+     "network_delay",
+     0.396
+    ],
+    [
+     "gateway",
+     "bad_deploy",
+     0.1802
+    ]
+   ],
+   "actions": [
+    [
+     "reroute_link",
+     "auth->database",
+     true
+    ],
+    [
+     "rollback_deploy",
+     "gateway",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.1,
+    "ramp": 2,
+    "start_hour": 2.5,
+    "base_rps": 264,
+    "quiet_logs": "cart,orders"
+   }
+  },
+  {
+   "scenario": "heldout-285-double",
+   "group": "double",
+   "truth": [
+    [
+     "database",
+     "disk_full"
+    ],
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "key_mismatch",
+     0.9762
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.0155
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0081
+    ]
+   ],
+   "actions": [
+    [
+     "sync_signing_keys",
+     "auth",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.12,
+    "ramp": 14,
+    "start_hour": 19.9,
+    "base_rps": 205,
+    "quiet_logs": "catalog"
+   }
+  },
+  {
+   "scenario": "heldout-286-double",
+   "group": "double",
+   "truth": [
+    [
+     "catalog->cache",
+     "packet_loss"
+    ],
+    [
+     "catalog",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog->cache",
+     "packet_loss",
+     0.9998
+    ],
+    [
+     "catalog->cache",
+     "network_delay",
+     0.0002
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.0
+    ]
+   ],
+   "actions": [
+    [
+     "reroute_link",
+     "catalog->cache",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.03,
+    "ramp": 14,
+    "start_hour": 4.5,
+    "base_rps": 193,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-288-double",
+   "group": "double",
+   "truth": [
+    [
+     "catalog",
+     "bad_config"
+    ],
+    [
+     "database",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "bad_config",
+     0.9994
+    ],
+    [
+     "catalog",
+     "bad_deploy",
+     0.0005
+    ],
+    [
+     "database",
+     "disk_full",
+     0.0001
+    ]
+   ],
+   "actions": [
+    [
+     "revert_config",
+     "catalog",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.93,
+    "ramp": 10,
+    "start_hour": 21.7,
+    "base_rps": 241,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-297-double",
+   "group": "double",
+   "truth": [
+    [
+     "cart",
+     "thread_deadlock"
+    ],
+    [
+     "catalog",
+     "bad_deploy"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "noisy_neighbour",
+     0.4153
+    ],
+    [
+     "cart",
+     "thread_deadlock",
+     0.2134
+    ],
+    [
+     "cart",
+     "connection_leak",
+     0.2029
+    ]
+   ],
+   "actions": [
+    [
+     "replace_instances",
+     "cart",
+     true
+    ],
+    [
+     "rollback_deploy",
+     "catalog",
+     false
+    ]
+   ],
+   "fixed": true,
+   "settings": {
+    "severity": 0.51,
+    "ramp": 14,
+    "start_hour": 10.5,
+    "base_rps": 275,
+    "quiet_logs": "orders"
+   }
+  },
+  {
+   "scenario": "heldout-396-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9348
+    ],
+    [
+     "catalog",
+     "bad_deploy",
+     0.0427
+    ],
+    [
+     "catalog",
+     "bad_config",
+     0.0222
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.58,
+    "ramp": 13,
+    "start_hour": 7.2,
+    "base_rps": 137,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-397-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "bad_deploy",
+     0.5596
+    ],
+    [
+     "orders",
+     "unknown",
+     0.2123
+    ],
+    [
+     "orders",
+     "dns_failure",
+     0.1637
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "orders",
+     true
+    ],
+    [
+     "revert_config",
+     "orders",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.35,
+    "ramp": 7,
+    "start_hour": 22.4,
+    "base_rps": 178,
+    "quiet_logs": "database"
+   }
+  },
+  {
+   "scenario": "heldout-398-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9348
+    ],
+    [
+     "cart",
+     "bad_deploy",
+     0.0427
+    ],
+    [
+     "cart",
+     "bad_config",
+     0.0222
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.38,
+    "ramp": 13,
+    "start_hour": 8.8,
+    "base_rps": 245,
+    "quiet_logs": "orders"
+   }
+  },
+  {
+   "scenario": "heldout-399-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "bad_config",
+     0.9305
+    ],
+    [
+     "cart",
+     "unknown",
+     0.068
+    ],
+    [
+     "cart",
+     "bad_deploy",
+     0.0015
+    ]
+   ],
+   "actions": [
+    [
+     "revert_config",
+     "cart",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.19,
+    "ramp": 10,
+    "start_hour": 23.2,
+    "base_rps": 253,
+    "quiet_logs": "database"
+   }
+  },
+  {
+   "scenario": "heldout-400-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "bad_deploy",
+     0.5591
+    ],
+    [
+     "orders",
+     "unknown",
+     0.2122
+    ],
+    [
+     "orders",
+     "dns_failure",
+     0.1636
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "orders",
+     true
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.09,
+    "ramp": 8,
+    "start_hour": 9.2,
+    "base_rps": 214,
+    "quiet_logs": "auth,payments"
+   }
+  },
+  {
+   "scenario": "heldout-401-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.8398
+    ],
+    [
+     "catalog",
+     "bad_config",
+     0.0992
+    ],
+    [
+     "catalog",
+     "bad_deploy",
+     0.0606
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.62,
+    "ramp": 1,
+    "start_hour": 19.6,
+    "base_rps": 130,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-402-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9656
+    ],
+    [
+     "payments",
+     "dns_failure",
+     0.0318
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0015
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.01,
+    "ramp": 13,
+    "start_hour": 12.4,
+    "base_rps": 172,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-403-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9348
+    ],
+    [
+     "catalog",
+     "bad_deploy",
+     0.0427
+    ],
+    [
+     "catalog",
+     "bad_config",
+     0.0222
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.71,
+    "ramp": 13,
+    "start_hour": 19.9,
+    "base_rps": 267,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-404-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "key_mismatch",
+     0.5439
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.2501
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.1927
+    ]
+   ],
+   "actions": [
+    [
+     "sync_signing_keys",
+     "auth",
+     true
+    ],
+    [
+     "revert_config",
+     "auth",
+     false
+    ],
+    [
+     "rollback_deploy",
+     "auth",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.74,
+    "ramp": 6,
+    "start_hour": 6.1,
+    "base_rps": 148,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-405-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.939
+    ],
+    [
+     "orders",
+     "bad_config",
+     0.0318
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.0288
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.98,
+    "ramp": 10,
+    "start_hour": 20.8,
+    "base_rps": 247,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-406-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.906
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0616
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0317
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.66,
+    "ramp": 10,
+    "start_hour": 19.3,
+    "base_rps": 261,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-407-clock_skew",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "clock_skew"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9816
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.0136
+    ],
+    [
+     "orders",
+     "dns_failure",
+     0.0043
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.45,
+    "ramp": 9,
+    "start_hour": 14.4,
+    "base_rps": 181,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-408-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "dns_failure",
+     0.5674
+    ],
+    [
+     "orders",
+     "unknown",
+     0.1481
+    ],
+    [
+     "orders->cart",
+     "network_delay",
+     0.0365
+    ]
+   ],
+   "actions": [
+    [
+     "flush_dns",
+     "orders",
+     true
+    ],
+    [
+     "revert_config",
+     "orders",
+     true
+    ],
+    [
+     "rollback_deploy",
+     "orders",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.14,
+    "ramp": 12,
+    "start_hour": 4.3,
+    "base_rps": 148,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-409-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "bad_deploy",
+     0.599
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.2933
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.076
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "gateway",
+     true
+    ],
+    [
+     "revert_config",
+     "gateway",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.01,
+    "ramp": 4,
+    "start_hour": 9.1,
+    "base_rps": 135,
+    "quiet_logs": "gateway"
+   }
+  },
+  {
+   "scenario": "heldout-410-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9916
+    ],
+    [
+     "orders",
+     "retry_storm",
+     0.0048
+    ],
+    [
+     "payments",
+     "unknown",
+     0.001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.79,
+    "ramp": 11,
+    "start_hour": 12.5,
+    "base_rps": 211,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-411-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "bad_config",
+     0.4729
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.452
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0689
+    ]
+   ],
+   "actions": [
+    [
+     "revert_config",
+     "orders",
+     true
+    ],
+    [
+     "rollback_deploy",
+     "orders",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.68,
+    "ramp": 4,
+    "start_hour": 16.4,
+    "base_rps": 166,
+    "quiet_logs": "orders"
+   }
+  },
+  {
+   "scenario": "heldout-412-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "key_mismatch",
+     0.5437
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.25
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.1926
+    ]
+   ],
+   "actions": [
+    [
+     "sync_signing_keys",
+     "auth",
+     true
+    ],
+    [
+     "revert_config",
+     "auth",
+     false
+    ],
+    [
+     "rollback_deploy",
+     "auth",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.93,
+    "ramp": 11,
+    "start_hour": 14.4,
+    "base_rps": 135,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "heldout-413-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9458
+    ],
+    [
+     "gateway",
+     "bad_deploy",
+     0.0348
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.018
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.96,
+    "ramp": 10,
+    "start_hour": 4.4,
+    "base_rps": 191,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "heldout-414-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "bad_deploy",
+     0.6221
+    ],
+    [
+     "orders",
+     "bad_config",
+     0.3062
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0636
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "orders",
+     false
+    ],
+    [
+     "revert_config",
+     "orders",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.51,
+    "ramp": 1,
+    "start_hour": 4.8,
+    "base_rps": 218,
+    "quiet_logs": "orders"
+   }
+  },
+  {
+   "scenario": "heldout-415-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "bad_deploy",
+     0.5842
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.3019
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0837
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "gateway",
+     true
+    ],
+    [
+     "revert_config",
+     "gateway",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.23,
+    "ramp": 9,
+    "start_hour": 4.5,
+    "base_rps": 137,
+    "quiet_logs": "orders"
+   }
+  },
+  {
+   "scenario": "heldout-416-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "bad_deploy",
+     0.5077
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.2638
+    ],
+    [
+     "auth",
+     "unknown",
+     0.1732
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "auth",
+     true
+    ],
+    [
+     "revert_config",
+     "auth",
+     false
+    ],
+    [
+     "sync_signing_keys",
+     "auth",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.14,
+    "ramp": 14,
+    "start_hour": 0.9,
+    "base_rps": 168,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-417-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "bad_deploy",
+     0.5795
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.301
+    ],
+    [
+     "auth",
+     "unknown",
+     0.067
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "auth",
+     true
+    ],
+    [
+     "revert_config",
+     "auth",
+     false
+    ],
+    [
+     "sync_signing_keys",
+     "auth",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.36,
+    "ramp": 1,
+    "start_hour": 20.3,
+    "base_rps": 142,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-418-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "bad_deploy",
+     0.5601
+    ],
+    [
+     "orders",
+     "unknown",
+     0.2125
+    ],
+    [
+     "orders",
+     "dns_failure",
+     0.1639
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "orders",
+     true
+    ],
+    [
+     "revert_config",
+     "orders",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.06,
+    "ramp": 4,
+    "start_hour": 8.8,
+    "base_rps": 178,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "heldout-419-descriptor_exhaustion",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "bad_config",
+     0.6027
+    ],
+    [
+     "catalog",
+     "bad_deploy",
+     0.3681
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.0269
+    ]
+   ],
+   "actions": [
+    [
+     "revert_config",
+     "catalog",
+     false
+    ],
+    [
+     "rollback_deploy",
+     "catalog",
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.5,
+    "ramp": 4,
+    "start_hour": 0.4,
+    "base_rps": 192,
+    "quiet_logs": "cache"
+   }
+  }
+ ]
+}

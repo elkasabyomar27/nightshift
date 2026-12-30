@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import socket
 import threading
+import time
 import webbrowser
 
 import uvicorn
@@ -19,6 +20,16 @@ def free_port(wanted: int) -> int:
     raise SystemExit("No free port found; pass --port")
 
 
+def open_when_ready(address: str, port: int) -> None:
+    """Open the browser once the server answers, so a slow start never shows an error page."""
+    for _ in range(300):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+            if probe.connect_ex(("127.0.0.1", port)) == 0:
+                webbrowser.open(address)
+                return
+        time.sleep(0.2)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="nightshift", description=__doc__)
     parser.add_argument("--port", type=int, default=8321)
@@ -31,7 +42,7 @@ def main() -> None:
     address = f"http://127.0.0.1:{port}"
     print(f"Nightshift is running at {address}  (Ctrl+C to stop)", flush=True)
     if not args.no_browser:
-        threading.Timer(1.0, webbrowser.open, [address]).start()
+        threading.Thread(target=open_when_ready, args=(address, port), daemon=True).start()
     uvicorn.run(create_app(), host="127.0.0.1", port=port, log_level="warning")
 
 

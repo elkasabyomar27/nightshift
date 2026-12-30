@@ -66,7 +66,11 @@ class Injected:
     kind: str
     component: str
     tick: int
-    fixed: bool = False
+    fixed_at: int | None = None
+
+    @property
+    def fixed(self) -> bool:
+        return self.fixed_at is not None
 
 
 @dataclass
@@ -121,7 +125,8 @@ class Session:
             self.responder.observe(self.shop.step())
             active = set(self.shop.active_faults)
             for fault in self.injected:
-                fault.fixed = fault.fixed or (fault.component, fault.kind) not in active
+                if not fault.fixed and (fault.component, fault.kind) not in active:
+                    fault.fixed_at = self.shop.tick
             self._write_up()
             self._forget_old()
 
@@ -281,6 +286,7 @@ class Session:
             "opened": self.clock.label(incident.opened),
             "seconds": (end - incident.opened) * TICK_SECONDS,
             "services": list(incident.services),
+            "truth": [self._injected(f) for f in self._active_during(incident, end)],
             "steps": [
                 {"at": self.clock.label(s.tick), "phase": s.phase.value, "title": s.title,
                  "detail": s.detail, "author": s.author}
@@ -297,8 +303,15 @@ class Session:
             if page.opinion
             else None,
             "thinking": bool(page.asked_opinion and not page.opinion),
-            "reports": [asdict(r) for r in (page.model, page.built_in) if r],
+            "reports": [asdict(r) for r in _reports(page)],
         }  # fmt: skip
+
+    def _active_during(self, incident: Incident, end: int) -> list[Injected]:
+        """The faults that were really there. For the page only; the responder never gets this."""
+        return [
+            f for f in self.injected
+            if f.tick <= end and (f.fixed_at is None or f.fixed_at >= incident.opened)
+        ]  # fmt: skip
 
     def _diagnosis(self, diagnosis: Diagnosis) -> dict[str, Any]:
         history = self.responder.history
@@ -332,6 +345,13 @@ class Session:
 
     def _name(self, hypothesis: Hypothesis | None) -> str:
         return f"{title(hypothesis.cause)} on {hypothesis.component}" if hypothesis else ""
+
+
+def _reports(page: Written) -> list[Report]:
+    """The model's report first. If the model failed, one built-in report that says so."""
+    if page.model and page.model.author != "AI model":
+        return [page.model]
+    return [r for r in (page.model, page.built_in) if r]
 
 
 def _top(incident: Incident) -> Hypothesis | None:

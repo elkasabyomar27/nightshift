@@ -72,7 +72,7 @@ function compare(state) {
   const names = [...new Set(best.map((b) => `${b.cause} on ${b.component}`))];
   return h("div", { class: "compare" },
     h("div", {}, h("h4", {}, "What you broke (hidden from Nightshift)"),
-      state.injected.length ? state.injected.slice(-3).map((i) => h("p", {}, h("strong", {}, `${i.title} on ${i.component}`), i.fixed ? ", repaired" : ", still broken"))
+      state.incident.truth.length ? state.incident.truth.map((i) => h("p", {}, h("strong", {}, `${i.title} on ${i.component}`), i.fixed ? ", repaired" : ", still broken"))
         : h("p", {}, "Nothing. This was a false alarm.")),
     h("div", {}, h("h4", {}, "What Nightshift concluded"),
       names.length ? names.map((n) => h("p", {}, h("strong", {}, n))) : h("p", {}, "It cleared before a diagnosis was made.")));
@@ -123,7 +123,7 @@ function report(it, redraw) {
   return [h("h2", {}, "Incident report"),
     it.reports.length > 1 && h("div", { class: "segmented report-tabs", role: "group", "aria-label": "Report author" },
       it.reports.map((r) => h("button", { "aria-pressed": String(r === chosen), onclick: () => { shownReport = r.author; redraw(); } }, r.author))),
-    h("p", { class: "hint" }, `Written by: ${chosen.author}${chosen.author === "built-in rules" ? ", from a template" : ""}. ${chosen.note}`),
+    h("p", { class: "hint" }, chosen.author === "AI model" ? `Written by: AI model. ${chosen.note.replace("Written by ", "Model: ")}.` : `Written by: built-in rules, from a template. ${chosen.note}`),
     markdown(chosen.markdown)].filter(Boolean);
 }
 

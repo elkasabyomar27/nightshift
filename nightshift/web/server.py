@@ -5,14 +5,14 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -57,8 +57,17 @@ def create_app(session: Session | None = None, run_clock: bool = True) -> FastAP
                 await task
 
     app = FastAPI(title="Nightshift", lifespan=lifespan, docs_url=None, redoc_url=None)
-    # Refuses other host names, so a web page elsewhere cannot steer the local demo.
+    # Together these stop a web page elsewhere from steering the local demo.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+
+    @app.middleware("http")
+    async def same_origin(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        origin = request.headers.get("origin")
+        if origin and origin.split("://")[-1] != request.headers.get("host"):
+            return JSONResponse({"detail": "Requests from other sites are refused"}, 403)
+        return await call_next(request)
 
     @app.get("/api/state")
     def state() -> dict[str, Any]:

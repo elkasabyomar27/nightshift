@@ -28,7 +28,7 @@ export function drawScores(data) {
        ["False alarms per day", alarms.per_day.toFixed(1), comparison.thresholds.false_alarms_per_day.toFixed(1)],
        ["Harmless events that raised an alarm", percent(alarms.harmless_runs_with_alarm.value), percent(comparison.thresholds.harmless_runs_with_alarm.value)]])),
 
-    section("What each kind of evidence is worth", "Exact cause first, with one source of evidence removed. Metrics matter most. The dependency graph adds almost nothing here, because traces already show who called whom.",
+    section("What each kind of evidence is worth", "Exact cause first, with one source of evidence removed. Metrics matter most. The dependency graph adds almost nothing here, probably because traces already show who called whom.",
       dots(comparison.ranking.filter((r) => r.exact_top1), "exact_top1")),
 
     section("Every kind of fault", "Twelve unseen incidents of each kind. The last two kinds are not in the runbook, so naming them is impossible; the right answer is to say so.", kinds(data)),

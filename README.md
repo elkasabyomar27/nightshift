@@ -26,7 +26,7 @@ Things to try:
 - **Card provider outage**: the fix moves payments, so Nightshift asks you first.
 - **Hide an instruction in the logs**, then break something: the planted text is set aside.
 - **Clock skew**: not in the runbook. It should hand over, but it may try something first.
-- **Memory leak** and **Signing key mismatch** together: it often solves only one.
+- **Memory leak** and **Signing key mismatch** together: in our run it solved only one.
 - **Harmless events**: a good responder stays quiet.
 
 ## Results
@@ -43,6 +43,8 @@ faults that are not in the runbook.
 | Right component ranked first | 96.3% (289) | 94% to 98% |
 | Fixed, checked against the simulator | **93.7%** (281) | |
 | Fixed without asking anyone | 67.3% | |
+| First fix was the right one | 91.0% (273) | |
+| Said "recovered" when it was not | 1 of 300 | |
 | Time to notice, simulated | median 30 s, 90% within 70 s | |
 | False alarms | 1.27 per simulated day (9 in 7.1 days) | |
 

@@ -14,7 +14,7 @@
     {
       "title": "A mild retry storm blames the wrong service",
       "count": "6 of 12 retry storms",
-      "why": "The extra calls are thin and several services call the same dependency. Confidence was below 50 % every time, so a person was asked first."
+      "why": "The extra calls are thin and several services call the same dependency. Confidence was below 50 % every time, so it never acted alone on its first guess."
     },
     {
       "title": "A full disk is not recognised as the second fault",

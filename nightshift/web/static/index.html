@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightshift</title>
+<meta name="description" content="An incident responder for a simulated online shop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23143a30'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23f2b134'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="/"><span class="name-lamp" aria-hidden="true"></span>Nightshift</a>
+  <nav aria-label="Pages">
+    <a href="/" data-page="live">Control room</a>
+    <a href="/scores" data-page="scores">Scores</a>
+  </nav>
+  <p class="bar-note">Simulated shop, simulated time</p>
+</header>
+
+<main id="main">
+  <section id="live" hidden>
+    <div class="headline">
+      <div>
+        <h1 id="headline" aria-live="polite">Starting the shop</h1>
+        <p id="subline"></p>
+      </div>
+      <div class="clock">
+        <span id="clock">--:--:--</span>
+        <div class="segmented" role="group" aria-label="Speed of time">
+          <button data-speed="0">Pause</button><button data-speed="1">Normal</button><button data-speed="4">Fast</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="room">
+      <div class="room-left">
+        <div class="board">
+          <svg id="map" role="img" aria-label="Map of the shop's services and the calls between them"></svg>
+          <ul class="key" aria-label="Key">
+            <li><i class="lamp clear"></i>Normal</li>
+            <li><i class="lamp caution"></i>Slow or strained</li>
+            <li><i class="lamp stop"></i>Failing</li>
+            <li><i class="suspect-key"></i>Nightshift's suspect</li>
+          </ul>
+        </div>
+        <div class="charts">
+          <figure><figcaption>Failed customer requests</figcaption><div id="chart-error" class="chart"></div></figure>
+          <figure><figcaption>Median page time</figcaption><div id="chart-latency" class="chart"></div></figure>
+        </div>
+        <section class="breaker" aria-labelledby="break-title">
+          <div class="breaker-head">
+            <h2 id="break-title">Break something</h2>
+            <label class="severity">How badly
+              <input id="severity" type="range" min="0.1" max="1" step="0.1" value="0.7">
+            </label>
+          </div>
+          <div id="faults"></div>
+        </section>
+        <section id="report" class="sheet" aria-label="Incident report" hidden></section>
+      </div>
+      <section class="room-right" id="case" aria-label="Investigation"></section>
+    </div>
+  </section>
+
+  <section id="scores" class="scores" hidden></section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+"""HTTP layer. Listens on this computer only."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+from collections.abc import AsyncIterator, Callable
+from contextlib import asynccontextmanager, suppress
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from nightshift.responder.runbook import CAUSES
+from nightshift.sim.faults import FAULTS, HARMLESS
+from nightshift.web.session import SPEEDS, Session, menu
+
+STATIC = Path(__file__).with_name("static")
+RESULTS = Path(__file__).resolve().parents[2] / "results"
+log = logging.getLogger("nightshift")
+
+
+class Break(BaseModel):
+    kind: str
+    component: str | None = None
+    severity: float = Field(0.7, ge=0.0, le=1.0)
+
+
+class Speed(BaseModel):
+    speed: int
+
+
+def create_app(session: Session | None = None, run_clock: bool = True) -> FastAPI:
+    live = session or Session()
+
+    async def tick_forever() -> None:
+        while True:
+            await asyncio.sleep(1 / live.speed if live.speed else 0.25)
+            if live.speed:
+                try:
+                    await asyncio.to_thread(live.advance)
+                except Exception:
+                    log.exception("the simulation step failed")
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        task = asyncio.create_task(tick_forever()) if run_clock else None
+        yield
+        if task:
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
+
+    app = FastAPI(title="Nightshift", lifespan=lifespan, docs_url=None, redoc_url=None)
+    # Refuses other host names, so a web page elsewhere cannot steer the local demo.
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+
+    @app.get("/api/state")
+    def state() -> dict[str, Any]:
+        return live.snapshot()
+
+    @app.get("/api/menu")
+    def buttons() -> dict[str, Any]:
+        return menu()
+
+    @app.post("/api/break")
+    def break_it(body: Break) -> dict[str, Any]:
+        if body.kind not in FAULTS and body.kind not in HARMLESS:
+            raise HTTPException(404, "No such fault")
+        try:
+            live.break_it(body.kind, body.component, body.severity)
+        except ValueError as error:
+            raise HTTPException(400, str(error)) from error
+        return live.snapshot()
+
+    @app.post("/api/{command}")
+    def command(command: str) -> dict[str, Any]:
+        commands: dict[str, Callable[[], object]] = {
+            "approve": live.responder.approve,
+            "decline": live.responder.decline,
+            "repair": live.repair_by_hand,
+            "plant-log": live.plant_log,
+            "reset": lambda: live.reset(live.seed + 1),
+        }
+        if command not in commands:
+            raise HTTPException(404, "No such command")
+        with live.lock:
+            if commands[command]() is False:
+                raise HTTPException(409, "Nothing is waiting for a decision")
+        return live.snapshot()
+
+    @app.put("/api/speed")
+    def speed(body: Speed) -> dict[str, Any]:
+        if body.speed not in SPEEDS:
+            raise HTTPException(400, f"Speed must be one of {SPEEDS}")
+        live.speed = body.speed
+        return live.snapshot()
+
+    @app.get("/api/scores")
+    def scores() -> dict[str, Any]:
+        path = RESULTS / "heldout.json"
+        if not path.exists():
+            raise HTTPException(404, "Run: python -m nightshift.evaluation heldout")
+        report: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        notes = json.loads((RESULTS / "failure_notes.json").read_text(encoding="utf-8"))
+        dev = json.loads((RESULTS / "dev.json").read_text(encoding="utf-8"))
+        ledger = (RESULTS / "heldout_ledger.jsonl").read_text(encoding="utf-8").splitlines()
+        report["notes"] = notes["notes"]
+        report["dev_top1"] = dev["summary"]["all_known"]["top1"]
+        report["looks"] = len(ledger)
+        report["titles"] = {k: s.title for k, s in FAULTS.items()}
+        report["unlisted"] = [k for k in FAULTS if k not in CAUSES]
+        return report
+
+    @app.get("/")
+    @app.get("/scores")
+    def page() -> FileResponse:
+        return FileResponse(STATIC / "index.html")
+
+    app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    return app

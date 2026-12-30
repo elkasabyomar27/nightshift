@@ -1,0 +1,163 @@
+"""Builds the practice (dev) and held-out scenarios. Fully determined by split and index."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Literal
+
+import numpy as np
+
+from nightshift.contracts import SERVICES
+from nightshift.sim.engine import ShopSettings
+from nightshift.sim.faults import FAULTS, HARMLESS, KNOWN_KINDS, NOVEL_KINDS
+
+Split = Literal["train", "dev", "heldout"]
+Group = Literal["single", "double", "harmless", "novel"]
+
+WARMUP_TICKS = 70
+
+
+@dataclass(frozen=True, slots=True)
+class PlannedFault:
+    kind: str
+    component: str
+    severity: float
+    ramp: int
+
+
+@dataclass(frozen=True, slots=True)
+class Scenario:
+    id: str
+    group: Group
+    settings: ShopSettings
+    onset: int
+    faults: tuple[PlannedFault, ...] = ()
+    harmless: str = ""
+    harmless_ticks: int = 0
+    harmless_size: float = 0.0
+
+    @property
+    def truth(self) -> list[tuple[str, str]]:
+        return [(f.component, f.kind) for f in self.faults]
+
+
+@dataclass(frozen=True, slots=True)
+class SplitPlan:
+    """The ranges a split draws from. Held-out reaches beyond dev on every axis."""
+
+    seed: int
+    per_kind: int
+    doubles: int
+    per_harmless: int
+    per_novel: int
+    severity: tuple[float, float]
+    base_rps: tuple[float, float]
+    noise: tuple[float, float]
+    log_loss: tuple[float, float]
+    scrape_loss: tuple[float, float]
+    ramp: tuple[int, int]
+    quiet_chance: float
+    log_style: Literal["a", "b"]
+    decoys: float
+    telltale: float
+    red_herrings: float
+    unrecorded: float
+
+
+PLANS: dict[Split, SplitPlan] = {
+    # "train" and "dev" share settings: weights are learned on the first, choices made on the second.
+    "train": SplitPlan(
+        1_000_000, 24, 0, 0, 0, (0.15, 1.0), (170, 230), (0.8, 1.2), (0.0, 0.15),
+        (0.0, 0.03), (1, 6), 0.08, "a", 0.006, 0.6, 0.012, 0.15,
+    ),
+    "dev": SplitPlan(
+        2_000_000, 8, 30, 6, 0, (0.15, 1.0), (170, 230), (0.8, 1.2), (0.0, 0.15),
+        (0.0, 0.03), (1, 6), 0.08, "a", 0.006, 0.6, 0.012, 0.15,
+    ),
+    "heldout": SplitPlan(
+        7_000_000, 12, 48, 12, 12, (0.0, 1.0), (130, 280), (0.8, 1.6), (0.05, 0.35),
+        (0.0, 0.08), (1, 14), 0.15, "b", 0.012, 0.5, 0.02, 0.25,
+    ),
+}  # fmt: skip
+
+
+def build(split: Split, seed: int | None = None) -> list[Scenario]:
+    plan = PLANS[split]
+    base = plan.seed if seed is None else seed
+    rows: list[Scenario] = []
+
+    def add(group: Group, name: str, kinds: tuple[str, ...] = (), harmless: str = "") -> None:
+        index = len(rows)
+        rng = np.random.default_rng([base, index])
+        settings = _settings(plan, rng, base + index)
+        faults = _faults(plan, rng, kinds)
+        rows.append(
+            Scenario(
+                id=f"{split}-{index:03d}-{name}",
+                group=group,
+                settings=settings,
+                onset=WARMUP_TICKS + int(rng.integers(0, 60)),
+                faults=faults,
+                harmless=harmless,
+                harmless_ticks=_harmless_ticks(harmless, rng),
+                harmless_size=float(rng.uniform(0.3, 1.0)),
+            )
+        )
+
+    for kind in KNOWN_KINDS:
+        for _ in range(plan.per_kind):
+            add("single", kind, (kind,))
+    pairs = np.random.default_rng([base, 999_999])
+    for _ in range(plan.doubles):
+        a, b = pairs.choice(len(KNOWN_KINDS), size=2, replace=False)
+        add("double", "double", (KNOWN_KINDS[int(a)], KNOWN_KINDS[int(b)]))
+    for harmless in HARMLESS:
+        for _ in range(plan.per_harmless):
+            add("harmless", harmless, harmless=harmless)
+    for kind in NOVEL_KINDS:
+        for _ in range(plan.per_novel):
+            add("novel", kind, (kind,))
+    return rows
+
+
+def _settings(plan: SplitPlan, rng: np.random.Generator, seed: int) -> ShopSettings:
+    quiet = tuple(s for s in SERVICES if rng.random() < plan.quiet_chance / 2)
+    return ShopSettings(
+        seed=seed,
+        start_hour=float(rng.uniform(0, 24)),
+        base_rps=float(rng.uniform(*plan.base_rps)),
+        noise=float(rng.uniform(*plan.noise)),
+        log_style=plan.log_style,
+        log_loss=float(rng.uniform(*plan.log_loss)),
+        scrape_loss=float(rng.uniform(*plan.scrape_loss)),
+        quiet_logs=quiet,
+        decoy_changes=plan.decoys,
+        telltale=plan.telltale,
+        red_herrings=plan.red_herrings,
+        unrecorded=plan.unrecorded,
+    )
+
+
+def _faults(
+    plan: SplitPlan, rng: np.random.Generator, kinds: tuple[str, ...]
+) -> tuple[PlannedFault, ...]:
+    planned: list[PlannedFault] = []
+    for kind in kinds:
+        targets = FAULTS[kind].targets
+        planned.append(
+            PlannedFault(
+                kind,
+                targets[int(rng.integers(len(targets)))],
+                float(rng.uniform(*plan.severity)),
+                int(rng.integers(plan.ramp[0], plan.ramp[1] + 1)),
+            )
+        )
+    return tuple(planned)
+
+
+def _harmless_ticks(harmless: str, rng: np.random.Generator) -> int:
+    if harmless == "brief_blip":
+        return 1
+    if harmless == "small_cache_flush":
+        return 2
+    return int(rng.integers(30, 90))

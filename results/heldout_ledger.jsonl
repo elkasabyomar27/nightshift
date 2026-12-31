@@ -1,1 +1,2 @@
 {"when": "2026-12-30 12:31", "commit": "b6942b1", "seed": 7000000, "top1": {"value": 0.88, "hits": 264, "n": 300, "low": 0.8383, "high": 0.912}, "why": "first and only planned run"}
+{"when": "2026-12-31 16:43", "split": "fresh", "commit": "cb2f7fb", "seed": 11000000, "top1": {"value": 0.9487, "hits": 592, "n": 624, "low": 0.9285, "high": 0.9634}, "why": "version 2, frozen; first and only planned run"}

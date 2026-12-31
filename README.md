@@ -59,7 +59,7 @@ simulated approver always says yes, even to a useless fix. A careful person woul
 
 - **Bad releases and bad settings: 39 of 48 fixed. Version 1 fixed all 48.** When neither the logs
   nor the change list says anything, they look just like an unknown fault. Version 2 mostly hands
-  over where version 1 guessed.
+  over where version 1 guessed. In three of the nine it asked to run a wrong fix.
 - **On known faults alone, confidence is further from the truth** (average gap 3.8 points, before
   1.6). It is now too modest: when it said 80 to 95%, it was right 132 times out of 132.
 - **Some diagnoses take longer.** The slowest tenth now take 150 seconds or more, before 110. The
@@ -80,19 +80,33 @@ All incidents, known and unknown. On an unknown fault, only "unknown" is right.
 | 80 to 95% | 77% of 86 | 92% of 154 |
 | over 95% | 97% of 478 | 98% of 465 |
 
-The average gap fell from 7.0 to 2.0 points. That is an average: on a new kind of fault, a high
-number can still be wrong, as the next section shows.
+The average gap fell from 7.0 to 2.0 points, but part of that is two opposite errors cancelling
+out. Version 2, split by what the fault really was:
+
+| Version 2 said | Known faults, right | Unknown faults, right |
+|---|---|---|
+| under 40% | 4 of 6 | none |
+| 40 to 60% | 6 of 14 | 19 of 30 |
+| 60 to 80% | 17 of 25 | 11 of 13 |
+| 80 to 95% | 132 of 132 | **9 of 22** |
+| over 95% | 433 of 434 | 25 of 31 |
+
+So on known faults a high number can be trusted, and is even too modest. On a fault it has never
+seen, a high number can be badly wrong. Version 1 was worse there: above 80% it was right 29 times
+out of 59, against 34 out of 53 now.
 
 ### Where it fails
 
 - **Faults it has never seen.** Two of the four kinds were known to the author from version 1, and
   it said "unknown" at once in 44 of 48 of those. On the two new kinds it did so in only 20 of 48.
   Refused connections were taken for an expired certificate in 18 of 24, with up to 97%
-  confidence. It never acted alone, but it did ask a person to approve the wrong fix.
+  confidence. It never acted alone, but on the new kinds a person was asked for, and approved, a
+  useless fix in 32 of 48. Version 1 ran one in 38 of 48, so that part has barely improved. On the
+  two older kinds it fell from 25 to 4 of 48.
 - **Two faults at once.** The gain is small and may be luck. Version 1 also did better on these
   runs (89%) than in its own test (77%), so do not compare 77% with 93%.
 - **Quiet second faults.** In 5 of 120 double faults it reported recovery with one fault left. The
-  other one was too weak to raise an alert, such as a slow link that carries little traffic.
+  other one was too weak to raise an alert: a busy host in three cases, a poor link in two.
 - **Weak trouble goes unseen**: 9 of 504 single faults, mostly busy hosts and lossy links.
 - **False alarms.** One of 24 short cache flushes still raised one. In version 1 it was 17 of 24.
 
@@ -191,7 +205,7 @@ freeze, on separate seeds:
 | 6 ordinary incidents | 5 | 5 | 0 | 0 |
 | 5 of 6 where the rules were unsure | 3 | 3 | 1 | 1 |
 
-The twelfth request failed (503) and the built-in answer was used. The model mostly repeats the
+The twelfth incident got no answer (503) and the built-in answer was used. The model mostly repeats the
 rules' ranking, which it can see. Where the rules said "unknown", it named a known cause twice:
 once rightly, once wrongly. So it can undo some of the honesty above. We also read two reports it
 wrote: accurate and easier to read, but with nothing new. Twelve incidents cannot show a small

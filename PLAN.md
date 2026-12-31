@@ -140,3 +140,8 @@ incidents chosen by kind, and the first six where the rules put their best cause
 second opinion matters most there, but that choice favours the model, so the two halves are
 reported apart. At most 40 requests to one named model, and the first rate limit ends the test:
 Google does not publish the free daily limit, and another project shares the key.
+
+**Changed on 2026-12-31, after the freeze and the `fresh` run, before any model had answered.** The
+search for unsure cases went through 80 incidents and found only two, so it now goes through 320 in
+a fixed random order. `fresh-024-slow_query` was then asked once as a trial, before the counted run
+of all 12. The ordinary cases, the 60% limit and the 40 requests did not change.

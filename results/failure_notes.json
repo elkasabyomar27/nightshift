@@ -15,7 +15,7 @@
   {
    "title": "Silent bad releases and settings are now left to a person",
    "count": "9 of 48 bad deploys and bad settings not fixed; version 1 fixed all 48",
-   "why": "With no telling log line and no matching change on record, a bad release, a bad setting and an unknown fault look the same. Version 1 guessed and kept trying. Version 2 mostly says it does not know. This is the clearest price of caution."
+   "why": "With no telling log line and no matching change on record, a bad release, a bad setting and an unknown fault look the same. Version 1 guessed and kept trying. Version 2 handed over six and asked to run a wrong fix in three. This is the clearest price of caution."
   },
   {
    "title": "Weak trouble on quiet links and hosts goes unseen",
@@ -25,7 +25,7 @@
   {
    "title": "Recovery claimed with a second fault still there",
    "count": "5 of 120 double faults, the same number as version 1",
-   "why": "The first fix was right and every watched metric went back to normal. The second fault, such as a slow link that carries little traffic, was too quiet to raise an alert. The report says that recovery was confirmed, and that is wrong."
+   "why": "The first fix was right and every watched metric went back to normal. The second fault was too quiet to raise an alert: a busy host in three cases, a poor link in two. The report says that recovery was confirmed, and that is wrong."
   },
   {
    "title": "Two faults at once are only a little better",

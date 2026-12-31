@@ -29,6 +29,9 @@ export function drawScores(data) {
     section("Can you trust its confidence?", `The dot shows how often it was right, with its 95% interval. The blue tick shows what it had said. They should meet. All incidents count here, and on a fault outside the runbook the right answer is \u201cunknown\u201d.`,
       h("h3", { class: "sub" }, "Version 2"), trust(summary.calibration_all),
       h("h3", { class: "sub" }, "Version 1"), trust(was.calibration_all),
+      h("h3", { class: "sub" }, "The same, split by what the fault really was"),
+      h("p", {}, "The two groups can err in opposite directions and cancel out above. So look at them apart."),
+      split(summary, was),
       h("p", { style: "margin-top:16px" }, `Average gap between stated and real: ${percent(summary.confidence_all.calibration_error, 1)}, before ${percent(was.confidence_all.calibration_error, 1)}. On known faults alone: ${percent(summary.confidence.calibration_error, 1)}, before ${percent(was.confidence.calibration_error, 1)}.`)),
 
     section("Faults it has never seen", "Version 2's author had read how version 1 failed on the first two kinds. The last two are new, and the responder first met them in this run.", table(
@@ -100,6 +103,22 @@ function trust(rows) {
     tooltip(line, `Said ${percent(c.said)} on average, right ${percent(c.right)} of the time, ${c.n} incidents.`);
     return line;
   }));
+}
+
+// Known and unknown faults apart. The unknown ones are all incidents less the known ones.
+function split(now, before) {
+  const cells = (s, from) => {
+    const find = (rows) => rows.find((c) => c.from === from) ?? { n: 0, right: 0 };
+    const all = find(s.calibration_all), known = find(s.calibration);
+    const right = (c) => Math.round(c.right * c.n);
+    return [[right(known), known.n], [right(all) - right(known), all.n - known.n]].map(([r, n]) => n ? `${r} of ${n}` : "none");
+  };
+  const [k, u] = [0, 1];
+  return table(["It said", "Known faults, right", "Version 1", "Unknown faults, right", "Version 1"],
+    now.calibration_all.map((c) => {
+      const a = cells(now, c.from), b = cells(before, c.from);
+      return [`${percent(c.from)} to ${percent(c.to)}`, a[k], b[k], a[u], b[u]];
+    }));
 }
 
 function aiSection(ai) {

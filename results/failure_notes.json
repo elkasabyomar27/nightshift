@@ -1,0 +1,37 @@
+{
+ "version": 2,
+ "commit": "cb2f7fb",
+ "notes": [
+  {
+   "title": "Refused connections look like an expired certificate",
+   "count": "18 of 24 connection quota runs, all approved",
+   "why": "A service at its connection limit refuses calls at once, just as one with an expired certificate does. The rules gave the certificate up to 97% and asked a person to renew it. The simulated person always agrees. A real one might too, because the number looks convincing. This kind of fault was new to them."
+  },
+  {
+   "title": "Slow storage looks like slow code or a stuck lock",
+   "count": "14 of 24 slow storage runs, all approved",
+   "why": "On the database it was taken for a blocked transaction, with 89% to 98% confidence. On other services it was close to a tie between a slow release and unknown, and it asked to roll back."
+  },
+  {
+   "title": "Silent bad releases and settings are now left to a person",
+   "count": "9 of 48 bad deploys and bad settings not fixed; version 1 fixed all 48",
+   "why": "With no telling log line and no matching change on record, a bad release, a bad setting and an unknown fault look the same. Version 1 guessed and kept trying. Version 2 mostly says it does not know. This is the clearest price of caution."
+  },
+  {
+   "title": "Weak trouble on quiet links and hosts goes unseen",
+   "count": "9 of 504 single faults missed; version 1 missed the same number",
+   "why": "Four busy hosts, three lossy links, one slow link and one weak retry storm never pushed a service metric far enough from normal. No diagnosis starts without an alert."
+  },
+  {
+   "title": "Recovery claimed with a second fault still there",
+   "count": "5 of 120 double faults, the same number as version 1",
+   "why": "The first fix was right and every watched metric went back to normal. The second fault, such as a slow link that carries little traffic, was too quiet to raise an alert. The report says that recovery was confirmed, and that is wrong."
+  },
+  {
+   "title": "Two faults at once are only a little better",
+   "count": "112 of 120 both fixed, before 107 of 120",
+   "why": "The gain is within noise. Five of the eight failures are the wrong recovery claims above. The other three were handed over to a person."
+  }
+ ],
+ "about": "Written by hand after the fresh run, from results/fresh_runs.jsonl. The responder was not changed afterwards."
+}

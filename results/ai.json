@@ -1,0 +1,569 @@
+{
+ "when": "2026-12-31 16:51",
+ "model": "Gemini gemini-3.5-flash-lite",
+ "seed": 12000000,
+ "requests": 27,
+ "limit": 40,
+ "stopped_early": false,
+ "counts": {
+  "all": {
+   "asked": 12,
+   "answered": 11,
+   "rules_right": 8,
+   "model_right": 8,
+   "corrected": 1,
+   "broken": 1
+  },
+  "ordinary": {
+   "asked": 6,
+   "answered": 6,
+   "rules_right": 5,
+   "model_right": 5,
+   "corrected": 0,
+   "broken": 0
+  },
+  "unsure": {
+   "asked": 6,
+   "answered": 5,
+   "rules_right": 3,
+   "model_right": 3,
+   "corrected": 1,
+   "broken": 1
+  }
+ },
+ "cases": [
+  {
+   "scenario": "fresh-024-slow_query",
+   "set": "ordinary",
+   "group": "single",
+   "truth": [
+    [
+     "database",
+     "slow_query"
+    ]
+   ],
+   "author": "AI model",
+   "rules": [
+    "database",
+    "slow_query",
+    0.58
+   ],
+   "model": [
+    "database",
+    "slow_query"
+   ],
+   "rules_right": true,
+   "model_right": true,
+   "requests": 2,
+   "seconds": 10.1,
+   "opinion": {
+    "author": "AI model",
+    "component": "database",
+    "cause": "slow_query",
+    "reasoning": "The database service shows increased latency and execution times, while the statistical ranker identifies a slow database query as the most likely cause based on traces and metric analysis.",
+    "evidence_ids": [
+     "E2",
+     "E4"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}",
+     "recent_changes {}",
+     "read_logs {\"service\":\"orders\"}"
+    ],
+    "note": "Second opinion from Gemini gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "scenario": "fresh-840-descriptor_exhaustion",
+   "set": "unsure",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "author": "AI model",
+   "rules": [
+    "catalog",
+    "unknown",
+    0.589
+   ],
+   "model": [
+    "catalog",
+    "bad_deploy"
+   ],
+   "rules_right": true,
+   "model_right": false,
+   "requests": 3,
+   "seconds": 23.8,
+   "opinion": {
+    "author": "AI model",
+    "component": "catalog",
+    "cause": "bad_deploy",
+    "reasoning": "The catalog service has a high error rate while its dependencies remain healthy. A bad deploy is identified as a candidate cause for these internal catalog errors.",
+    "evidence_ids": [
+     "E3",
+     "E6",
+     "E21"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}",
+     "recent_changes {}",
+     "read_logs {\"service\":\"orders\"}",
+     "read_logs {\"service\":\"database\"}",
+     "failed_calls {\"service\":\"orders\"}",
+     "read_logs {\"service\":\"catalog\"}"
+    ],
+    "note": "Second opinion from Gemini gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "scenario": "fresh-816-clock_skew",
+   "set": "ordinary",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "clock_skew"
+    ]
+   ],
+   "author": "AI model",
+   "rules": [
+    "auth",
+    "key_mismatch",
+    0.813
+   ],
+   "model": [
+    "auth",
+    "key_mismatch"
+   ],
+   "rules_right": false,
+   "model_right": false,
+   "requests": 3,
+   "seconds": 24.4,
+   "opinion": {
+    "author": "AI model",
+    "component": "auth",
+    "cause": "key_mismatch",
+    "reasoning": "The auth service shows elevated error rates and failures originating entirely within auth while its dependencies are healthy. Statistical ranking identifies signing key mismatch as the highest-confidence cause.",
+    "evidence_ids": [
+     "E7",
+     "E3",
+     "E22"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}",
+     "recent_changes {}",
+     "read_logs {\"service\":\"auth\"}"
+    ],
+    "note": "Second opinion from Gemini gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "scenario": "fresh-847-descriptor_exhaustion",
+   "set": "unsure",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "descriptor_exhaustion"
+    ]
+   ],
+   "author": "AI model",
+   "rules": [
+    "payments",
+    "bad_deploy",
+    0.516
+   ],
+   "model": [
+    "payments",
+    "bad_deploy"
+   ],
+   "rules_right": false,
+   "model_right": false,
+   "requests": 2,
+   "seconds": 16.0,
+   "opinion": {
+    "author": "AI model",
+    "component": "payments",
+    "cause": "bad_deploy",
+    "reasoning": "The payments service has an elevated error rate and failures originating inside its service boundaries while all of its dependencies remain healthy. This points to a bad deployment or internal failure within the payments service.",
+    "evidence_ids": [
+     "E2",
+     "E3",
+     "E18"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}",
+     "recent_changes {}",
+     "read_logs {\"service\":\"database\"}",
+     "read_logs {\"service\":\"orders\"}"
+    ],
+    "note": "Second opinion from Gemini gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "scenario": "fresh-216-network_delay",
+   "set": "ordinary",
+   "group": "single",
+   "truth": [
+    [
+     "orders->payments",
+     "network_delay"
+    ]
+   ],
+   "author": "AI model",
+   "rules": [
+    "orders->payments",
+    "network_delay",
+    0.999
+   ],
+   "model": [
+    "orders->payments",
+    "network_delay"
+   ],
+   "rules_right": true,
+   "model_right": true,
+   "requests": 2,
+   "seconds": 16.1,
+   "opinion": {
+    "author": "AI model",
+    "component": "orders->payments",
+    "cause": "network_delay",
+    "reasoning": "Orders service latency is elevated due to network delay between the orders and payments services. Traces indicate that 174 ms of time is lost specifically between orders and payments.",
+    "evidence_ids": [
+     "E12",
+     "E29"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}",
+     "recent_changes {}"
+    ],
+    "note": "Second opinion from Gemini gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "scenario": "fresh-045-slow_query",
+   "set": "unsure",
+   "group": "single",
+   "truth": [
+    [
+     "database",
+     "slow_query"
+    ]
+   ],
+   "author": "AI model",
+   "rules": [
+    "database",
+    "unknown",
+    0.551
+   ],
+   "model": [
+    "database",
+    "slow_query"
+   ],
+   "rules_right": false,
+   "model_right": true,
+   "requests": 2,
+   "seconds": 15.8,
+   "opinion": {
+    "author": "AI model",
+    "component": "database",
+    "cause": "slow_query",
+    "reasoning": "The database service is experiencing high latency and slow query execution times compared to normal operations, as confirmed by performance metrics and trace analysis.",
+    "evidence_ids": [
+     "E1",
+     "E3",
+     "E22",
+     "E23"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}",
+     "recent_changes {}",
+     "read_logs {\"service\":\"database\"}",
+     "read_logs {\"service\":\"orders\"}",
+     "read_logs {\"service\":\"catalog\"}",
+     "read_metric {\"service\":\"database\",\"metric\":\"cpu\"}",
+     "read_metric {\"service\":\"orders\",\"metric\":\"error_rate\"}"
+    ],
+    "note": "Second opinion from Gemini gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "scenario": "fresh-048-bad_deploy",
+   "set": "ordinary",
+   "group": "single",
+   "truth": [
+    [
+     "cart",
+     "bad_deploy"
+    ]
+   ],
+   "author": "AI model",
+   "rules": [
+    "cart",
+    "bad_deploy",
+    0.999
+   ],
+   "model": [
+    "cart",
+    "bad_deploy"
+   ],
+   "rules_right": true,
+   "model_right": true,
+   "requests": 3,
+   "seconds": 23.4,
+   "opinion": {
+    "author": "AI model",
+    "component": "cart",
+    "cause": "bad_deploy",
+    "reasoning": "The cart service released version v294 shortly before the incident began, leading to a surge in error rates and nil pointer panics in its request handler. All its dependencies remain healthy, indicating the issue is isolated to the bad deployment of the cart service.",
+    "evidence_ids": [
+     "E16",
+     "E14",
+     "E3",
+     "E18",
+     "E19"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}"
+    ],
+    "note": "Second opinion from Gemini gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "scenario": "fresh-527-double",
+   "set": "unsure",
+   "group": "double",
+   "truth": [
+    [
+     "database",
+     "noisy_neighbour"
+    ],
+    [
+     "database",
+     "slow_query"
+    ]
+   ],
+   "author": "AI model",
+   "rules": [
+    "database",
+    "noisy_neighbour",
+    0.556
+   ],
+   "model": [
+    "database",
+    "noisy_neighbour"
+   ],
+   "rules_right": true,
+   "model_right": true,
+   "requests": 2,
+   "seconds": 16.3,
+   "opinion": {
+    "author": "AI model",
+    "component": "database",
+    "cause": "noisy_neighbour",
+    "reasoning": "The database service is experiencing high steal time and elevated CPU usage from a noisy neighbour on the host. This caused high database latency and errors, cascading failures across the system.",
+    "evidence_ids": [
+     "E49",
+     "E69",
+     "E42"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}",
+     "recent_changes {}"
+    ],
+    "note": "Second opinion from Gemini gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "scenario": "fresh-864-slow_storage",
+   "set": "ordinary",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "slow_storage"
+    ]
+   ],
+   "author": "AI model",
+   "rules": [
+    "orders",
+    "unknown",
+    0.973
+   ],
+   "model": [
+    "orders",
+    "unknown"
+   ],
+   "rules_right": true,
+   "model_right": true,
+   "requests": 2,
+   "seconds": 17.0,
+   "opinion": {
+    "author": "AI model",
+    "component": "orders",
+    "cause": "unknown",
+    "reasoning": "The orders service experienced high latency and I/O wait times on its data volume. Since the primary candidate cause is unknown, we report it as such.",
+    "evidence_ids": [
+     "E18",
+     "E3",
+     "E1"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}",
+     "recent_changes {}",
+     "read_logs {\"service\":\"orders\"}",
+     "failed_calls {\"service\":\"orders\"}"
+    ],
+    "note": "Second opinion from Gemini gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "scenario": "fresh-623-double",
+   "set": "unsure",
+   "group": "double",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ],
+    [
+     "gateway",
+     "dns_failure"
+    ]
+   ],
+   "author": "AI model",
+   "rules": [
+    "gateway",
+    "dns_failure",
+    0.52
+   ],
+   "model": [
+    "payments",
+    "provider_outage"
+   ],
+   "rules_right": true,
+   "model_right": true,
+   "requests": 2,
+   "seconds": 16.9,
+   "opinion": {
+    "author": "AI model",
+    "component": "payments",
+    "cause": "provider_outage",
+    "reasoning": "The payments service is experiencing high error rates and failed calls to the card provider, while nothing it depends on is unwell. This card provider outage cascades to orders and gateway services.",
+    "evidence_ids": [
+     "E19",
+     "E7",
+     "E43",
+     "E9",
+     "E44"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}",
+     "recent_changes {}",
+     "read_logs {\"service\":\"orders\"}",
+     "read_logs {\"service\":\"payments\"}",
+     "failed_calls {\"service\":\"payments\"}"
+    ],
+    "note": "Second opinion from Gemini gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "scenario": "fresh-240-packet_loss",
+   "set": "ordinary",
+   "group": "single",
+   "truth": [
+    [
+     "auth->cache",
+     "packet_loss"
+    ]
+   ],
+   "author": "AI model",
+   "rules": [
+    "auth->cache",
+    "packet_loss",
+    0.972
+   ],
+   "model": [
+    "auth->cache",
+    "packet_loss"
+   ],
+   "rules_right": true,
+   "model_right": true,
+   "requests": 2,
+   "seconds": 16.5,
+   "opinion": {
+    "author": "AI model",
+    "component": "auth->cache",
+    "cause": "packet_loss",
+    "reasoning": "Traces show packet loss between the auth service and cache, with calls not arriving and latency increasing.",
+    "evidence_ids": [
+     "E10",
+     "E11"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}",
+     "recent_changes {}",
+     "read_logs {\"service\":\"orders\"}"
+    ],
+    "note": "Second opinion from Gemini gemini-3.5-flash-lite"
+   }
+  },
+  {
+   "scenario": "fresh-868-slow_storage",
+   "set": "unsure",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "slow_storage"
+    ]
+   ],
+   "author": "built-in rules",
+   "rules": [
+    "orders",
+    "unknown",
+    0.5
+   ],
+   "model": [
+    "orders",
+    "unknown"
+   ],
+   "rules_right": true,
+   "model_right": true,
+   "requests": 2,
+   "seconds": 17.5,
+   "opinion": {
+    "author": "built-in rules",
+    "component": "orders",
+    "cause": "unknown",
+    "reasoning": "orders is unwell and nothing it depends on is. Traces: orders itself spends 224 ms per call, 10.5x normal. Median latency on orders is 382 ms, 2.2x normal. A fault in orders would explain 1 of 1 unwell services",
+    "evidence_ids": [
+     "E18",
+     "E3",
+     "E1",
+     "E19"
+    ],
+    "looked_at": [
+     "list_alerts {}",
+     "ranked_causes {}",
+     "recent_changes {}"
+    ],
+    "note": "Built-in answer used because the AI model failed: Gemini answered 503"
+   }
+  }
+ ]
+}

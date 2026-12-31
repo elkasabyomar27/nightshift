@@ -13,11 +13,11 @@ export function drawScores(data) {
   const main = data.versus.filter((r) => r.unit !== "count");
   $("scores").replaceChildren(
     h("h1", {}, `On a fault it does not know, it ran a useless fix unasked in ${summary.novel.useless_unattended.hits} of ${summary.novel.useless_unattended.n} cases. Before: ${was.novel.useless_unattended.hits}`),
-    h("p", { class: "lead" }, `Version 2 against version 1, on the same ${summary.counts.total} fresh scenarios that neither had seen. Version 2 was frozen first and then scored ${data.looks === 1 ? "once" : `${data.looks} times`}. The shop is simulated, so these numbers say how the method does here, not in a real company.`),
+    h("p", { class: "lead" }, `Version 2 against version 1, on the same ${summary.counts.total} fresh scenarios that neither had seen. Version 2 was frozen first and then scored ${data.looks === 1 ? "once" : `${data.looks} times`}. In ${summary.novel.useless_any.hits} of the ${summary.novel.useless_any.n} it still asked a person to approve a fix that could not work. The shop is simulated, so these numbers say how the method does here, not in a real company.`),
     h("dl", { class: "facts" },
       fact("Exact cause ranked first", percent(all.top1.value, 1), `Version 1: ${percent(was.all_known.top1.value, 1)}. Known faults only. ${range(all.top1)}`),
       fact("Known incident fixed", percent(all.fixed.value, 1), `Version 1: ${percent(was.all_known.fixed.value, 1)}. A simulated person always says yes.`),
-      fact("Fixed without asking", percent(all.fixed_unattended.value, 1), `Version 1: ${percent(was.all_known.fixed_unattended.value, 1)}. This is the price of caution.`),
+      fact("Fixed without asking", percent(all.fixed_unattended.value, 1), `Version 1: ${percent(was.all_known.fixed_unattended.value, 1)}. For the rest it asked, or the fault stayed.`),
       fact("Two faults, both fixed", percent(summary.double.fixed.value, 1), `Version 1: ${percent(was.double.fixed.value, 1)}. ${count(summary.double.fixed)}.`),
       fact("False alarms per day", alarms.per_day.toFixed(1), `Version 1: ${was.false_alarms.per_day.toFixed(1)}. ${alarms.count} in ${alarms.days_observed} simulated days.`)),
 
@@ -70,8 +70,8 @@ export function drawScores(data) {
   );
 }
 
-function show(value, unit) {
-  return unit === "share" ? percent(value, 1) : String(value);
+function show(value, row) {
+  return row.unit === "share" || row.label.includes("gap between") ? percent(value, 1) : String(value);
 }
 
 function versusTable(rows, titles = {}) {
@@ -80,7 +80,7 @@ function versusTable(rows, titles = {}) {
   return h("div", { class: "table-wrap" }, h("table", { class: "simple versus" },
     h("thead", {}, h("tr", {}, ["Measure", "Version 1", "Version 2", "Verdict"].map((x) => h("th", { scope: "col" }, x)))),
     h("tbody", {}, rows.map((r) => {
-      const line = h("tr", {}, h("td", {}, name(r.label)), h("td", {}, show(r.old, r.unit)), h("td", {}, show(r.new, r.unit)),
+      const line = h("tr", {}, h("td", {}, name(r.label)), h("td", {}, show(r.old, r)), h("td", {}, show(r.new, r)),
         h("td", { class: `verdict ${r.verdict}` }, words[r.verdict], r.clear === false && r.verdict !== "same" ? h("small", {}, " within noise") : null));
       if (r.old_rate) tooltip(line, `Version 1: ${range(r.old_rate)} Version 2: ${range(r.new_rate)}`);
       return line;
@@ -106,7 +106,7 @@ function aiSection(ai) {
   const name = "Does the AI model help?";
   if (!ai) return section(name, "Not measured. All scores on this page are for the built-in rules.");
   const { all, ordinary, unsure } = ai.counts;
-  const told = (c) => `it corrected ${c.corrected} wrong answers and spoiled ${c.broken} right ones`;
+  const told = (c) => `it corrected ${c.corrected} of their wrong answers and spoiled ${c.broken} of their right ones`;
   const verdict = !all.answered ? "The model gave no usable answer, so this is not known."
     : `On ${ordinary.answered} ordinary incidents ${told(ordinary)}. On ${unsure.answered} where the rules were unsure, ${told(unsure)}. That is too few to prove a small effect.`;
   const line = (label, c) => [label, `${c.rules_right} of ${c.answered}`, `${c.model_right} of ${c.answered}`, c.corrected, c.broken];
@@ -149,7 +149,7 @@ function dots(rows, field) {
 function kinds(data) {
   const pips = (row) => Array.from({ length: row.n }, (_, i) =>
     h("i", { class: `pip ${i < row.top1 ? "" : i < row.top3 ? "third" : "no"}` }));
-  const wrong = (row) => Object.entries(row.mistaken_for)
+  const wrong = (row, unlisted) => Object.entries(row.mistaken_for).filter(([k]) => !(unlisted && k === "unknown"))
     .map(([k, n]) => `${(data.titles[k] ?? "unknown").toLowerCase()} (${n})`).join(", ");
   return [
     h("div", { class: "pip-key" }, h("span", {}, h("i", { class: "pip" }), "Ranked first"),
@@ -160,6 +160,6 @@ function kinds(data) {
         h("td", {}, data.titles[kind]),
         h("td", {}, data.unlisted.includes(kind) ? `Said "unknown" first: ${row.mistaken_for.unknown ?? 0} of ${row.n}` : h("div", { class: "row-pips", role: "img", "aria-label": `${row.top1} first, ${row.top3} in the top three, of ${row.n}` }, pips(row))),
         h("td", { class: "num" }, `${row.fixed} of ${row.n}`),
-        h("td", { class: "hide-small" }, wrong(row))))))),
+        h("td", { class: "hide-small" }, wrong(row, data.unlisted.includes(kind)))))))),
   ];
 }

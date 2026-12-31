@@ -18,6 +18,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from nightshift.ai.client import ChatModel, Message, ModelError, find_model
 from nightshift.ai.investigator import ModelInvestigator
 from nightshift.contracts import Clock
@@ -40,7 +42,7 @@ ORDINARY = (
 #: Plus the first incidents where the rules are unsure. A second opinion matters most there.
 UNSURE = 6
 UNSURE_BELOW = 0.6
-SEARCH = 80  # how many incidents to look through for them
+SEARCH = 320  # how many incidents to look through for them
 
 
 class OutOfBudget(ModelError):
@@ -86,9 +88,9 @@ def pick() -> list[Scenario]:
     """The ordinary cases, then the pool that the unsure ones are taken from."""
     everything = [s for s in build("fresh", SEED) if s.group != "harmless"]
     ordinary = [next(s for s in everything if s.id.endswith(f"-{kind}")) for kind in ORDINARY]
-    # Every eighth of the rest covers all kinds evenly.
-    rest = [s for s in everything if s not in ordinary][::8][:SEARCH]
-    return ordinary + rest
+    rest = [s for s in everything if s not in ordinary]
+    order = np.random.default_rng(SEED).permutation(len(rest))[:SEARCH]
+    return ordinary + [rest[int(i)] for i in order]
 
 
 def first_case(scenario: Scenario) -> CaseFile | None:

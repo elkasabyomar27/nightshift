@@ -116,6 +116,7 @@ def _from_metrics(case: CaseEvidence, history: History, baseline: Baseline, firs
                 case.note(service, feature, level, "metric", text)
 
         rise("errors", "error_rate", 0.02, 0.15, "Error rate")
+        rise("errors_size", "error_rate", 0.30, 0.60, "Error rate")
         rise("cpu_high", "cpu", 0.15, 0.40, "CPU")
         rise("workers_busy", "workers_busy", 0.25, 0.60, "Share of busy workers")
         rise("pool_full", "pool_used", 0.40, 0.75, "Database connections in use")
@@ -136,7 +137,11 @@ def _from_metrics(case: CaseEvidence, history: History, baseline: Baseline, firs
             text = f"Median latency on {service} is {cur['latency_p50']:.0f} ms, "
             text += f"{times:.1f}x normal"
             case.note(service, "latency", grade(times, 1.4, 4.0), "metric", text)
+            case.note(service, "latency_size", grade(times, 2.2, 9.0), "metric", text)
         if np.isfinite(cur["cpu"]):
+            pinned = grade(cur["cpu"], 0.60, 0.80)
+            text = f"CPU on {service} is at {cur['cpu']:.0%}, close to its limit"
+            case.note(service, "cpu_pinned", pinned, "metric", text)
             idle = cur["cpu"] < 0.72 * old["cpu"] and old["cpu"] - cur["cpu"] > 0.05
             text = f"CPU on {service} fell to {cur['cpu']:.0%} from {old['cpu']:.0%}"
             case.note(service, "cpu_idle", int(idle), "metric", text)
@@ -160,6 +165,9 @@ def _from_metrics(case: CaseEvidence, history: History, baseline: Baseline, firs
             times = ratio(busiest, "rps") / max(0.2, ratio(service, "rps"))
             text = f"{service} sends {busiest} {times:.1f}x more calls per request than normal"
             case.note(service, "extra_calls", grade(times, 1.35, 2.2), "metric", text)
+            calmest = min(ratio(c, "rps") for c in callees) / max(0.2, ratio(service, "rps"))
+            text = f"Everything {service} calls gets at least {calmest:.1f}x more calls than normal"
+            case.note(service, "extra_calls_all", grade(calmest, 1.35, 2.2), "metric", text)
 
 
 # --- traces -------------------------------------------------------------------------------
@@ -246,6 +254,7 @@ def _from_traces(case: CaseEvidence, history: History, first: int) -> None:
             text = f"Traces: {service} cannot reach {', '.join(lost)}"
             level = 0 if not lost else 2 if len(lost) > 1 else 1
             case.note(service, "cannot_reach", level, "trace", text, refs)
+            case.note(service, "cannot_reach_all", int(level == 2), "trace", text, refs)
 
     if now.provider_calls >= 2:
         share = len(now.provider_failed) / now.provider_calls
@@ -264,11 +273,16 @@ def _from_traces(case: CaseEvidence, history: History, first: int) -> None:
             extra = float(np.median(delays)) - float(np.median(usual_delays))
             text = f"Traces: {extra:.0f} ms is lost between {caller} and {callee}"
             case.note(wire, "slow_wire", grade(extra, 20, 150), "trace", text)
+            case.note(wire, "slow_wire_size", grade(extra, 60, 105), "trace", text)
         failed = now.unreachable[pair]
         share = len(failed) / now.calls[pair]
         text = f"Traces: {len(failed)} of {now.calls[pair]} calls from {caller} to {callee} "
         text += "never arrived"
         case.note(wire, "lost_calls", grade(share, 0.06, 0.3), "trace", text, failed)
+        # Nothing lost means little after five calls and a lot after thirty.
+        complete = 0 if failed else grade(now.calls[pair], 10, 25)
+        text = f"Traces: all {now.calls[pair]} calls from {caller} to {callee} arrived"
+        case.note(wire, "none_lost", complete, "trace", text)
         others_in = [(a, b) for a, b in EDGES if b == callee and a != caller]
         shared = sum(len(now.unreachable[p]) for p in others_in) >= 2
         text = f"Traces: other services cannot reach {callee} either"
@@ -316,10 +330,11 @@ def _from_logs(case: CaseEvidence, history: History, first: int) -> None:
         if caller not in talking:
             continue
         wire = link(caller, callee)
-        lines = now_hits[wire, "loss"]
-        text = f"Logs: {caller} reports " + (f'"{lines[-1].message}"' if lines else "")
-        level = grade(len(lines), 1, 4)
-        case.note(wire, "log_loss", level, "log", text, [x.id for x in lines])
+        for topic in ("loss", "unreached"):
+            lines = now_hits[wire, topic]
+            text = f"Logs: {caller} reports " + (f'"{lines[-1].message}"' if lines else "")
+            level = grade(len(lines), 1, 4)
+            case.note(wire, f"log_{topic}", level, "log", text, [x.id for x in lines])
 
 
 def _topic_hits(lines: Iterable[LogLine]) -> dict[tuple[str, str], list[LogLine]]:

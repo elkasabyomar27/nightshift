@@ -2,9 +2,12 @@
 
 For each feature we compare how often it appears on a component with that cause against how
 often it appears on components that are merely affected. The frequencies are learned from
-labelled practice incidents (the dev split) and stored in ``signatures.json``. The sum is
-turned into a probability with a temperature, also fitted on the dev split, because the
-features overlap and a plain sum would be far too sure of itself.
+labelled practice incidents, then adjusted together (``evaluation/fit.py``), because clues
+that restate one another must not count twice. "Unknown" competes like any other cause: it
+learned from practice incidents whose true cause had been hidden.
+
+The sum becomes a probability with a temperature, fitted on other practice incidents, so that
+70% should mean right seven times in ten.
 """
 
 from __future__ import annotations
@@ -18,10 +21,11 @@ from pathlib import Path
 from nightshift.contracts import SERVICES
 from nightshift.responder.evidence import CaseEvidence
 from nightshift.responder.model import Contribution, Diagnosis, Hypothesis
-from nightshift.responder.runbook import UNKNOWN, candidates
+from nightshift.responder.runbook import CAUSES, UNKNOWN, candidates
 
 SIGNATURES_PATH = Path(__file__).with_name("signatures.json")
 KEEP = 8
+KEEP_REPAIRS = 0.02  # causes less likely than this do not matter for a decision
 #: A new kind of fault tends to log things we have never seen.
 UNFAMILIAR_GIVEN_UNKNOWN = (0.4, 0.3, 0.3)
 
@@ -32,18 +36,24 @@ Odds = dict[str, list[float]]  # feature -> weight per level
 class Signatures:
     weights: dict[str, Odds]  # cause -> feature -> [weight at level 0, 1, 2]
     temperature: float
+    doubt: float = 0.0  # added to "unknown", in log-odds; fitted with the temperature
 
     @classmethod
     def load(cls, path: Path = SIGNATURES_PATH) -> Signatures:
         data = json.loads(path.read_text(encoding="utf-8"))
-        return cls(data["weights"], data["temperature"])
+        return cls(data["weights"], data["temperature"], data.get("doubt", 0.0))
 
     def save(self, path: Path = SIGNATURES_PATH, **meta: object) -> None:
         rounded = {
             cause: {f: [round(x, 3) for x in w] for f, w in odds.items()}
             for cause, odds in self.weights.items()
         }
-        data = {"meta": meta, "temperature": round(self.temperature, 3), "weights": rounded}
+        data = {
+            "meta": meta,
+            "temperature": round(self.temperature, 3),
+            "doubt": round(self.doubt, 3),
+            "weights": rounded,
+        }
         path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
 
 
@@ -72,34 +82,19 @@ TRACE_FEATURES = {
     "refuses_calls",
     "refused_callers",
     "cannot_reach",
+    "cannot_reach_all",
     "provider_fails",
     "slow_wire",
+    "slow_wire_size",
+    "none_lost",
     "lost_calls",
     "others_affected",
     "caller_affected",
 }
 
 
-#: Features that mostly restate one another. The strongest counts in full, the next half, ...
-#: Without this, one slow database would be "proved" three times over.
-FAMILIES: tuple[frozenset[str], ...] = (
-    frozenset({"latency", "slow_inside", "workers_busy"}),
-    frozenset({"errors", "fails_inside"}),
-    frozenset({"refuses_calls", "refused_callers", "load_down"}),
-    frozenset({"deepest", "sick_dependency", "explains"}),
-    frozenset({"lost_calls", "log_loss"}),
-)
-REPEAT_DISCOUNT = 0.4
-
-
-def discount_repeats(weights: dict[str, float]) -> dict[str, float]:
-    """Shrink the weaker members of each family. Order of the input does not matter."""
-    out = dict(weights)
-    for family in FAMILIES:
-        members = sorted((f for f in weights if f in family), key=lambda f: -abs(weights[f]))
-        for position, feature in enumerate(members):
-            out[feature] = weights[feature] * REPEAT_DISCOUNT**position
-    return out
+#: These say how big another feature is, so "not seen" would only confuse a reader.
+SIZES = frozenset({"errors_size", "latency_size", "cpu_pinned", "slow_wire_size", "none_lost"})
 
 
 class Ranker:
@@ -114,7 +109,9 @@ class Ranker:
         scored = [
             Hypothesis(component, cause, *self._score(case, component, cause))
             for component, cause in candidates()
-            if (component, cause) not in exclude and component in case.levels
+            if (component, cause) not in exclude
+            and component in case.levels
+            and cause in self._signatures.weights
         ]
         return sorted(scored, key=lambda h: -h.score)
 
@@ -123,37 +120,49 @@ class Ranker:
     ) -> Diagnosis:
         scored = self.score_all(case, exclude)
         best = scored[0].score if scored else 0.0
-        t = self._signatures.temperature
-        total = sum(math.exp((h.score - best) / t) for h in scored)
-        hypotheses = tuple(
-            replace(h, confidence=math.exp((h.score - best) / t) / total) for h in scored[:KEEP]
-        )
+        total = sum(math.exp(h.score - best) for h in scored)
+        judged = [replace(h, confidence=math.exp(h.score - best) / total) for h in scored]
+        hypotheses = tuple(h for i, h in enumerate(judged) if i < KEEP or h.confidence >= KEEP_REPAIRS)
         used = {c.evidence_id for h in hypotheses for c in h.contributions}
+        used |= {
+            case.evidence[h.component, f].id
+            for h in hypotheses
+            if h.cause in CAUSES
+            for f in CAUSES[h.cause].proof
+            if (h.component, f) in case.evidence
+        }
         shown = tuple(e for e in case.evidence.values() if e.id in used)
         return Diagnosis(tick, hypotheses, shown, case.quarantined)
 
     def _score(
         self, case: CaseEvidence, component: str, cause: str
     ) -> tuple[float, float, tuple[Contribution, ...]]:
-        odds = self._signatures.weights.get(cause, {})
+        odds = self._signatures.weights[cause]
+        t = self._signatures.temperature
         reasons: list[Contribution] = []
         weights = {
-            feature: odds[feature][level]
+            feature: odds[feature][level] / t
             for feature, level in case.levels[component].items()
             if feature in odds and source_of(feature) not in self._ignore
         }
-        for feature, weight in discount_repeats(weights).items():
+        for feature, weight in weights.items():
             found = case.evidence.get((component, feature))
             if found:
                 reasons.append(Contribution(found.id, found.text, weight))
-            elif abs(weight) >= 0.5:
+            elif abs(weight) >= 0.4 and feature not in SIZES:
                 name = feature.removeprefix("log_").replace("_", " ")
                 kind = "log lines about " if feature.startswith("log_") else ""
                 reasons.append(Contribution("", f"Not seen: {kind}{name} on {component}", weight))
             else:
                 reasons.append(Contribution("", "", weight))
         score = sum(r.weight for r in reasons)
-        visible = sorted((r for r in reasons if r.text), key=lambda r: -abs(r.weight))
+        if cause == UNKNOWN:
+            score += self._signatures.doubt
+        merged: dict[str, Contribution] = {}
+        for r in reasons:  # one observation can feed two features; show it once
+            first = merged.get(r.text)
+            merged[r.text] = replace(first, weight=first.weight + r.weight) if first else r
+        visible = sorted((r for r in merged.values() if r.text), key=lambda r: -abs(r.weight))
         return score, 0.0, tuple(r for r in visible if abs(r.weight) >= 0.2)[:10]
 
 

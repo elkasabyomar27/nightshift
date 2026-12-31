@@ -1,4 +1,7 @@
-"""Builds the practice (dev) and held-out scenarios. Fully determined by split and index."""
+"""Builds the practice and held-out scenarios. Fully determined by split and index.
+
+Version 1 used train, dev and heldout. Version 2 uses learn, calibrate, tune and fresh.
+"""
 
 from __future__ import annotations
 
@@ -9,9 +12,9 @@ import numpy as np
 
 from nightshift.contracts import SERVICES
 from nightshift.sim.engine import ShopSettings
-from nightshift.sim.faults import FAULTS, HARMLESS, KNOWN_KINDS, NOVEL_KINDS
+from nightshift.sim.faults import FAULTS, HARMLESS, KNOWN_KINDS
 
-Split = Literal["train", "dev", "heldout"]
+Split = Literal["train", "dev", "heldout", "learn", "calibrate", "tune", "fresh"]
 Group = Literal["single", "double", "harmless", "novel"]
 
 WARMUP_TICKS = 70
@@ -35,6 +38,8 @@ class Scenario:
     harmless: str = ""
     harmless_ticks: int = 0
     harmless_size: float = 0.0
+    #: A known cause the responder is made to forget, so that it meets an unknown fault.
+    hidden: str = ""
 
     @property
     def truth(self) -> list[tuple[str, str]]:
@@ -62,6 +67,8 @@ class SplitPlan:
     telltale: float
     red_herrings: float
     unrecorded: float
+    novel_kinds: tuple[str, ...] = ("clock_skew", "descriptor_exhaustion")
+    per_hidden: int = 0  # practice at unknown faults: this many of every known kind
 
 
 PLANS: dict[Split, SplitPlan] = {
@@ -78,6 +85,25 @@ PLANS: dict[Split, SplitPlan] = {
         7_000_000, 12, 48, 12, 12, (0.0, 1.0), (130, 280), (0.8, 1.6), (0.05, 0.35),
         (0.0, 0.08), (1, 14), 0.15, "b", 0.012, 0.5, 0.02, 0.25,
     ),
+    # Version 2 practice: wider than dev, narrower than held-out, old log wording.
+    "learn": SplitPlan(
+        3_000_000, 60, 420, 0, 0, (0.03, 1.0), (140, 260), (0.8, 1.5), (0.0, 0.3),
+        (0.0, 0.06), (1, 12), 0.12, "a", 0.010, 0.5, 0.017, 0.2,
+    ),
+    "calibrate": SplitPlan(
+        4_000_000, 24, 120, 0, 0, (0.03, 1.0), (140, 260), (0.8, 1.5), (0.0, 0.3),
+        (0.0, 0.06), (1, 12), 0.12, "a", 0.010, 0.5, 0.017, 0.2,
+    ),
+    "tune": SplitPlan(
+        5_000_000, 12, 100, 20, 0, (0.03, 1.0), (140, 260), (0.8, 1.5), (0.0, 0.3),
+        (0.0, 0.06), (1, 12), 0.12, "a", 0.010, 0.5, 0.017, 0.2, per_hidden=6,
+    ),
+    # Version 2 held-out: the ranges of version 1's, more runs, two more unknown kinds.
+    "fresh": SplitPlan(
+        11_000_000, 24, 120, 24, 24, (0.0, 1.0), (130, 280), (0.8, 1.6), (0.05, 0.35),
+        (0.0, 0.08), (1, 14), 0.15, "b", 0.012, 0.5, 0.02, 0.25,
+        novel_kinds=("clock_skew", "descriptor_exhaustion", "slow_storage", "connection_quota"),
+    ),
 }  # fmt: skip
 
 
@@ -86,7 +112,9 @@ def build(split: Split, seed: int | None = None) -> list[Scenario]:
     base = plan.seed if seed is None else seed
     rows: list[Scenario] = []
 
-    def add(group: Group, name: str, kinds: tuple[str, ...] = (), harmless: str = "") -> None:
+    def add(
+        group: Group, name: str, kinds: tuple[str, ...] = (), harmless: str = "", hidden: str = ""
+    ) -> None:
         index = len(rows)
         rng = np.random.default_rng([base, index])
         settings = _settings(plan, rng, base + index)
@@ -101,6 +129,7 @@ def build(split: Split, seed: int | None = None) -> list[Scenario]:
                 harmless=harmless,
                 harmless_ticks=_harmless_ticks(harmless, rng),
                 harmless_size=float(rng.uniform(0.3, 1.0)),
+                hidden=hidden,
             )
         )
 
@@ -114,9 +143,12 @@ def build(split: Split, seed: int | None = None) -> list[Scenario]:
     for harmless in HARMLESS:
         for _ in range(plan.per_harmless):
             add("harmless", harmless, harmless=harmless)
-    for kind in NOVEL_KINDS:
+    for kind in plan.novel_kinds:
         for _ in range(plan.per_novel):
             add("novel", kind, (kind,))
+    for kind in KNOWN_KINDS:
+        for _ in range(plan.per_hidden):
+            add("novel", f"hidden-{kind}", (kind,), hidden=kind)
     return rows
 
 

@@ -20,6 +20,8 @@ NEEDED = 3  # abnormal samples ...
 OUT_OF = 4  # ... out of this many
 TREND_TICKS = 12
 FORECAST_TICKS = 180  # half an hour
+REFILL_RISE = 0.03  # the hit ratio has clearly turned upwards
+REFILL_PATIENCE = 8  # samples a refilling cache gets before it counts as an incident
 UNEXPLAINED_LOAD = 1.8  # growth in calls relative to growth in customers
 
 
@@ -59,6 +61,7 @@ class Detector:
         self._hits: dict[tuple[str, str], list[bool]] = {}
         self._since: dict[tuple[str, str], int] = {}
         self._last: dict[tuple[str, str], tuple[float, float]] = {}
+        self._low_since: int | None = None
 
     def update(self, history: History) -> tuple[list[Alert], Baseline | None]:
         """Alerts active right now, and the baseline they were judged against."""
@@ -83,7 +86,27 @@ class Detector:
                     alerts.append(alert)
             alerts.extend(self._volume_alerts(history, baseline, i, service))
         alerts = [self._unexplained_load(a, smooth, baseline) for a in alerts]
+        if self._refilling(history, baseline):
+            alerts = [replace(a, symptom=False) if _follows_refill(a) else a for a in alerts]
         return alerts, baseline
+
+    def _refilling(self, history: History, baseline: Baseline) -> bool:
+        """True while a cache that lost some keys is visibly filling up again by itself.
+
+        A broken cache keeps falling or stays down. One that recovers gets a little time, and
+        customers who notice (errors, slow pages) still raise an incident at once.
+        """
+        usual = float(baseline.median[SERVICES.index("cache"), METRICS.index("hit_ratio")])
+        recent = history.series("cache", "hit_ratio", 6)
+        seen = recent[np.isfinite(recent)]
+        if len(seen) == 0 or usual - seen[-1] < REFILL_RISE:
+            self._low_since = None
+            return False
+        if self._low_since is None:
+            self._low_since = history.tick
+        if history.tick - self._low_since > REFILL_PATIENCE:
+            return False
+        return bool(seen[-1] - seen.min() >= REFILL_RISE)
 
     def _unexplained_load(self, alert: Alert, smooth: Array, baseline: Baseline) -> Alert:
         """More load is normal if customers cause it, and a symptom if they do not."""
@@ -128,7 +151,7 @@ class Detector:
         for metric in ("memory", "disk"):
             recent = history.series(service, metric, TREND_TICKS)
             median = float(baseline.median[i, METRICS.index(metric)])
-            last = float(median_last_axis(recent[-3:]))
+            last = _median(recent[-3:])
             level = median if np.isnan(last) else last
             rise = level - median
             if not rise > 0.07:
@@ -184,6 +207,19 @@ def median_last_axis(values: Array) -> Array:
     pair = np.take_along_axis(ordered, np.stack([low, high], axis=-1), axis=-1)
     result: Array = np.where(count > 0, pair.mean(axis=-1), np.nan)
     return result
+
+
+def _follows_refill(alert: Alert) -> bool:
+    """Fewer hits, and more database reads, are what a refilling cache looks like."""
+    return (alert.service, alert.metric) in {("cache", "hit_ratio"), ("database", "rps")}
+
+
+def _median(values: Array) -> float:
+    """``median_last_axis`` for one short row, without the array overhead."""
+    seen = sorted(v for v in values.tolist() if v == v)
+    if not seen:
+        return float("nan")
+    return float((seen[(len(seen) - 1) // 2] + seen[len(seen) // 2]) / 2)
 
 
 def trend(values: Array) -> float:

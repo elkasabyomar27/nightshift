@@ -53,6 +53,20 @@ def both_found(run: Run, k: int = 3) -> bool:
     return all(t in top for t in run.truth)
 
 
+def said_unknown(run: Run) -> bool:
+    return bool(run.ranking) and run.ranking[0][1] == "unknown"
+
+
+def useless(run: Run, unattended: bool = False) -> bool:
+    """Whether any fix ran that removed no fault, optionally only those nobody approved."""
+    return any(not helped and not (unattended and ok) for _, _, ok, helped in run.actions)
+
+
+def right(run: Run) -> bool:
+    """The first answer was correct. For an unknown fault that means saying "unknown"."""
+    return said_unknown(run) if run.group == "novel" else exact(run, 1)
+
+
 def summarise(runs: list[Run]) -> Json:
     single = [r for r in runs if r.group == "single"]
     double = [r for r in runs if r.group == "double"]
@@ -68,19 +82,32 @@ def summarise(runs: list[Run]) -> Json:
         "novel": {
             "detected": rate(r.detected for r in novel),
             "right_component": rate(placed(r, 1) for r in novel),
-            "admitted_unknown": rate(
-                bool(r.ranking) and r.ranking[0][1] == "unknown" for r in novel
-            ),
+            "admitted_unknown": rate(said_unknown(r) for r in novel),
             "acted_anyway": rate(any(not a[2] for a in r.actions) for r in novel),
             "handed_over": rate(r.escalated for r in novel),
+            "useless_unattended": rate(useless(r, unattended=True) for r in novel),
+            "useless_any": rate(useless(r) for r in novel),
+            "asked_approval": rate(r.asked_approval for r in novel),
+        },
+        "novel_by_kind": {
+            kind: {
+                "right_component": rate(placed(r, 1) for r in rows),
+                "admitted_unknown": rate(said_unknown(r) for r in rows),
+                "useless_unattended": rate(useless(r, unattended=True) for r in rows),
+                "useless_any": rate(useless(r) for r in rows),
+            }
+            for kind, rows in _by(novel, lambda r: r.truth[0][1]).items()
         },
         "false_alarms": _false_alarms(runs, harmless),
-        "per_kind": _per_kind(single + novel),
+        "per_kind": _per_kind(single + [r for r in novel if "-hidden-" not in r.scenario]),
         "per_harmless": {
             name: rate(r.false_alarms > 0 for r in rows)
             for name, rows in _by(harmless, lambda r: r.harmless).items()
         },
         "calibration": _calibration(known),
+        "confidence": _confidence(known),
+        "calibration_all": _calibration(known + novel),
+        "confidence_all": _confidence(known + novel),
     }  # fmt: skip
 
 
@@ -144,6 +171,7 @@ def best_thresholds(runs: list[Run]) -> str:
 def _diagnosis(runs: list[Run]) -> Json:
     seconds = [r.detect_seconds for r in runs if r.detect_seconds is not None]
     repair = [r.resolve_seconds for r in runs if r.fixed and r.resolve_seconds is not None]
+    looks = [r.first_look_seconds for r in runs if r.first_look_seconds is not None]
     detected = [r for r in runs if r.detected]
     return {
         "detected": rate(r.detected for r in runs),
@@ -161,6 +189,10 @@ def _diagnosis(runs: list[Run]) -> Json:
         "handed_over": rate(r.escalated for r in runs),
         "false_recovery_claims": rate(r.false_recovery_claim for r in runs),
         "resolve_median_s": percentile(repair, 0.5),
+        "useless_unattended": rate(useless(r, unattended=True) for r in runs),
+        "useless_any": rate(useless(r) for r in runs),
+        "first_look_median_s": percentile(looks, 0.5),
+        "first_look_p90_s": percentile(looks, 0.9),
     }
 
 
@@ -209,13 +241,32 @@ def _calibration(runs: list[Run]) -> list[Json]:
     for low, high in zip(edges, edges[1:], strict=False):
         rows = [r for r in runs if r.ranking and low <= r.ranking[0][2] < high]
         if rows:
+            share = rate(right(r) for r in rows)
             table.append(
                 {
+                    "low": share["low"],
+                    "high": share["high"],
                     "from": low,
                     "to": min(high, 1.0),
                     "n": len(rows),
                     "said": round(sum(r.ranking[0][2] for r in rows) / len(rows), 3),
-                    "right": round(sum(exact(r, 1) for r in rows) / len(rows), 3),
+                    "right": round(share["value"], 3),
                 }
             )
     return table
+
+
+def _confidence(runs: list[Run]) -> Json:
+    """Two summaries of how far stated confidence is from the truth. Lower is better."""
+    rows = [(r.ranking[0][2], right(r)) for r in runs if r.ranking]
+    if not rows:
+        return {"n": 0, "brier": None, "calibration_error": None}
+    bins: dict[int, list[tuple[float, bool]]] = {}
+    for said, was_right in rows:
+        bins.setdefault(min(9, int(said * 10)), []).append((said, was_right))
+    gap = sum(abs(sum(s for s, _ in b) - sum(w for _, w in b)) for b in bins.values())
+    return {
+        "n": len(rows),
+        "brier": round(sum((s - w) ** 2 for s, w in rows) / len(rows), 4),
+        "calibration_error": round(gap / len(rows), 4),
+    }

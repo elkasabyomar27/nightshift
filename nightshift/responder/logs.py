@@ -42,6 +42,7 @@ TOPICS: dict[str, re.Pattern[str]] = {
 PEER_TOPICS: dict[str, re.Pattern[str]] = {
     "tls": re.compile(r"certificate has expired|x509|notAfter|TLS handshake", re.IGNORECASE),
     "loss": re.compile(r"retransmit|lost packets|packet loss|reset", re.IGNORECASE),
+    "unreached": re.compile(r"connection to \S+ failed|could not connect to", re.IGNORECASE),
 }
 
 #: Ordinary messages that say nothing about a cause.

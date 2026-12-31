@@ -57,6 +57,33 @@ def test_one_bad_sample_is_not_an_incident(session: Make) -> None:
     assert responder.incidents == []
 
 
+@pytest.mark.parametrize("seed", range(41, 47))
+def test_a_cache_that_refills_by_itself_is_not_an_incident(session: Make, seed: int) -> None:
+    shop, responder = session(seed=seed)
+    shop.add_harmless("small_cache_flush", 2, 0.8)
+    settle(shop, responder, 40)
+    assert responder.incidents == []
+
+
+@pytest.mark.parametrize("kind", ["cache_stampede", "cache_eviction"])
+@pytest.mark.parametrize("severity", [0.1, 0.9])
+def test_a_broken_cache_is_still_noticed_quickly(session: Make, kind: str, severity: float) -> None:
+    shop, responder = session()
+    shop.inject(kind, "cache", severity)
+    settle(shop, responder, 6)
+    assert len(responder.incidents) == 1
+
+
+def test_a_cache_stuck_halfway_does_not_stay_excused(session: Make) -> None:
+    """It climbs a little, then stops. The grace period must run out."""
+    shop, responder = session()
+    fault = shop.inject("cache_stampede", "cache", 1.0)
+    settle(shop, responder, 1)
+    fault.severity = 0.0  # from everything lost to 60% lost, and there it stays
+    settle(shop, responder, 14)
+    assert len(responder.incidents) == 1
+
+
 def test_an_outage_is_noticed_within_a_minute(session: Make) -> None:
     shop, responder = session()
     shop.inject("bad_deploy", "catalog", 0.8)

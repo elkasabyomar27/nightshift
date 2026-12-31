@@ -103,6 +103,11 @@ FAULTS: dict[str, FaultSpec] = _catalog(
     # --- held-out only: the responder has no signature for these ---
     FaultSpec("clock_skew", "Clock skew", BACKENDS, 0.2, 0.6, novel=True),
     FaultSpec("descriptor_exhaustion", "File descriptors exhausted", APPS, 0.2, 0.6, novel=True),
+    # --- added for version 2, whose author had read how the two above went wrong ---
+    # magnitude: extra milliseconds per request spent waiting for the disk
+    FaultSpec("slow_storage", "Slow storage", ("orders", "payments", "database"), 80, 500, novel=True),
+    # magnitude: share of inbound connections turned away
+    FaultSpec("connection_quota", "Connection quota reached", BACKENDS, 0.3, 0.8, novel=True),
 )
 
 KNOWN_KINDS: tuple[str, ...] = tuple(k for k, s in FAULTS.items() if not s.novel)
@@ -131,6 +136,9 @@ REPAIRS: Mapping[str, frozenset[str]] = {
     "kill_blocking_transaction": frozenset({"lock_contention"}),
     "flush_dns": frozenset({"dns_failure"}),
     "sync_signing_keys": frozenset({"key_mismatch"}),
+    # Only a person can do these: they are not in the responder's runbook.
+    "move_volume": frozenset({"slow_storage"}),
+    "raise_quota": frozenset({"connection_quota"}),
 }
 
 #: Repairs that take instances out of service for a moment, whether or not they help.

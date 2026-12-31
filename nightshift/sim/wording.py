@@ -151,6 +151,18 @@ CONDITION_LOGS: dict[str, Template] = {
         ("accept failed: too many open files",),
         ("EMFILE when opening socket", "cannot open file: descriptor limit"),
     ),
+    "slow_storage": (
+        "WARN",
+        0.6,
+        ("write to volume finished after {n} ms",),
+        ("fsync needed {n} ms", "I/O wait {n} ms on data volume"),
+    ),
+    "connection_quota": (
+        "ERROR",
+        0.6,
+        ("connection limit reached, turning client away",),
+        ("listener at capacity, new sessions refused", "quota of open sessions used up"),
+    ),
 }
 
 #: Written by the *caller* of a broken component. {peer} is the callee.

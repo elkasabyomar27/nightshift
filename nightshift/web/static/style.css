@@ -249,3 +249,15 @@ h2 { font-size: 27px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
 }
+
+.sub { font-size: 19px; margin: 18px 0 6px; }
+.dot-track .said { position: absolute; top: 50%; width: 3px; height: 20px; transform: translate(-50%, -50%); background: var(--person); border-radius: 2px; }
+.versus .verdict { font-weight: 700; white-space: nowrap; }
+.versus .verdict.worse { color: var(--stop-ink); }
+.versus .verdict.same { font-weight: 400; color: var(--ink-soft); }
+.versus .verdict small { font-weight: 400; color: var(--ink-soft); }
+.dot-row.trust { grid-template-columns: 215px 1fr 84px; }
+@media (max-width: 640px) {
+  .dot-row.trust { grid-template-columns: 1fr 84px; }
+  .versus .verdict small { display: block; }
+}

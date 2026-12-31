@@ -108,8 +108,12 @@ def test_bad_requests_are_refused(client: TestClient) -> None:
 def test_pages_scores_and_reset(client: TestClient, live: Session) -> None:
     assert "Nightshift" in client.get("/").text and client.get("/scores").status_code == 200
     scores = client.get("/api/scores").json()
-    assert scores["summary"]["all_known"]["top1"]["n"] == 300
-    assert scores["unlisted"] == ["clock_skew", "descriptor_exhaustion"]
+    assert scores["summary"]["counts"] == scores["old"]["summary"]["counts"]  # the same incidents
+    assert scores["published"]["summary"]["all_known"]["top1"]["hits"] == 264  # kept as it was
+    assert {r["verdict"] for r in scores["versus"]} >= {"better", "worse"} and scores["looks"] == 1
+    assert scores["unlisted"] == [
+        "clock_skew", "descriptor_exhaustion", "slow_storage", "connection_quota",
+    ]  # fmt: skip
     break_provider(client)
     state = client.post("/api/reset").json()
     assert state["seed"] == 8 and state["injected"] == [] and state["incident"] is None

@@ -10,6 +10,9 @@ Source = Literal["metric", "log", "trace", "change", "graph"]
 Author = Literal["built-in rules", "AI model", "human"]
 
 
+CLOSE = 1 / 3  # a runner-up with this share of the leader's confidence cannot be ruled out
+
+
 class Phase(StrEnum):
     WATCHING = "watching"
     GATHERING = "gathering"
@@ -81,6 +84,15 @@ class Diagnosis:
     @property
     def top(self) -> Hypothesis | None:
         return self.hypotheses[0] if self.hypotheses else None
+
+    @property
+    def rival(self) -> Hypothesis | None:
+        """The second-best cause, if it is too close to the first to rule out."""
+        if len(self.hypotheses) < 2:
+            return None
+        first, second = self.hypotheses[:2]
+        close = second.confidence >= CLOSE * first.confidence and second.confidence >= 0.15
+        return second if close else None
 
 
 @dataclass(frozen=True, slots=True)

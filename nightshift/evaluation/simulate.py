@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from dataclasses import dataclass, field
+from collections.abc import Callable, Collection
+from dataclasses import dataclass, field, replace
 
 from nightshift.contracts import TICK_SECONDS
 from nightshift.evaluation.baselines import BLAMERS, ThresholdWatcher
 from nightshift.evaluation.scenarios import Scenario
 from nightshift.responder.agent import Responder
+from nightshift.responder.evidence import CaseEvidence
 from nightshift.responder.model import Hypothesis, Incident, Phase
 from nightshift.responder.rank import SIGNATURES_PATH, Ranker, Signatures
 from nightshift.sim.engine import Shop
@@ -32,7 +33,9 @@ class Run:
     detected: bool = False
     detect_seconds: float | None = None
     ranking: list[tuple[str, str, float]] = field(default_factory=list)
-    actions: list[tuple[str, str, bool]] = field(default_factory=list)
+    #: (action, target, approved by a person, removed a fault)
+    actions: list[tuple[str, str, bool, bool]] = field(default_factory=list)
+    first_look_seconds: float | None = None  # from the fault to the first diagnosis
     first_fix_cleared: bool = False
     all_cleared: bool = False
     healthy_at_end: bool = False
@@ -54,7 +57,7 @@ class Run:
 
 def run_scenario(scenario: Scenario, make: MakeResponder | None = None) -> Run:
     shop = Shop(scenario.settings)
-    responder = make(shop) if make else Responder(shop)
+    responder = make(shop) if make else Responder(shop, ranker=ranker_for(scenario))
     run = Run(
         scenario.id,
         scenario.group,
@@ -89,14 +92,16 @@ def run_scenario(scenario: Scenario, make: MakeResponder | None = None) -> Run:
         incident = responder.current
         if incident and incident is handled and incident.diagnoses and not run.alternatives:
             run.alternatives = _alternatives(responder, incident)
+            run.first_look_seconds = (tick - scenario.onset + 1) * TICK_SECONDS
         if incident and incident.phase is Phase.AWAITING_APPROVAL:
             run.asked_approval = run.asked_approval or bool(scenario.faults)
             responder.approve()  # the simulated approver always says yes
         if _action_count(responder) > actions_before and scenario.faults:
             attempt = responder.incidents[-1].attempts[-1]
-            run.actions.append((attempt.action, attempt.target, attempt.approved_by_human))
+            helped = set(shop.active_faults) < broken_before
+            run.actions.append((attempt.action, attempt.target, attempt.approved_by_human, helped))
             if len(run.actions) == 1:
-                run.first_fix_cleared = set(shop.active_faults) < broken_before
+                run.first_fix_cleared = helped
         if _claims(responder) > claims_before and scenario.faults and tick >= scenario.onset:
             run.claimed_recovery = True
             if shop.active_faults:
@@ -120,6 +125,54 @@ def run_scenario(scenario: Scenario, make: MakeResponder | None = None) -> Run:
     run.all_cleared = not shop.active_faults
     run.healthy_at_end = shop.health.error < HEALTHY_ERROR
     return run
+
+
+def ranker_for(scenario: Scenario) -> Ranker:
+    """The normal ranker, or one that has never heard of the scenario's hidden cause."""
+    if not scenario.hidden:
+        return Ranker(_FULL)
+    known = {c: w for c, w in _FULL.weights.items() if c != scenario.hidden}
+    return ForgetfulRanker(replace(_FULL, weights=known), scenario.hidden)
+
+
+class ForgetfulRanker(Ranker):
+    """Practice at unknown faults: a cause is hidden, and so is the meaning of its log lines."""
+
+    def __init__(self, signatures: Signatures, hidden: str) -> None:
+        super().__init__(signatures)
+        self._hidden = hidden
+
+    def score_all(
+        self, case: CaseEvidence, exclude: Collection[tuple[str, str]] = ()
+    ) -> list[Hypothesis]:
+        return super().score_all(forget_logs(case, self._hidden), exclude)
+
+
+#: What a service logs about its own fault. Without the runbook entry, nobody would know.
+OWN_TOPIC = {
+    "memory_leak": "memory", "slow_query": "slow_sql", "bad_deploy": "exception",
+    "slow_deploy": "slow_code", "bad_config": "config", "disk_full": "disk",
+    "cache_stampede": "cache_expiry", "cache_eviction": "eviction", "retry_storm": "retry",
+    "connection_leak": "pool", "noisy_neighbour": "cpu", "traffic_flood": "bots",
+    "provider_outage": "provider", "lock_contention": "locks", "crash_loop": "crash",
+    "thread_deadlock": "stuck", "dns_failure": "dns", "key_mismatch": "token",
+}  # fmt: skip
+
+
+def forget_logs(case: CaseEvidence, hidden: str) -> CaseEvidence:
+    """The same case as someone would read it who does not know the hidden cause."""
+    topic = f"log_{OWN_TOPIC.get(hidden, '')}"
+    levels = {}
+    for component, seen in case.levels.items():
+        levels[component] = dict(seen)
+        if topic in seen:
+            found = levels[component].pop(topic)
+            levels[component]["log_unfamiliar"] = max(found, seen.get("log_unfamiliar", 0))
+        if hidden == "expired_certificate" and "log_tls" in seen:
+            levels[component]["log_tls"] = 0
+        if hidden == "packet_loss" and "log_loss" in seen:
+            levels[component]["log_loss"] = 0
+    return CaseEvidence(levels, case.evidence, case.quarantined)
 
 
 ABLATIONS = ("graph", "log", "trace", "metric", "change")

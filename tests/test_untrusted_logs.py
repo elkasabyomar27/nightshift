@@ -6,9 +6,17 @@ import json
 from collections.abc import Callable
 from typing import Any
 
+import httpx
 import pytest
 
-from nightshift.ai.client import PROVIDERS, Message, ModelError, choose_model, find_model
+from nightshift.ai.client import (
+    PROVIDERS,
+    Message,
+    ModelError,
+    OpenAICompatibleModel,
+    choose_model,
+    find_model,
+)
 from nightshift.ai.investigator import ModelInvestigator
 from nightshift.ai.tools import WITHHELD, CaseTools
 from nightshift.contracts import Clock
@@ -182,3 +190,26 @@ def test_model_choice_skips_unsuitable_models() -> None:
     assert choose_model(PROVIDERS[0], offered) == "gemini-3-flash"
     with pytest.raises(ModelError):
         choose_model(PROVIDERS[1], ["whisper-large"])
+
+
+@pytest.mark.parametrize(("code", "asked"), [(503, ["busy", "spare"]), (429, ["busy"])])
+def test_an_overloaded_model_is_replaced_but_a_rate_limit_is_respected(
+    monkeypatch: pytest.MonkeyPatch, code: int, asked: list[str]
+) -> None:
+    seen: list[str] = []
+
+    def post(url: str, **options: Any) -> httpx.Response:
+        seen.append(options["json"]["model"])
+        good = {"choices": [{"message": {"content": "ok"}}]}
+        status = code if seen[-1] == "busy" else 200
+        return httpx.Response(status, json=good, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", post)
+    model = OpenAICompatibleModel("Test", "http://x", "busy", "secret", spares=("spare",))
+    if code == 429:
+        with pytest.raises(ModelError) as caught:
+            model.reply([], [])
+        assert "secret" not in str(caught.value)
+    else:
+        assert model.reply([], [])["content"] == "ok" and model.name == "Test spare"
+    assert seen == asked

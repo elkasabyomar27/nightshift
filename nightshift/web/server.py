@@ -25,6 +25,14 @@ RESULTS = Path(__file__).resolve().parents[2] / "results"
 log = logging.getLogger("nightshift")
 
 
+def _results(name: str) -> dict[str, Any]:
+    path = RESULTS / f"{name}.json"
+    if not path.exists():
+        return {}
+    found: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    return found
+
+
 class Break(BaseModel):
     kind: str
     component: str | None = None
@@ -112,16 +120,18 @@ def create_app(session: Session | None = None, run_clock: bool = True) -> FastAP
 
     @app.get("/api/scores")
     def scores() -> dict[str, Any]:
-        path = RESULTS / "heldout.json"
-        if not path.exists():
-            raise HTTPException(404, "Run: python -m nightshift.evaluation heldout")
-        report: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
-        notes = json.loads((RESULTS / "failure_notes.json").read_text(encoding="utf-8"))
-        dev = json.loads((RESULTS / "dev.json").read_text(encoding="utf-8"))
+        report = _results("fresh")
+        if not report:
+            raise HTTPException(404, "Run: python -m nightshift.evaluation fresh")
+        report.pop("failures", None)
+        old, first = _results("fresh_old"), _results("v1/heldout")
+        report["old"] = {k: old[k] for k in ("commit", "summary")}
+        report["published"] = {k: first[k] for k in ("commit", "when", "summary")}
+        report["notes"] = _results("failure_notes").get("notes", [])
+        report["practice_top1"] = _results("tune")["summary"]["all_known"]["top1"]
+        report["ai"] = _results("ai") or None
         ledger = (RESULTS / "heldout_ledger.jsonl").read_text(encoding="utf-8").splitlines()
-        report["notes"] = notes["notes"]
-        report["dev_top1"] = dev["summary"]["all_known"]["top1"]
-        report["looks"] = len(ledger)
+        report["looks"] = sum(json.loads(x)["seed"] == report["seed"] for x in ledger)
         report["titles"] = {k: s.title for k, s in FAULTS.items()}
         report["unlisted"] = [k for k in FAULTS if k not in CAUSES]
         return report

@@ -86,3 +86,57 @@ Everything on screen says which one produced it.
 5. Evaluation: tune on dev, freeze, run held-out once
 6. Dashboard, checked in a real browser at laptop and phone size
 7. README with the real numbers
+
+# Version 2: safer, and more honest about what it does not know
+
+Written before any version 2 tuning. The scoring rules above still hold; nothing is redefined.
+
+## Data
+
+| Split | Seeds from | Used for |
+|---|---|---|
+| `learn` | 3,000,000 | evidence weights |
+| `calibrate` | 4,000,000 | turning scores into probabilities |
+| `tune` | 5,000,000 | every choice of rule or limit; may be looked at as often as needed |
+| `fresh` | 11,000,000 | scored **once**, after the freeze |
+
+- Version 1's practice runs were too easy: they showed neither the bad confidence nor most of
+  the failures. The new practice splits are wider (weaker faults, slower ramps, more noise and
+  loss, more double faults and cache flushes). They stay inside the held-out ranges and keep the
+  old log wording, so `fresh` still reaches beyond them. It is a smaller step than before.
+- `fresh` uses the ranges and wording of version 1's held-out split, with more runs.
+- Version 1's held-out runs are not used for tuning. Their published summary is what this work
+  set out to fix, so its author has read it.
+
+## Unknown faults
+
+- `clock_skew` and `descriptor_exhaustion` are no longer a surprise to the author. In practice
+  runs, an unknown fault is made by hiding one *known* cause from the responder.
+- Two new kinds, `slow_storage` and `connection_quota`, are added to the simulator now. The
+  responder is not run on them before the `fresh` run, and they are reported apart from the old two.
+
+## Old against new
+
+- The responder of commit `b6942b1`, with its own weights, runs on the same `fresh` scenarios,
+  with the same simulator and the same scoring code. Its published scores stay in `results/v1`.
+- Every measure is shown for both, including those that got worse.
+
+## Extra measures
+
+- On unknown faults: any useless fix, unattended **and** approved. The simulated approver always
+  says yes, so asking more often improves only the first.
+- On known faults: how often it asked, and how often it fixed alone. This is the price of caution.
+- Confidence: Brier score, expected calibration error, and an interval for every row of the table.
+- "Cannot tell delay from loss" is never counted as an exact hit.
+- Time from fault to first diagnosis, because looking longer is not free.
+
+## AI model
+
+A fixed list of incidents on separate seeds, after the freeze, with a hard limit on requests.
+Only answers the model itself gave count as AI. Compared case by case with the built-in answer.
+
+The list is fixed in `nightshift/evaluation/ai_check.py`, on seeds from 12,000,000: six ordinary
+incidents chosen by kind, and the first six where the rules put their best cause below 60%. A
+second opinion matters most there, but that choice favours the model, so the two halves are
+reported apart. At most 40 requests to one named model, and the first rate limit ends the test:
+Google does not publish the free daily limit, and another project shares the key.

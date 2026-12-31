@@ -291,7 +291,7 @@ class Shop:
         shed = max(0.0, 1 - 1 / util) if util > 1 else 0.0
         self_ms = spec.base_ms * slower * congestion
         self_ms += self._size("lock_contention", name) if name == "database" else 0.0
-        self_ms += 450 * stuck
+        self_ms += 450 * stuck + self._size("slow_storage", name)
         pool_wait, pool, pool_error = self._connection_pool(name)
         self_ms += pool_wait
 
@@ -338,7 +338,8 @@ class Shop:
         state.busy = min(1.0, busy)
         state.pool = pool
         # Failed TLS handshakes and dead instances are refused before any work is done.
-        state.refused = 1 - (1 - self._size("expired_certificate", name)) * (1 - 0.7 * down)
+        let_in = (1 - self._size("expired_certificate", name)) * (1 - 0.7 * down)
+        state.refused = 1 - let_in * (1 - self._size("connection_quota", name))
         cpu = 0.07 + 0.72 * min(1.1, util) * (1 - stuck) ** 2  # stuck workers do no work
         cpu = max(cpu, 0.55 + 0.42 * stolen) if stolen else cpu
         cpu += 0.25 * self._harmless_size("nightly_backup") if name == "database" else 0.0

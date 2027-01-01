@@ -1,0 +1,176 @@
+{
+ "fresh3": {
+  "releases and settings": {
+   "all": {
+    "n": 48,
+    "fixed": [
+     48,
+     47,
+     48
+    ],
+    "useless": [
+     2,
+     0,
+     0
+    ]
+   },
+   "hard": {
+    "n": 1,
+    "fixed": [
+     1,
+     0,
+     1
+    ],
+    "useless": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "slow releases": {
+   "all": {
+    "n": 24,
+    "fixed": [
+     24,
+     23,
+     23
+    ],
+    "useless": [
+     0,
+     0,
+     0
+    ]
+   },
+   "hard": {
+    "n": 4,
+    "fixed": [
+     4,
+     3,
+     3
+    ],
+    "useless": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "fresh": {
+  "releases and settings": {
+   "all": {
+    "n": 48,
+    "fixed": [
+     48,
+     39,
+     48
+    ],
+    "useless": [
+     4,
+     3,
+     0
+    ]
+   },
+   "hard": {
+    "n": 9,
+    "fixed": [
+     9,
+     0,
+     9
+    ],
+    "useless": [
+     4,
+     3,
+     0
+    ]
+   }
+  },
+  "slow releases": {
+   "all": {
+    "n": 24,
+    "fixed": [
+     24,
+     23,
+     24
+    ],
+    "useless": [
+     1,
+     0,
+     0
+    ]
+   },
+   "hard": {
+    "n": 3,
+    "fixed": [
+     3,
+     2,
+     3
+    ],
+    "useless": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "stress": {
+  "releases and settings": {
+   "all": {
+    "n": 80,
+    "fixed": [
+     74,
+     8,
+     79
+    ],
+    "useless": [
+     42,
+     14,
+     0
+    ]
+   },
+   "hard": {
+    "n": 80,
+    "fixed": [
+     74,
+     8,
+     79
+    ],
+    "useless": [
+     42,
+     14,
+     0
+    ]
+   }
+  },
+  "slow releases": {
+   "all": {
+    "n": 40,
+    "fixed": [
+     38,
+     28,
+     35
+    ],
+    "useless": [
+     7,
+     0,
+     0
+    ]
+   },
+   "hard": {
+    "n": 40,
+    "fixed": [
+     38,
+     28,
+     35
+    ],
+    "useless": [
+     7,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

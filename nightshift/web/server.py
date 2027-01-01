@@ -25,6 +25,20 @@ RESULTS = Path(__file__).resolve().parents[2] / "results"
 log = logging.getLogger("nightshift")
 
 
+def _exact_shares(node: Any) -> None:
+    """Saved shares are rounded to four digits. Rounding them again on the page can be off by 0.1."""
+    if isinstance(node, list):
+        for item in node:
+            _exact_shares(item)
+    elif isinstance(node, dict):
+        if node.get("n") and "hits" in node and "value" in node:
+            node["value"] = node["hits"] / node["n"]
+        for item in node.values():
+            _exact_shares(item)
+        if node.get("old_rate") and node.get("new_rate"):
+            node["old"], node["new"] = node["old_rate"]["value"], node["new_rate"]["value"]
+
+
 def _results(name: str) -> dict[str, Any]:
     path = RESULTS / f"{name}.json"
     if not path.exists():
@@ -120,12 +134,16 @@ def create_app(session: Session | None = None, run_clock: bool = True) -> FastAP
 
     @app.get("/api/scores")
     def scores() -> dict[str, Any]:
-        report = _results("fresh")
+        report = _results("fresh3")
         if not report:
-            raise HTTPException(404, "Run: python -m nightshift.evaluation fresh")
+            raise HTTPException(404, "Run: python -m nightshift.evaluation fresh3")
         report.pop("failures", None)
-        old, first = _results("fresh_old"), _results("v1/heldout")
+        old, previous = _results("fresh3_v1"), _results("fresh3_v2")
+        first = _results("v1/heldout")
         report["old"] = {k: old[k] for k in ("commit", "summary")}
+        report["previous"] = {k: previous[k] for k in ("commit", "summary")}
+        report["versus"] = report.pop("versus_v2")  # against the version before
+        report["silent"] = _results("silent_changes")
         report["published"] = {k: first[k] for k in ("commit", "when", "summary")}
         report["notes"] = _results("failure_notes").get("notes", [])
         report["practice_top1"] = _results("tune")["summary"]["all_known"]["top1"]
@@ -134,6 +152,7 @@ def create_app(session: Session | None = None, run_clock: bool = True) -> FastAP
         report["looks"] = sum(json.loads(x)["seed"] == report["seed"] for x in ledger)
         report["titles"] = {k: s.title for k, s in FAULTS.items()}
         report["unlisted"] = [k for k in FAULTS if k not in CAUSES]
+        _exact_shares(report)
         return report
 
     @app.get("/")

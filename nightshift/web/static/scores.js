@@ -1,45 +1,62 @@
-// The scores page. Every number comes from results/fresh.json and the files next to it.
+// The scores page. Every number comes from results/fresh3.json and the files next to it.
 import { $, h, percent, tooltip } from "./dom.js";
 
 const range = (r) => `${r.hits} of ${r.n}. With 95% confidence between ${percent(r.low)} and ${percent(r.high)}.`;
 
 export function drawScores(data) {
-  const { summary, comparison, old } = data;
+  const { summary, comparison, old, previous } = data;
   const all = summary.all_known;
-  const was = old.summary;
+  const was = old.summary, before = previous.summary;
   const alarms = summary.false_alarms;
   const first = data.published.summary;
-  const worse = data.versus.filter((r) => r.verdict === "worse");
-  const main = data.versus.filter((r) => r.unit !== "count");
+  const isWorse = (r) => r.verdict === "worse";
+  const two = (rows) => rows.map((r) => ({ ...r, names: ["Version 2", "Version 3"] }));
+  const one = (rows) => rows.map((r) => ({ ...r, names: ["Version 1", "Version 3"] }));
+  const worse = [two(data.versus.filter(isWorse)), one(data.versus_v1.filter(isWorse))];
+  const changes = (s) => s.per_kind.bad_deploy.fixed + s.per_kind.bad_config.fixed;
+  const ofChanges = summary.per_kind.bad_deploy.n + summary.per_kind.bad_config.n;
+  const hard = data.silent.fresh3["releases and settings"].hard;
+  const both = (pick) => `Version 2: ${pick(before)}. Version 1: ${pick(was)}.`;
   $("scores").replaceChildren(
-    h("h1", {}, `On a fault it does not know, it ran a useless fix unasked in ${summary.novel.useless_unattended.hits} of ${summary.novel.useless_unattended.n} cases. Before: ${was.novel.useless_unattended.hits}`),
-    h("p", { class: "lead" }, `Version 2 against version 1, on the same ${summary.counts.total} fresh scenarios that neither had seen. Version 2 was frozen first and then scored ${data.looks === 1 ? "once" : `${data.looks} times`}. In ${summary.novel.useless_any.hits} of the ${summary.novel.useless_any.n} it still asked a person to approve a fix that could not work. The shop is simulated, so these numbers say how the method does here, not in a real company.`),
+    h("h1", {}, `It fixed ${changes(summary)} of ${ofChanges} bad releases and settings, and ran a useless fix unasked in ${summary.novel.useless_unattended.hits} of ${summary.novel.useless_unattended.n} unknown faults`),
+    h("p", { class: "lead" }, `Versions 1, 2 and 3 on the same ${summary.counts.total} fresh scenarios that none had seen. Version 3 was frozen first and then scored ${data.looks === 1 ? "once" : `${data.looks} times`}. By luck only ${hard.n} of the ${ofChanges} was of the kind that version 2 misses, so version 2 fixed ${changes(before)} here. The next section shows the harder tests. In ${summary.novel.useless_any.hits} of the ${summary.novel.useless_any.n} unknown faults it still asked a person to approve a fix that could not work. The shop is simulated, so these numbers say how the method does here, not in a real company.`),
     h("dl", { class: "facts" },
-      fact("Exact cause ranked first", percent(all.top1.value, 1), `Version 1: ${percent(was.all_known.top1.value, 1)}. Known faults only. ${range(all.top1)}`),
-      fact("Known incident fixed", percent(all.fixed.value, 1), `Version 1: ${percent(was.all_known.fixed.value, 1)}. A simulated person always says yes.`),
-      fact("Fixed without asking", percent(all.fixed_unattended.value, 1), `Version 1: ${percent(was.all_known.fixed_unattended.value, 1)}. For the rest it asked, or the fault stayed.`),
-      fact("Two faults, both fixed", percent(summary.double.fixed.value, 1), `Version 1: ${percent(was.double.fixed.value, 1)}. ${count(summary.double.fixed)}.`),
-      fact("False alarms per day", alarms.per_day.toFixed(1), `Version 1: ${was.false_alarms.per_day.toFixed(1)}. ${alarms.count} in ${alarms.days_observed} simulated days.`)),
+      fact("Exact cause ranked first", percent(all.top1.value, 1), `${both((s) => percent(s.all_known.top1.value, 1))} Known faults only. ${range(all.top1)}`),
+      fact("Known incident fixed", percent(all.fixed.value, 1), `${both((s) => percent(s.all_known.fixed.value, 1))} A simulated person always says yes.`),
+      fact("Fixed without asking", percent(all.fixed_unattended.value, 1), `${both((s) => percent(s.all_known.fixed_unattended.value, 1))} For the rest it asked, or the fault stayed.`),
+      fact("Two faults, both fixed", percent(summary.double.fixed.value, 1), `${both((s) => percent(s.double.fixed.value, 1))} ${count(summary.double.fixed)}.`),
+      fact("False alarms per day", alarms.per_day.toFixed(1), `${both((s) => s.false_alarms.per_day.toFixed(1))} ${alarms.count} in ${alarms.days_observed} simulated days.`)),
 
-    section("Version 1 and version 2, side by side", "\u201cWithin noise\u201d means that the 95% intervals overlap, so the difference may be luck.", versusTable(main)),
+    section("Bad releases and settings that leave no trace", "Hard ones are missing from the change list and log nothing that hints at the cause. Version 3 also reads which release, settings and key each service says it runs. Versions 1 and 2 do not have that source, so this is a gain from more evidence, not from better reasoning.",
+      silentTable(data.silent),
+      h("ul", { class: "limits", style: "margin-top:16px" },
+        h("li", {}, "Only the first two rows are a fair test. They hold few hard cases."),
+        h("li", {}, "The cause was found in the hard cases of version 2's old scenarios, so version 3 was made for them."),
+        h("li", {}, "The practice set was built to hold nothing but hard cases, and version 3 was worked on while looking at it."),
+        h("li", {}, "Version 1 fixed most of them by guessing, sometimes with wrong fixes first. That same habit ran useless fixes on unknown faults."),
+        h("li", {}, "When an unlisted change is the only telling clue, version 3 always asks a person before it acts."))),
 
-    section("What got worse", worse.length ? "Every measure on which version 2 did worse, including single fault kinds. Kinds have few incidents each, so small steps there may be luck." : "Nothing measured here got worse.",
-      worse.length ? versusTable(worse, data.titles) : null),
+    section("All three versions, side by side", "The verdicts compare version 3 with each older one. \u201cWithin noise\u201d means that the 95% intervals overlap, so the difference may be luck.", allThree(data)),
+
+    section("What got worse", "Every measure on which version 3 did worse, including single fault kinds. Kinds have few incidents each, so small steps there may be luck.",
+      h("h3", { class: "sub" }, "Against version 2"), worse[0].length ? versusTable(worse[0], data.titles) : h("p", {}, "Nothing measured here."),
+      h("h3", { class: "sub" }, "Against version 1"), worse[1].length ? versusTable(worse[1], data.titles) : h("p", {}, "Nothing measured here."),
+      h("p", { style: "margin-top:16px" }, "Version 3 was also meant to give slow diagnoses sooner and to be less modest on known faults. Neither worked. Two shorter waits were tried in practice. Each saved 10 seconds for the slowest tenth and asked for one or two fewer useless fixes, but lost a silent bad setting. So neither was kept.")),
 
     section("Can you trust its confidence?", `The dot shows how often it was right, with its 95% interval. The blue tick shows what it had said. They should meet. All incidents count here, and on a fault outside the runbook the right answer is \u201cunknown\u201d.`,
-      h("h3", { class: "sub" }, "Version 2"), trust(summary.calibration_all),
-      h("h3", { class: "sub" }, "Version 1"), trust(was.calibration_all),
+      h("h3", { class: "sub" }, "Version 3"), trust(summary.calibration_all),
+      h("h3", { class: "sub" }, "Version 2"), trust(before.calibration_all),
       h("h3", { class: "sub" }, "The same, split by what the fault really was"),
       h("p", {}, "The two groups can err in opposite directions and cancel out above. So look at them apart."),
-      split(summary, was),
-      h("p", { style: "margin-top:16px" }, `Average gap between stated and real: ${percent(summary.confidence_all.calibration_error, 1)}, before ${percent(was.confidence_all.calibration_error, 1)}. On known faults alone: ${percent(summary.confidence.calibration_error, 1)}, before ${percent(was.confidence.calibration_error, 1)}.`)),
+      split(summary, before),
+      h("p", { style: "margin-top:16px" }, `Average gap between stated and real: ${percent(summary.confidence_all.calibration_error, 1)}. ${both((s) => percent(s.confidence_all.calibration_error, 1))} On known faults alone: ${percent(summary.confidence.calibration_error, 1)}. ${both((s) => percent(s.confidence.calibration_error, 1))}`)),
 
-    section("Faults it has never seen", "Version 2's author had read how version 1 failed on the first two kinds. The last two are new, and the responder first met them in this run.", table(
-      ["Fault", "Useless fix unasked", "Version 1", "Any useless fix", "Version 1", "Said \u201cunknown\u201d", "Version 1"],
-      Object.entries(summary.novel_by_kind).map(([kind, r]) => {
-        const o = was.novel_by_kind[kind];
-        return [data.titles[kind], ...["useless_unattended", "useless_any", "admitted_unknown"].flatMap((k) => [count(r[k]), count(o[k])])];
-      }))),
+    section("Faults it has never seen", "The author now knows all four kinds from the older versions. The responder was still not run on them in practice.",
+      [["useless_unattended", "Ran a useless fix without asking"], ["useless_any", "Ran any useless fix, approved ones too"], ["admitted_unknown", "Said \u201cunknown\u201d at once"]].flatMap(([key, title]) => [
+        h("h3", { class: "sub" }, title),
+        table(["Fault", "Version 1", "Version 2", "Version 3"], Object.keys(summary.novel_by_kind).map((kind) =>
+          [data.titles[kind], ...[was, before, summary].map((s) => count(s.novel_by_kind[kind][key]))])),
+      ])),
 
     section("Every kind of fault", `${Object.values(summary.per_kind)[0].n} unseen incidents of each kind. The last ${data.unlisted.length} are not in the runbook, so the right answer is to say so.`, kinds(data)),
 
@@ -55,7 +72,7 @@ export function drawScores(data) {
     data.notes.length ? section("Where it fails, and why", "Found by reading the failed runs afterwards. Nothing was changed to improve these numbers.",
       h("div", { class: "fails" }, data.notes.map((n) => h("article", {}, h("h3", {}, n.title), h("b", {}, n.count), h("p", {}, n.why))))) : null,
 
-    section("Version 1's own scores", `Published on ${data.published.when.slice(0, 10)}, on its own ${first.counts.total} held-out scenarios, and kept unchanged. They differ from the version 1 column above because the scenarios differ.`, table(
+    section("Version 1's own scores", `Published on ${data.published.when.slice(0, 10)}, on its own ${first.counts.total} held-out scenarios, and kept unchanged. They differ from the version 1 column above because the scenarios differ. Version 2's own scores are unchanged in results/v2.`, table(
       ["", "Result", ""],
       [["Exact cause first", percent(first.all_known.top1.value, 1), count(first.all_known.top1)],
        ["Fixed", percent(first.all_known.fixed.value, 1), count(first.all_known.fixed)],
@@ -64,9 +81,10 @@ export function drawScores(data) {
        ["False alarms per day", first.false_alarms.per_day.toFixed(1), `${first.false_alarms.count} in ${first.false_alarms.days_observed} days`]])),
 
     section("How this was measured", "", h("ul", { class: "limits" },
-      h("li", {}, `Version 2 was frozen at commit ${data.commit}. Version 1 is commit ${old.commit}, with its own weights.`),
-      h("li", {}, `On the practice runs used for tuning, version 2 put the exact cause first in ${percent(data.practice_top1.value, 1)}. On fresh ones: ${percent(all.top1.value, 1)}.`),
-      h("li", {}, "Practice for version 2 covered harder conditions than practice for version 1, so the fresh runs were a smaller step for it."),
+      h("li", {}, `Version 3 was frozen at commit ${data.commit}. Version 2 is commit ${previous.commit} and version 1 is ${old.commit}, each with its own weights.`),
+      h("li", {}, `On the practice runs used for tuning, version 3 put the exact cause first in ${percent(data.practice_top1.value, 1)}. On fresh ones: ${percent(all.top1.value, 1)}.`),
+      h("li", {}, "Versions 2 and 3 practised on harder conditions than version 1, so the fresh runs were a smaller step for them."),
+      h("li", {}, "The shop now also sends out what each service runs. Versions 1 and 2 gave exactly their old results in the changed shop."),
       h("li", {}, "A missed incident counts as wrong. A fix counts only if the simulator confirms that the fault is gone and customers are served."),
       h("li", {}, "The same author wrote the shop and the responder. Real incidents are messier, and these scores would be lower there."),
       h("li", {}, "All scores are for the built-in rules, except those under the AI heading."))),
@@ -77,15 +95,38 @@ function show(value, row) {
   return row.unit === "share" || row.label.includes("gap between") ? percent(value, 1) : String(value);
 }
 
+const WORDS = { better: "Better", worse: "Worse", same: "Same" };
+const verdict = (r) => h("td", { class: `verdict ${r.verdict}` }, WORDS[r.verdict],
+  r.clear === false && r.verdict !== "same" ? h("small", {}, " within noise") : null);
+
+function allThree(data) {
+  const first = new Map(data.versus_v1.map((r) => [r.label, r]));
+  const rows = data.versus.filter((r) => r.unit !== "count");
+  return h("div", { class: "table-wrap" }, h("table", { class: "simple versus" },
+    h("thead", {}, h("tr", {}, ["Measure", "Version 1", "Version 2", "Version 3", "Against 2", "Against 1"].map((x) => h("th", { scope: "col" }, x)))),
+    h("tbody", {}, rows.map((r) => {
+      const o = first.get(r.label);
+      const line = h("tr", {}, h("td", {}, r.label), ...[o.old, r.old, r.new].map((v) => h("td", {}, show(v, r))), verdict(r), verdict(o));
+      if (r.old_rate) tooltip(line, `Version 1: ${range(o.old_rate)} Version 2: ${range(r.old_rate)} Version 3: ${range(r.new_rate)}`);
+      return line;
+    }))));
+}
+
+function silentTable(silent) {
+  const sets = [["fresh3", "Fresh, unseen by all"], ["fresh", "Version 2's old scenarios, replayed"], ["stress", "Practice, hard ones only"]];
+  return table(["Scenarios", "Hard cases", "Version 1 fixed", "Version 2 fixed", "Version 3 fixed"],
+    sets.flatMap(([key, name]) => Object.entries(silent[key]).map(([what, r]) =>
+      [`${name}: ${what}`, `${r.hard.n} of ${r.all.n}`, ...r.hard.fixed])));
+}
+
 function versusTable(rows, titles = {}) {
-  const words = { better: "Better", worse: "Worse", same: "Same" };
   const name = (label) => label.replace(/^(\w+):/, (_, kind) => `${titles[kind] ?? kind}:`);
   return h("div", { class: "table-wrap" }, h("table", { class: "simple versus" },
-    h("thead", {}, h("tr", {}, ["Measure", "Version 1", "Version 2", "Verdict"].map((x) => h("th", { scope: "col" }, x)))),
+    h("thead", {}, h("tr", {}, ["Measure", ...(rows[0]?.names ?? ["Before", "Now"]), "Verdict"].map((x) => h("th", { scope: "col" }, x)))),
     h("tbody", {}, rows.map((r) => {
       const line = h("tr", {}, h("td", {}, name(r.label)), h("td", {}, show(r.old, r)), h("td", {}, show(r.new, r)),
-        h("td", { class: `verdict ${r.verdict}` }, words[r.verdict], r.clear === false && r.verdict !== "same" ? h("small", {}, " within noise") : null));
-      if (r.old_rate) tooltip(line, `Version 1: ${range(r.old_rate)} Version 2: ${range(r.new_rate)}`);
+        verdict(r));
+      if (r.old_rate) tooltip(line, `${r.names[0]}: ${range(r.old_rate)} ${r.names[1]}: ${range(r.new_rate)}`);
       return line;
     }))));
 }
@@ -114,7 +155,7 @@ function split(now, before) {
     return [[right(known), known.n], [right(all) - right(known), all.n - known.n]].map(([r, n]) => n ? `${r} of ${n}` : "none");
   };
   const [k, u] = [0, 1];
-  return table(["It said", "Known faults, right", "Version 1", "Unknown faults, right", "Version 1"],
+  return table(["It said", "Known faults, right", "Version 2", "Unknown faults, right", "Version 2"],
     now.calibration_all.map((c) => {
       const a = cells(now, c.from), b = cells(before, c.from);
       return [`${percent(c.from)} to ${percent(c.to)}`, a[k], b[k], a[u], b[u]];
@@ -122,7 +163,7 @@ function split(now, before) {
 }
 
 function aiSection(ai) {
-  const name = "Does the AI model help?";
+  const name = "Does the AI model help? Measured with version 2";
   if (!ai) return section(name, "Not measured. All scores on this page are for the built-in rules.");
   const { all, ordinary, unsure } = ai.counts;
   const told = (c) => `it corrected ${c.corrected} of their wrong answers and spoiled ${c.broken} of their right ones`;

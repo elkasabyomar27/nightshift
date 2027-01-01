@@ -33,112 +33,131 @@ Things to try:
 
 ## Results
 
-This is version 2. It was made to be safer and more honest about what it does not know. It was
-frozen in commit `cb2f7fb` and then scored **once** on 912 unseen scenarios: 624 incidents with
-known faults (120 of them two faults at once), 192 harmless events and 96 faults that are not in
-the runbook. Version 1 (commit `b6942b1`) ran on the same scenarios.
+This is version 3. It repairs the main weakness of version 2: bad releases and settings that left no
+trace. It was frozen in commit `55ac557` and then scored **once** on 912 scenarios that no version
+had seen: 624 incidents with known faults (120 of them two faults at once), 192 harmless events and
+96 faults that are not in the runbook. Version 1 (`b6942b1`) and version 2 (`cb2f7fb`) ran on the
+same scenarios.
 
-| | Version 1 | Version 2 | |
+| | Version 1 | Version 2 | Version 3 |
 |---|---|---|---|
-| **Unknown fault**: ran a useless fix without asking | 59.4% (57 of 96) | **0%** (0 of 96) | better |
-| Unknown fault: ran a useless fix, approved or not | 65.6% | 37.5% (36 of 96) | better |
-| Unknown fault: said at once that it did not know | 34.4% | 66.7% (64 of 96) | better |
-| **Known fault**: exact cause ranked first | 88.3% | **94.9%** (592 of 624) | better |
-| Known fault: fixed | 94.4% | 95.0% (593 of 624) | within noise |
-| Known fault: fixed without asking anyone | 64.9% | 64.7% (404 of 624) | within noise |
-| Known fault: ran a useless fix | 8.8% | 0.6% (4 of 624) | better |
-| **Two faults**: both fixed | 89.2% | 93.3% (112 of 120) | within noise |
-| **False alarms** per simulated day | 1.33 (20) | 0.27 (4 in 15.1 days) | better |
-| Noticed | 98.6% | 98.6% (615 of 624) | same |
-| Said "recovered" when it was not | 5 of 624 | 5 of 624 | same |
+| **Bad releases and settings**: fixed | 48 of 48 | 47 of 48 | **48 of 48** |
+| **Unknown fault**: ran a useless fix without asking | 60.4% (58 of 96) | 0% | **0%** (0 of 96) |
+| Unknown fault: ran a useless fix, approved or not | 65.6% | 38.5% (37) | 26.0% (25 of 96) |
+| Unknown fault: said at once that it did not know | 34.4% | 65.6% (63) | 74.0% (71 of 96) |
+| **Known fault**: exact cause ranked first | 89.3% | 96.8% | **97.1%** (606 of 624) |
+| Known fault: fixed | 94.6% | 96.8% | 97.8% (610 of 624) |
+| Known fault: fixed without asking anyone | 69.4% | 67.3% | 67.1% (419 of 624) |
+| Known fault: ran a useless fix | 8.0% | 0.3% | 0.3% (2 of 624) |
+| **Two faults**: both fixed | 84.2% | 92.5% | 95.8% (115 of 120) |
+| **False alarms** per simulated day | 1.21 (18) | 0.27 (4) | 0.27 (4 in 14.9 days) |
+| Noticed | 99.2% | 99.2% | 99.2% (619 of 624) |
+| Said "recovered" when it was not | 4 of 624 | 3 of 624 | 3 of 624 |
 
-"Within noise" means that the 95% intervals overlap. A missed incident counts as wrong. The
-simulated approver always says yes, even to a useless fix. A careful person would do better.
+Every difference between versions 2 and 3 in this table is within noise: the 95% intervals overlap.
+A missed incident counts as wrong. The simulated approver always says yes, even to a useless fix. A
+careful person would do better.
+
+### Bad releases and settings that leave no trace
+
+In its own test, version 2 fixed 39 of 48. All nine misses were **hard cases**: the change was
+missing from the change list, and the fault logged nothing useful. Every other one was fixed. With an
+unknown fault in the same place, seven of the nine looked exactly the same to it. So no threshold
+could have helped, only new evidence. Version 1 fixed them by guessing, sometimes after wrong fixes.
+
+Version 3 also reads which release, settings and signing key each service says it runs. If that is
+missing from the change list, it is a clue. Harmless changes go unlisted too, and some reports are
+late or lost, so the clue can mislead. If it is the only telling one, a person must approve the fix.
+
+| Hard cases fixed | Version 1 | Version 2 | Version 3 |
+|---|---|---|---|
+| The fresh run above, unseen by all | 1 of 1 | 0 of 1 | 1 of 1 |
+| Version 2's old scenarios, replayed | 9 of 9 | 0 of 9 | 9 of 9 |
+| Practice scenarios built to be hard | 74 of 80 | 8 of 80 | 79 of 80 |
+
+**Only the first row is a fair test, and it holds a single hard case.** That is why version 2 did so
+well this time. The cause was found in the second row, and version 3 was worked on while looking at
+the third. In those 80, versions 1 and 2 ran a useless fix in 42 and 14 cases, version 3 in none.
+
+The gain comes from a data source that versions 1 and 2 do not read, not from better reasoning. Slow
+releases gained less: hard ones in practice went from 28 to 35 of 40, where version 1 fixed 38. When
+the report is lost, a silent change still looks like an unknown fault, and it is handed over.
 
 ### What got worse
 
-- **Bad releases and bad settings: 39 of 48 fixed. Version 1 fixed all 48.** When neither the logs
-  nor the change list says anything, they look just like an unknown fault. Version 2 mostly hands
-  over where version 1 guessed. In three of the nine it asked to run a wrong fix.
-- **On known faults alone, confidence is further from the truth** (average gap 3.8 points, before
-  1.6). It is now too modest: when it said 80 to 95%, it was right 132 times out of 132.
-- **Some diagnoses take longer.** The slowest tenth now take 150 seconds or more, before 110. The
-  median is still 70.
-- **Two faults fixed with no person involved**: 44%, before 48%. Within noise.
-- Small steps down, within luck: delayed links (21 of 24 fixed, before 23), lossy links (20, before
-  21) and slow releases (23, before 24).
+Against version 2, all small enough to be luck:
+
+- It asks a person more often: 192 of 624 known faults, before 185.
+- One known fault fewer was fixed without asking: 419, before 420.
+- Over all faults, confidence is 2.4 points from the truth on average, before 2.3.
+
+Still worse than version 1:
+
+- **Some diagnoses take longer.** The slowest tenth take 150 seconds or more, against 110.
+- **Confidence on known faults is too modest**: 4.1 points from the truth on average, against 2.4.
+  When it said 80 to 95%, it was right 177 times out of 178.
+- Two faults fixed with no person involved: 45%, against 50%. Recovery takes 180 seconds in the
+  median, against 170. Slow releases, expired certificates and DNS failures: 23 of 24 fixed each,
+  against 24.
+
+Version 3 was meant to improve the first two as well, and **did not**. Two shorter waits were tried in
+practice. Each brought the slowest tenth from 130 to 120 seconds and ran one or two fewer useless
+fixes, but lost a silent bad setting. Those come first, so neither was kept. Retraining did not make
+the confidence on known faults better, and nothing was set by hand to make it look better.
 
 ### Can you trust its confidence?
 
-All incidents, known and unknown. On an unknown fault, only "unknown" is right.
+Version 3, split by what the fault really was. On an unknown fault, only "unknown" is right.
 
-| It said | Version 1 was right | Version 2 was right |
+| It said | Known faults, right | Unknown faults, right |
 |---|---|---|
-| under 40% | 20% of 20 | 67% of 6 |
-| 40 to 60% | 35% of 71 | 57% of 44 |
-| 60 to 80% | 51% of 53 | 74% of 38 |
-| 80 to 95% | 77% of 86 | 92% of 154 |
-| over 95% | 97% of 478 | 98% of 465 |
+| under 40% | 2 of 4 | 2 of 2 |
+| 40 to 60% | 6 of 11 | 4 of 7 |
+| 60 to 80% | 10 of 11 | 27 of 31 |
+| 80 to 95% | 177 of 178 | **10 of 22** |
+| over 95% | 411 of 412 | 28 of 33 |
 
-The average gap fell from 7.0 to 2.0 points, but part of that is two opposite errors cancelling
-out. Version 2, split by what the fault really was:
-
-| Version 2 said | Known faults, right | Unknown faults, right |
-|---|---|---|
-| under 40% | 4 of 6 | none |
-| 40 to 60% | 6 of 14 | 19 of 30 |
-| 60 to 80% | 17 of 25 | 11 of 13 |
-| 80 to 95% | 132 of 132 | **9 of 22** |
-| over 95% | 433 of 434 | 25 of 31 |
-
-So on known faults a high number can be trusted, and is even too modest. On a fault it has never
-seen, a high number can be badly wrong. Version 1 was worse there: above 80% it was right 29 times
-out of 59, against 34 out of 53 now.
+So on known faults a high number can be trusted. On a fault it has never seen, a high number can be
+badly wrong.
 
 ### Where it fails
 
-- **Faults it has never seen.** Two of the four kinds were known to the author from version 1, and
-  it said "unknown" at once in 44 of 48 of those. On the two new kinds it did so in only 20 of 48.
-  Refused connections were taken for an expired certificate in 18 of 24, with up to 97%
-  confidence. It never acted alone, but on the new kinds a person was asked for, and approved, a
-  useless fix in 32 of 48. Version 1 ran one in 38 of 48, so that part has barely improved. On the
-  two older kinds it fell from 25 to 4 of 48.
-- **Two faults at once.** The gain is small and may be luck. Version 1 also did better on these
-  runs (89%) than in its own test (77%), so do not compare 77% with 93%.
-- **Quiet second faults.** In 5 of 120 double faults it reported recovery with one fault left. The
-  other one was too weak to raise an alert: a busy host in three cases, a poor link in two.
-- **Weak trouble goes unseen**: 9 of 504 single faults, mostly busy hosts and lossy links.
-- **False alarms.** One of 24 short cache flushes still raised one. In version 1 it was 17 of 24.
-
-Lookalikes are no longer a main weakness. Version 1 took a slow query for a noisy neighbour in 11
-of 24 and delay for packet loss in 5 of 24. Version 2 did neither. It called 2 of each "unknown".
+- **Refused connections look like an expired certificate.** It ran a useless fix in 17 of 24
+  connection quota runs, each approved by the simulated person. Version 2 did the same.
+- **Slow storage on the database looks like a blocked transaction**: 6 of 24, before 14.
+- **Weak trouble goes unseen**: 5 of 504 single faults, all poor links and busy hosts.
+- **Quiet second faults.** In 3 of 120 double faults it reported recovery with one fault left.
+- **False alarms.** 4 of 24 short cache flushes raised one, as in version 2. In version 1 it was 18.
 
 ### Against simple methods
 
 | | Nightshift | Simple method |
 |---|---|---|
-| Right component first | 97.8% | 72.6% blame the loudest service |
-| | | 75.6% blame the first to alert |
-| | | 74.0% blame the deepest alerting service |
-| Fixed | 95.0% | 11.5% restart the loudest service |
-| Incidents noticed | 98.6% | 90.7% fixed thresholds, tuned on version 1's practice runs |
-| False alarms per day | 0.27 | 8.5 fixed thresholds |
+| Right component first | 98.2% | 73.4% blame the loudest service |
+| | | 76.8% blame the first to alert |
+| | | 75.3% blame the deepest alerting service |
+| Fixed | 97.8% | 11.9% restart the loudest service |
+| Incidents noticed | 99.2% | 92.2% fixed thresholds, tuned on version 1's practice runs |
+| False alarms per day | 0.27 | 8.9 fixed thresholds |
 
-With one source of evidence removed, the exact cause came first in 67.8% (no metrics), 86.4% (no
-traces), 89.3% (no logs), 90.9% (no changes) and 95.5% (no dependency graph). The last is no worse
+With one source of evidence removed, the exact cause came first in 69.4% (no metrics), 87.0% (no
+traces), 91.0% (no changes), 92.6% (no logs) and 97.4% (no dependency graph). The last is no worse
 than with the graph, so the graph adds nothing on top of the traces.
 
 ### How it was measured
 
-The rules for both versions were written in [PLAN.md](PLAN.md) before the work. Learning,
+The rules for all versions were written in [PLAN.md](PLAN.md) before the work. Learning,
 calibration, practice and fresh runs use separate seeds. Fresh runs also change severity, timing,
-traffic, log wording and data loss. `results/heldout_ledger.jsonl` lists every look at held-out runs.
+traffic, log wording and data loss. `results/heldout_ledger.jsonl` lists every look at held-out runs,
+and the one replay of version 3 on version 2's old scenarios.
 
-- To practise unknown faults, one *known* cause is hidden from the responder. The plain practice
-  run flatters it here (no useless fix in 126), because training saw those kinds unnamed. With
-  weights that never met the kind it ran a useless fix in 21 of 126, 2 of them unasked.
-- Version 1's own scores are unchanged in `results/v1`: 88.0% exact cause first, 93.7% fixed, and
-  1.27 false alarms per day, on its 420 held-out scenarios.
+- The author now knows all four unknown faults from the older versions. The responder was still not
+  run on them in practice. There, one *known* cause is hidden from the responder instead.
+- The shop now also sends out what each service runs. In the changed shop, versions 1 and 2 gave
+  exactly their old results.
+- Older scores are unchanged: version 1 in `results/v1` (88.0% exact cause first, on its 420
+  scenarios) and version 2 in `results/v2` (94.9%, on its 912). The scenarios differ, so compare
+  versions only within one table.
 - The scores page shows every measure and every kind of fault. Raw runs are in `results/`.
 
 ## How it works
@@ -149,7 +168,7 @@ flowchart LR
   subgraph sim [Simulator, knows the fault]
     shop[8 services, 21 + 4 fault kinds]
   end
-  shop -- metrics, logs, traces, changes --> detect
+  shop -- metrics, logs, traces, changes, running versions --> detect
   subgraph responder [Responder, never told the fault]
     detect[Detect] --> group[Group alerts] --> rank[Rank causes with evidence]
     rank --> gate{Safety gate}
@@ -172,12 +191,14 @@ flowchart LR
 - **Ranking**: every pair of component and cause gets a score that adds up signed clues, and so
   does "unknown". The scores become probabilities, calibrated on fault kinds that were left out of
   training. The weights come from training runs (`signatures.json`). The page shows each clue.
+- **Unlisted changes**: what a service says it runs is compared with the change list.
 - **When it is not sure**, it looks longer, up to two minutes. Then it asks, says which two causes
   it cannot tell apart, or hands over.
 - **Safety gate** (`responder/safety.py`): sits in front of the shop, not in the page. Risky
   actions, changes to the database, confidence below 80%, causes without a telling clue, and
   every fix after a useless one need approval. Below 40% it does not even ask, unless there is a
-  telling clue. It stops after three attempts.
+  telling clue. An unlisted change alone always needs approval. A recent change is no reason to ask
+  when "unknown" fits better. It stops after three attempts.
 - **The answer stays hidden**: the responder package may not import the simulator, telemetry has
   no field for the fault, and a test shows that it behaves the same when it can reach nothing
   but `execute`.
@@ -197,8 +218,8 @@ With a hosted service, the simulated telemetry of the case is sent there. The mo
 read-only tools and no route to a fix. Everything it writes is labelled, and if it fails the
 built-in rules take over.
 
-**Does it help? Not measurably.** We asked `gemini-3.5-flash-lite` about 12 incidents, after the
-freeze, on separate seeds:
+**Does it help? Not measurably.** This was measured with **version 2** and not repeated. We asked
+`gemini-3.5-flash-lite` about 12 incidents, on separate seeds:
 
 | First diagnosis right | Built-in rules | Gemini | Corrected | Spoiled |
 |---|---|---|---|---|
@@ -221,8 +242,8 @@ uv run ruff check .
 uv run python -m nightshift.evaluation tune
 ```
 
-`python -m nightshift.evaluation fresh` repeats the fresh run for both versions and adds a line to
-the ledger. If you change the responder, use a new `--seed` with `--why`; the old one is spent.
+`python -m nightshift.evaluation fresh3` repeats the fresh run for all three versions and adds a line
+to the ledger. `python -m nightshift.evaluation.silent` counts the hard cases again. If you change the responder, use a new `--seed` with `--why`; the old one is spent.
 `python -m nightshift.evaluation.train` learns the weights again, in about four minutes.
 
 ## Limits
@@ -233,6 +254,8 @@ the ledger. If you change the responder, use a new `--seed` with `--why`; the ol
   any other real system.
 - Hidden instructions in logs are found by their wording. A forged log that merely describes a
   false symptom is not recognised; the rule against acting on logs alone limits the damage.
+- It is assumed that a service can say which release, settings and key it runs. Many real ones can, but
+  not all.
 - Some runbook fixes only buy time. Restarting a leaking service does not remove the leak.
 - The dashboard is a local demo for one person, with no login. It listens on this computer only.
 

@@ -119,6 +119,21 @@ def test_pages_scores_and_reset(client: TestClient, live: Session) -> None:
     assert state["seed"] == 8 and state["injected"] == [] and state["incident"] is None
 
 
+def test_scores_compare_three_versions_on_the_same_incidents(client: TestClient) -> None:
+    scores = client.get("/api/scores").json()
+    versions = [scores["old"], scores["previous"], scores]
+    assert len({v["commit"] for v in versions}) == 3
+    assert len({str(v["summary"]["counts"]) for v in versions}) == 1
+    measures = [[r["label"] for r in rows if r["unit"] != "count"]
+                for rows in (scores["versus"], scores["versus_v1"])]  # fmt: skip
+    assert measures[0] == measures[1]  # the page puts them in one table
+    unattended = scores["summary"]["all_known"]["fixed_unattended"]
+    assert unattended["value"] == unattended["hits"] / unattended["n"]  # not rounded twice
+    kinds = ("bad_deploy", "bad_config")
+    fixed = [sum(v["summary"]["per_kind"][k]["fixed"] for k in kinds) for v in versions]
+    assert fixed == scores["silent"]["fresh3"]["releases and settings"]["all"]["fixed"]
+
+
 def test_requests_from_another_site_are_refused(client: TestClient) -> None:
     assert client.post("/api/reset", headers={"origin": "https://evil.example"}).status_code == 403
     assert client.post("/api/reset", headers={"origin": "http://testserver"}).status_code == 200

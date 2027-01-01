@@ -1,0 +1,32 @@
+{
+ "version": 3,
+ "commit": "55ac557",
+ "notes": [
+  {
+   "title": "Refused connections still look like an expired certificate",
+   "count": "16 of 24 connection quota runs put the certificate first; 17 of 24 ran a useless fix, all approved",
+   "why": "A service at its connection limit refuses calls at once, just as one with an expired certificate does. Version 3 changed nothing here and is no better than version 2. It never acted alone, but the simulated person always agrees. A real one might too."
+  },
+  {
+   "title": "Slow storage on the database looks like a blocked transaction",
+   "count": "6 of 24 slow storage runs, all approved; version 2 had 14",
+   "why": "The cases it once took for a slow release are mostly called unknown now, because neither the change list nor the service shows a change. The ones taken for a stuck lock are left."
+  },
+  {
+   "title": "A silent change stays invisible when its report is lost",
+   "count": "1 of 5 silent, unlisted changes in the fresh run; 6 of 120 in the practice set made for them",
+   "why": "The service reports what it runs, but 4 to 8 reports in 100 never arrive. Then nothing points to the change, and it looks like an unknown fault. Version 3 says so and hands over. Version 1 would try fixes until one works."
+  },
+  {
+   "title": "Weak trouble on quiet links and hosts goes unseen",
+   "count": "5 of 504 single faults missed, the same as versions 1 and 2",
+   "why": "Poor links and busy hosts that never pushed a service metric far enough from normal. No diagnosis starts without an alert."
+  },
+  {
+   "title": "Recovery claimed with a second fault still there",
+   "count": "3 of 120 double faults, the same as version 2",
+   "why": "The second fault was too quiet to raise an alert, so every watched metric went back to normal. The report says that recovery was confirmed, and that is wrong."
+  }
+ ],
+ "about": "Written by hand after the fresh run, from results/fresh3_runs.jsonl and results/stress_runs.jsonl. The responder was not changed afterwards."
+}

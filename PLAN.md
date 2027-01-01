@@ -145,3 +145,46 @@ Google does not publish the free daily limit, and another project shares the key
 search for unsure cases went through 80 incidents and found only two, so it now goes through 320 in
 a fixed random order. `fresh-024-slow_query` was then asked once as a trial, before the counted run
 of all 12. The ordinary cases, the 60% limit and the 40 requests did not change.
+
+# Version 3: see changes that nobody wrote down
+
+Written on 2027-01-01, after finding the cause below and before any version 3 code. The scoring
+rules above still hold; nothing is redefined.
+
+## The cause
+
+Version 2 fixed 39 of 48 bad releases and bad settings. To find out why, the nine failed runs of
+the spent `fresh` split were replayed with the hidden facts visible. All nine changes were missing
+from the change list and left no useful log line. Every change that was listed or logged was
+fixed. With an unknown fault put in the same place, seven of the nine gave the same evidence and
+the same confidence. So no limit or weight can tell them apart. Version 1 fixed them by trying one
+repair after another, and that habit ran the useless fixes on unknown faults.
+
+## The change
+
+- **New evidence.** Every service reports which release, settings and signing key it runs. A change
+  of that which is missing from the change list is an *unlisted change*. This is a new data source.
+  Versions 1 and 2 do not read it, so the gain does not come from better reasoning.
+- **It must not give the answer away.** Harmless unlisted changes happen too, as often, against
+  harmless listed ones, as unlisted faulty changes do. Readings arrive up to a minute late. Some
+  never arrive: 4% in practice, 8% in `fresh3`.
+- Shop physics, metrics, logs, traces, the change list and their random streams stay as they were.
+  Versions 1 and 2 must give their recorded results again in the changed simulator.
+- An unlisted change alone never lets a fix run without a person.
+
+## Data
+
+- `learn`, `calibrate` and `tune` as before.
+- `stress` (seeds from 6,000,000) is practice. It has bad releases and settings with no log line and
+  no list entry, and unknown faults that strike just after a harmless change, listed or not, on the
+  same service. Unknown faults are again known causes hidden from the responder.
+- `fresh3` (seeds from 13,000,000) has the ranges of `fresh`. Versions 1, 2 and 3 are scored on it
+  **once**, after the freeze. All four unknown kinds are now known to the author. The responder is
+  still not run on them in practice.
+
+## Before the freeze
+
+- On `tune` and `stress`, useless fixes on unknown faults must not rise against version 2, neither
+  unasked nor approved.
+- Time to first diagnosis and confidence are changed only if `tune` shows a gain that does not cost
+  any of the above.

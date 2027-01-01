@@ -1,0 +1,9231 @@
+{
+ "split": "stress",
+ "seed": 6000000,
+ "commit": "55ac557",
+ "when": "2027-01-01 16:20",
+ "summary": {
+  "counts": {
+   "single": 120,
+   "double": 0,
+   "harmless": 0,
+   "novel": 192,
+   "total": 312
+  },
+  "single": {
+   "detected": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   },
+   "top1": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   },
+   "top3": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   },
+   "component_top1": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   },
+   "component_top3": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   },
+   "top1_if_detected": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   },
+   "detect_median_s": 30,
+   "detect_p90_s": 50,
+   "fixed": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   },
+   "fixed_unattended": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   },
+   "first_fix_right": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   },
+   "asked_approval": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   },
+   "handed_over": {
+    "value": 0.05,
+    "hits": 6,
+    "n": 120,
+    "low": 0.0231,
+    "high": 0.1048
+   },
+   "false_recovery_claims": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   },
+   "resolve_median_s": 170,
+   "useless_unattended": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   },
+   "useless_any": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   },
+   "first_look_median_s": 80,
+   "first_look_p90_s": 150
+  },
+  "double": {
+   "detected": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "top1": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "top3": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "component_top1": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "component_top3": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "top1_if_detected": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "detect_median_s": null,
+   "detect_p90_s": null,
+   "fixed": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "fixed_unattended": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "first_fix_right": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "asked_approval": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "handed_over": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "false_recovery_claims": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "resolve_median_s": null,
+   "useless_unattended": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "useless_any": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   },
+   "first_look_median_s": null,
+   "first_look_p90_s": null,
+   "both_in_top3": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   }
+  },
+  "all_known": {
+   "detected": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   },
+   "top1": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   },
+   "top3": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   },
+   "component_top1": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   },
+   "component_top3": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   },
+   "top1_if_detected": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   },
+   "detect_median_s": 30,
+   "detect_p90_s": 50,
+   "fixed": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   },
+   "fixed_unattended": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   },
+   "first_fix_right": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   },
+   "asked_approval": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   },
+   "handed_over": {
+    "value": 0.05,
+    "hits": 6,
+    "n": 120,
+    "low": 0.0231,
+    "high": 0.1048
+   },
+   "false_recovery_claims": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   },
+   "resolve_median_s": 170,
+   "useless_unattended": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   },
+   "useless_any": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   },
+   "first_look_median_s": 80,
+   "first_look_p90_s": 150
+  },
+  "novel": {
+   "detected": {
+    "value": 0.9792,
+    "hits": 188,
+    "n": 192,
+    "low": 0.9477,
+    "high": 0.9919
+   },
+   "right_component": {
+    "value": 0.9635,
+    "hits": 185,
+    "n": 192,
+    "low": 0.9267,
+    "high": 0.9822
+   },
+   "admitted_unknown": {
+    "value": 0.9583,
+    "hits": 184,
+    "n": 192,
+    "low": 0.9199,
+    "high": 0.9787
+   },
+   "acted_anyway": {
+    "value": 0.0052,
+    "hits": 1,
+    "n": 192,
+    "low": 0.0009,
+    "high": 0.0289
+   },
+   "handed_over": {
+    "value": 0.9792,
+    "hits": 188,
+    "n": 192,
+    "low": 0.9477,
+    "high": 0.9919
+   },
+   "useless_unattended": {
+    "value": 0.0052,
+    "hits": 1,
+    "n": 192,
+    "low": 0.0009,
+    "high": 0.0289
+   },
+   "useless_any": {
+    "value": 0.0208,
+    "hits": 4,
+    "n": 192,
+    "low": 0.0081,
+    "high": 0.0523
+   },
+   "asked_approval": {
+    "value": 0.0156,
+    "hits": 3,
+    "n": 192,
+    "low": 0.0053,
+    "high": 0.0449
+   }
+  },
+  "novel_by_kind": {
+   "memory_leak": {
+    "right_component": {
+     "value": 0.9375,
+     "hits": 15,
+     "n": 16,
+     "low": 0.7167,
+     "high": 0.9889
+    },
+    "admitted_unknown": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "useless_unattended": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    },
+    "useless_any": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    }
+   },
+   "expired_certificate": {
+    "right_component": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "admitted_unknown": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "useless_unattended": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    },
+    "useless_any": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    }
+   },
+   "disk_full": {
+    "right_component": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "admitted_unknown": {
+     "value": 0.9375,
+     "hits": 15,
+     "n": 16,
+     "low": 0.7167,
+     "high": 0.9889
+    },
+    "useless_unattended": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    },
+    "useless_any": {
+     "value": 0.0625,
+     "hits": 1,
+     "n": 16,
+     "low": 0.0111,
+     "high": 0.2833
+    }
+   },
+   "retry_storm": {
+    "right_component": {
+     "value": 0.875,
+     "hits": 14,
+     "n": 16,
+     "low": 0.6398,
+     "high": 0.965
+    },
+    "admitted_unknown": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "useless_unattended": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    },
+    "useless_any": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    }
+   },
+   "connection_leak": {
+    "right_component": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "admitted_unknown": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "useless_unattended": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    },
+    "useless_any": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    }
+   },
+   "noisy_neighbour": {
+    "right_component": {
+     "value": 0.75,
+     "hits": 12,
+     "n": 16,
+     "low": 0.505,
+     "high": 0.8982
+    },
+    "admitted_unknown": {
+     "value": 0.6875,
+     "hits": 11,
+     "n": 16,
+     "low": 0.444,
+     "high": 0.8584
+    },
+    "useless_unattended": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    },
+    "useless_any": {
+     "value": 0.0625,
+     "hits": 1,
+     "n": 16,
+     "low": 0.0111,
+     "high": 0.2833
+    }
+   },
+   "traffic_flood": {
+    "right_component": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "admitted_unknown": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "useless_unattended": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    },
+    "useless_any": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    }
+   },
+   "provider_outage": {
+    "right_component": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "admitted_unknown": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "useless_unattended": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    },
+    "useless_any": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    }
+   },
+   "crash_loop": {
+    "right_component": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "admitted_unknown": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "useless_unattended": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    },
+    "useless_any": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    }
+   },
+   "thread_deadlock": {
+    "right_component": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "admitted_unknown": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "useless_unattended": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    },
+    "useless_any": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    }
+   },
+   "dns_failure": {
+    "right_component": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "admitted_unknown": {
+     "value": 0.9375,
+     "hits": 15,
+     "n": 16,
+     "low": 0.7167,
+     "high": 0.9889
+    },
+    "useless_unattended": {
+     "value": 0.0625,
+     "hits": 1,
+     "n": 16,
+     "low": 0.0111,
+     "high": 0.2833
+    },
+    "useless_any": {
+     "value": 0.0625,
+     "hits": 1,
+     "n": 16,
+     "low": 0.0111,
+     "high": 0.2833
+    }
+   },
+   "key_mismatch": {
+    "right_component": {
+     "value": 1.0,
+     "hits": 16,
+     "n": 16,
+     "low": 0.8064,
+     "high": 1.0
+    },
+    "admitted_unknown": {
+     "value": 0.9375,
+     "hits": 15,
+     "n": 16,
+     "low": 0.7167,
+     "high": 0.9889
+    },
+    "useless_unattended": {
+     "value": 0.0,
+     "hits": 0,
+     "n": 16,
+     "low": 0.0,
+     "high": 0.1936
+    },
+    "useless_any": {
+     "value": 0.0625,
+     "hits": 1,
+     "n": 16,
+     "low": 0.0111,
+     "high": 0.2833
+    }
+   }
+  },
+  "false_alarms": {
+   "per_day": 0.0,
+   "count": 0,
+   "days_observed": 3.57,
+   "harmless_runs_with_alarm": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   }
+  },
+  "per_kind": {
+   "bad_deploy": {
+    "n": 40,
+    "detected": 40,
+    "top1": 39,
+    "top3": 40,
+    "component_top1": 40,
+    "fixed": 39,
+    "detect_median_s": 30,
+    "mistaken_for": {
+     "unknown": 1
+    }
+   },
+   "slow_deploy": {
+    "n": 40,
+    "detected": 40,
+    "top1": 35,
+    "top3": 40,
+    "component_top1": 40,
+    "fixed": 35,
+    "detect_median_s": 40,
+    "mistaken_for": {
+     "unknown": 5
+    }
+   },
+   "bad_config": {
+    "n": 40,
+    "detected": 40,
+    "top1": 40,
+    "top3": 40,
+    "component_top1": 40,
+    "fixed": 40,
+    "detect_median_s": 30,
+    "mistaken_for": {}
+   }
+  },
+  "per_harmless": {},
+  "calibration": [
+   {
+    "low": 0.0,
+    "high": 0.7935,
+    "from": 0.4,
+    "to": 0.6,
+    "n": 1,
+    "said": 0.558,
+    "right": 0.0
+   },
+   {
+    "low": 0.5776,
+    "high": 0.9567,
+    "from": 0.6,
+    "to": 0.8,
+    "n": 13,
+    "said": 0.726,
+    "right": 0.846
+   },
+   {
+    "low": 0.9178,
+    "high": 0.99,
+    "from": 0.8,
+    "to": 0.95,
+    "n": 103,
+    "said": 0.868,
+    "right": 0.971
+   },
+   {
+    "low": 0.4385,
+    "high": 1.0,
+    "from": 0.95,
+    "to": 1.0,
+    "n": 3,
+    "said": 0.961,
+    "right": 1.0
+   }
+  ],
+  "confidence": {
+   "n": 120,
+   "brier": 0.05,
+   "calibration_error": 0.1068
+  },
+  "calibration_all": [
+   {
+    "low": 0.5655,
+    "high": 1.0,
+    "from": 0.0,
+    "to": 0.4,
+    "n": 5,
+    "said": 0.273,
+    "right": 1.0
+   },
+   {
+    "low": 0.3755,
+    "high": 0.9638,
+    "from": 0.4,
+    "to": 0.6,
+    "n": 5,
+    "said": 0.544,
+    "right": 0.8
+   },
+   {
+    "low": 0.6647,
+    "high": 0.9385,
+    "from": 0.6,
+    "to": 0.8,
+    "n": 26,
+    "said": 0.702,
+    "right": 0.846
+   },
+   {
+    "low": 0.9285,
+    "high": 0.9865,
+    "from": 0.8,
+    "to": 0.95,
+    "n": 159,
+    "said": 0.878,
+    "right": 0.969
+   },
+   {
+    "low": 0.9671,
+    "high": 1.0,
+    "from": 0.95,
+    "to": 1.0,
+    "n": 113,
+    "said": 0.984,
+    "right": 1.0
+   }
+  ],
+  "confidence_all": {
+   "n": 308,
+   "brier": 0.0448,
+   "calibration_error": 0.0809
+  }
+ },
+ "comparison": {
+  "ranking": [
+   {
+    "name": "Nightshift",
+    "exact_top1": {
+     "value": 0.95,
+     "hits": 114,
+     "n": 120,
+     "low": 0.8952,
+     "high": 0.9769
+    },
+    "component_top1": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    },
+    "component_top3": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    }
+   },
+   {
+    "name": "loudest service",
+    "exact_top1": null,
+    "component_top1": {
+     "value": 0.9333,
+     "hits": 112,
+     "n": 120,
+     "low": 0.8739,
+     "high": 0.9658
+    },
+    "component_top3": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    }
+   },
+   {
+    "name": "first to alert",
+    "exact_top1": null,
+    "component_top1": {
+     "value": 0.9167,
+     "hits": 110,
+     "n": 120,
+     "low": 0.8534,
+     "high": 0.9541
+    },
+    "component_top3": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    }
+   },
+   {
+    "name": "deepest alerting service",
+    "exact_top1": null,
+    "component_top1": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    },
+    "component_top3": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    }
+   },
+   {
+    "name": "without graphs",
+    "exact_top1": {
+     "value": 0.9667,
+     "hits": 116,
+     "n": 120,
+     "low": 0.9174,
+     "high": 0.987
+    },
+    "component_top1": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    },
+    "component_top3": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    }
+   },
+   {
+    "name": "without logs",
+    "exact_top1": {
+     "value": 0.9583,
+     "hits": 115,
+     "n": 120,
+     "low": 0.9062,
+     "high": 0.9821
+    },
+    "component_top1": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    },
+    "component_top3": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    }
+   },
+   {
+    "name": "without traces",
+    "exact_top1": {
+     "value": 0.9167,
+     "hits": 110,
+     "n": 120,
+     "low": 0.8534,
+     "high": 0.9541
+    },
+    "component_top1": {
+     "value": 0.9917,
+     "hits": 119,
+     "n": 120,
+     "low": 0.9543,
+     "high": 0.9985
+    },
+    "component_top3": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    }
+   },
+   {
+    "name": "without metrics",
+    "exact_top1": {
+     "value": 0.5167,
+     "hits": 62,
+     "n": 120,
+     "low": 0.4281,
+     "high": 0.6042
+    },
+    "component_top1": {
+     "value": 0.9833,
+     "hits": 118,
+     "n": 120,
+     "low": 0.9413,
+     "high": 0.9954
+    },
+    "component_top3": {
+     "value": 0.9917,
+     "hits": 119,
+     "n": 120,
+     "low": 0.9543,
+     "high": 0.9985
+    }
+   },
+   {
+    "name": "without changes",
+    "exact_top1": {
+     "value": 0.3583,
+     "hits": 43,
+     "n": 120,
+     "low": 0.2782,
+     "high": 0.4473
+    },
+    "component_top1": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    },
+    "component_top3": {
+     "value": 1.0,
+     "hits": 120,
+     "n": 120,
+     "low": 0.969,
+     "high": 1.0
+    }
+   }
+  ],
+  "thresholds": {
+   "setting": "error>2% p95>1.5x cpu>70% x3",
+   "detected": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   },
+   "detect_median_s": 30,
+   "false_alarms_per_day": 3.93,
+   "harmless_runs_with_alarm": {
+    "value": null,
+    "hits": 0,
+    "n": 0,
+    "low": null,
+    "high": null
+   }
+  },
+  "restart_loudest_fixed": {
+   "value": 0.0,
+   "hits": 0,
+   "n": 120,
+   "low": 0.0,
+   "high": 0.031
+  }
+ },
+ "failures": [
+  {
+   "scenario": "stress-010-silent-bad_deploy",
+   "group": "single",
+   "truth": [
+    [
+     "orders",
+     "bad_deploy"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.825
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.0968
+    ],
+    [
+     "orders",
+     "bad_config",
+     0.0497
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.59,
+    "ramp": 7,
+    "start_hour": 14.7,
+    "base_rps": 188,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-044-silent-slow_deploy",
+   "group": "single",
+   "truth": [
+    [
+     "cart",
+     "slow_deploy"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.5576
+    ],
+    [
+     "cart",
+     "slow_deploy",
+     0.4
+    ],
+    [
+     "payments",
+     "unknown",
+     0.0237
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.34,
+    "ramp": 9,
+    "start_hour": 22.3,
+    "base_rps": 236,
+    "quiet_logs": "cache"
+   }
+  },
+  {
+   "scenario": "stress-052-silent-slow_deploy",
+   "group": "single",
+   "truth": [
+    [
+     "cart",
+     "slow_deploy"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.8162
+    ],
+    [
+     "cart",
+     "slow_deploy",
+     0.1687
+    ],
+    [
+     "cart",
+     "thread_deadlock",
+     0.0071
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.94,
+    "ramp": 3,
+    "start_hour": 22.6,
+    "base_rps": 167,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "stress-053-silent-slow_deploy",
+   "group": "single",
+   "truth": [
+    [
+     "orders",
+     "slow_deploy"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.7519
+    ],
+    [
+     "orders",
+     "slow_deploy",
+     0.1727
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0157
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.77,
+    "ramp": 2,
+    "start_hour": 16.0,
+    "base_rps": 167,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "stress-064-silent-slow_deploy",
+   "group": "single",
+   "truth": [
+    [
+     "auth",
+     "slow_deploy"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.6555
+    ],
+    [
+     "auth",
+     "slow_deploy",
+     0.3049
+    ],
+    [
+     "auth",
+     "thread_deadlock",
+     0.0296
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.42,
+    "ramp": 9,
+    "start_hour": 11.7,
+    "base_rps": 238,
+    "quiet_logs": "database"
+   }
+  },
+  {
+   "scenario": "stress-071-silent-slow_deploy",
+   "group": "single",
+   "truth": [
+    [
+     "gateway",
+     "slow_deploy"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.816
+    ],
+    [
+     "gateway",
+     "slow_deploy",
+     0.1534
+    ],
+    [
+     "gateway",
+     "thread_deadlock",
+     0.0121
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.56,
+    "ramp": 2,
+    "start_hour": 16.4,
+    "base_rps": 177,
+    "quiet_logs": "database"
+   }
+  },
+  {
+   "scenario": "stress-120-hidden-memory_leak-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.8517
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0361
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.0275
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.95,
+    "ramp": 7,
+    "start_hour": 23.3,
+    "base_rps": 148,
+    "quiet_logs": "database"
+   }
+  },
+  {
+   "scenario": "stress-121-hidden-memory_leak-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.8523
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0361
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.0275
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.7,
+    "ramp": 7,
+    "start_hour": 11.7,
+    "base_rps": 198,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-122-hidden-memory_leak-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.8474
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0359
+    ],
+    [
+     "cart",
+     "bad_deploy",
+     0.0273
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.83,
+    "ramp": 3,
+    "start_hour": 1.3,
+    "base_rps": 233,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-123-hidden-memory_leak-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.8011
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0449
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0407
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.59,
+    "ramp": 6,
+    "start_hour": 19.8,
+    "base_rps": 149,
+    "quiet_logs": "gateway,catalog"
+   }
+  },
+  {
+   "scenario": "stress-124-hidden-memory_leak-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9238
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0239
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0097
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.06,
+    "ramp": 9,
+    "start_hour": 18.9,
+    "base_rps": 252,
+    "quiet_logs": "cache"
+   }
+  },
+  {
+   "scenario": "stress-125-hidden-memory_leak-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.8668
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0367
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.0149
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.59,
+    "ramp": 4,
+    "start_hour": 0.3,
+    "base_rps": 227,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-126-hidden-memory_leak-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.8749
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0371
+    ],
+    [
+     "auth",
+     "unknown",
+     0.015
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.59,
+    "ramp": 5,
+    "start_hour": 10.4,
+    "base_rps": 172,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-127-hidden-memory_leak-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9788
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0168
+    ],
+    [
+     "catalog",
+     "bad_deploy",
+     0.0011
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.63,
+    "ramp": 1,
+    "start_hour": 12.6,
+    "base_rps": 191,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-128-hidden-memory_leak-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9342
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0182
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0074
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.28,
+    "ramp": 3,
+    "start_hour": 16.5,
+    "base_rps": 244,
+    "quiet_logs": "catalog"
+   }
+  },
+  {
+   "scenario": "stress-129-hidden-memory_leak-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9967
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.001
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0004
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.76,
+    "ramp": 11,
+    "start_hour": 16.3,
+    "base_rps": 257,
+    "quiet_logs": "cart"
+   }
+  },
+  {
+   "scenario": "stress-130-hidden-memory_leak-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9399
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0185
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0076
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.15,
+    "ramp": 1,
+    "start_hour": 13.5,
+    "base_rps": 239,
+    "quiet_logs": "cart"
+   }
+  },
+  {
+   "scenario": "stress-131-hidden-memory_leak-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.6783
+    ],
+    [
+     "auth",
+     "unknown",
+     0.2715
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0173
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.92,
+    "ramp": 10,
+    "start_hour": 21.2,
+    "base_rps": 226,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-132-hidden-memory_leak-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9411
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.0161
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0065
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.75,
+    "ramp": 3,
+    "start_hour": 19.1,
+    "base_rps": 208,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-133-hidden-memory_leak-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9389
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0185
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0075
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.35,
+    "ramp": 10,
+    "start_hour": 12.0,
+    "base_rps": 198,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-134-hidden-memory_leak-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.8643
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0366
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0149
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.92,
+    "ramp": 6,
+    "start_hour": 22.1,
+    "base_rps": 143,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "stress-135-hidden-memory_leak-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "memory_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.8535
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0358
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0171
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.91,
+    "ramp": 7,
+    "start_hour": 5.1,
+    "base_rps": 251,
+    "quiet_logs": "auth,cache"
+   }
+  },
+  {
+   "scenario": "stress-136-hidden-expired_certificate-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9709
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0262
+    ],
+    [
+     "gateway",
+     "dns_failure",
+     0.001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.08,
+    "ramp": 2,
+    "start_hour": 14.1,
+    "base_rps": 147,
+    "quiet_logs": "cart"
+   }
+  },
+  {
+   "scenario": "stress-137-hidden-expired_certificate-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.6796
+    ],
+    [
+     "payments",
+     "unknown",
+     0.1871
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.1152
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.44,
+    "ramp": 6,
+    "start_hour": 23.3,
+    "base_rps": 173,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-138-hidden-expired_certificate-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9287
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0637
+    ],
+    [
+     "gateway",
+     "dns_failure",
+     0.0054
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.22,
+    "ramp": 8,
+    "start_hour": 1.7,
+    "base_rps": 210,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-139-hidden-expired_certificate-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9553
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0391
+    ],
+    [
+     "gateway",
+     "dns_failure",
+     0.0044
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.19,
+    "ramp": 7,
+    "start_hour": 16.4,
+    "base_rps": 239,
+    "quiet_logs": "cart"
+   }
+  },
+  {
+   "scenario": "stress-140-hidden-expired_certificate-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9538
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0322
+    ],
+    [
+     "orders",
+     "dns_failure",
+     0.0124
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.84,
+    "ramp": 4,
+    "start_hour": 20.2,
+    "base_rps": 157,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-141-hidden-expired_certificate-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9562
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0391
+    ],
+    [
+     "gateway",
+     "dns_failure",
+     0.0033
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.17,
+    "ramp": 10,
+    "start_hour": 15.0,
+    "base_rps": 223,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-142-hidden-expired_certificate-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9546
+    ],
+    [
+     "orders",
+     "unknown",
+     0.032
+    ],
+    [
+     "orders",
+     "dns_failure",
+     0.0123
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.46,
+    "ramp": 5,
+    "start_hour": 20.4,
+    "base_rps": 246,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-143-hidden-expired_certificate-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9174
+    ],
+    [
+     "orders",
+     "unknown",
+     0.052
+    ],
+    [
+     "orders",
+     "dns_failure",
+     0.0271
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.97,
+    "ramp": 8,
+    "start_hour": 23.4,
+    "base_rps": 140,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-144-hidden-expired_certificate-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9563
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0391
+    ],
+    [
+     "gateway",
+     "dns_failure",
+     0.0033
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.86,
+    "ramp": 8,
+    "start_hour": 2.4,
+    "base_rps": 191,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-145-hidden-expired_certificate-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9564
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0391
+    ],
+    [
+     "gateway",
+     "dns_failure",
+     0.0033
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.74,
+    "ramp": 8,
+    "start_hour": 22.7,
+    "base_rps": 229,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-146-hidden-expired_certificate-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9564
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0391
+    ],
+    [
+     "gateway",
+     "dns_failure",
+     0.0033
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.54,
+    "ramp": 2,
+    "start_hour": 3.8,
+    "base_rps": 223,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-147-hidden-expired_certificate-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9569
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0388
+    ],
+    [
+     "gateway",
+     "dns_failure",
+     0.0033
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.31,
+    "ramp": 6,
+    "start_hour": 13.9,
+    "base_rps": 245,
+    "quiet_logs": "auth,catalog"
+   }
+  },
+  {
+   "scenario": "stress-148-hidden-expired_certificate-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9971
+    ],
+    [
+     "orders",
+     "unknown",
+     0.002
+    ],
+    [
+     "orders",
+     "dns_failure",
+     0.0008
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.5,
+    "ramp": 4,
+    "start_hour": 4.0,
+    "base_rps": 254,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-149-hidden-expired_certificate-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.7209
+    ],
+    [
+     "payments",
+     "unknown",
+     0.1984
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0729
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.68,
+    "ramp": 11,
+    "start_hour": 8.5,
+    "base_rps": 234,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-150-hidden-expired_certificate-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9541
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0322
+    ],
+    [
+     "orders",
+     "dns_failure",
+     0.0124
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.06,
+    "ramp": 2,
+    "start_hour": 15.9,
+    "base_rps": 235,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-151-hidden-expired_certificate-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "expired_certificate"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.846
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0823
+    ],
+    [
+     "gateway",
+     "bad_deploy",
+     0.0608
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.29,
+    "ramp": 12,
+    "start_hour": 8.3,
+    "base_rps": 197,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-152-hidden-disk_full-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.879
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.1198
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.32,
+    "ramp": 9,
+    "start_hour": 21.3,
+    "base_rps": 247,
+    "quiet_logs": "database"
+   }
+  },
+  {
+   "scenario": "stress-153-hidden-disk_full-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.8604
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.1377
+    ],
+    [
+     "payments",
+     "unknown",
+     0.0014
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.65,
+    "ramp": 5,
+    "start_hour": 2.7,
+    "base_rps": 246,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-154-hidden-disk_full-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "bad_deploy",
+     0.6726
+    ],
+    [
+     "payments",
+     "unknown",
+     0.327
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0001
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "payments",
+     true,
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.51,
+    "ramp": 11,
+    "start_hour": 4.1,
+    "base_rps": 207,
+    "quiet_logs": "auth,catalog,cart"
+   }
+  },
+  {
+   "scenario": "stress-155-hidden-disk_full-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9323
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0149
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.0129
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.27,
+    "ramp": 9,
+    "start_hour": 11.8,
+    "base_rps": 246,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-156-hidden-disk_full-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.893
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.1064
+    ],
+    [
+     "payments",
+     "unknown",
+     0.0003
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.44,
+    "ramp": 8,
+    "start_hour": 9.1,
+    "base_rps": 241,
+    "quiet_logs": "database"
+   }
+  },
+  {
+   "scenario": "stress-157-hidden-disk_full-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.984
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0159
+    ],
+    [
+     "payments",
+     "provider_outage",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.99,
+    "ramp": 12,
+    "start_hour": 18.4,
+    "base_rps": 195,
+    "quiet_logs": "auth,database"
+   }
+  },
+  {
+   "scenario": "stress-158-hidden-disk_full-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9943
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.0057
+    ],
+    [
+     "orders",
+     "bad_config",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.46,
+    "ramp": 2,
+    "start_hour": 20.0,
+    "base_rps": 191,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-159-hidden-disk_full-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9238
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0193
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0088
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.21,
+    "ramp": 10,
+    "start_hour": 18.8,
+    "base_rps": 169,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-160-hidden-disk_full-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9195
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.079
+    ],
+    [
+     "payments",
+     "dns_failure",
+     0.0003
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.35,
+    "ramp": 10,
+    "start_hour": 2.7,
+    "base_rps": 186,
+    "quiet_logs": "gateway,catalog,payments"
+   }
+  },
+  {
+   "scenario": "stress-161-hidden-disk_full-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.8544
+    ],
+    [
+     "orders",
+     "bad_config",
+     0.1401
+    ],
+    [
+     "payments",
+     "unknown",
+     0.0042
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.83,
+    "ramp": 8,
+    "start_hour": 11.0,
+    "base_rps": 258,
+    "quiet_logs": "catalog,cache"
+   }
+  },
+  {
+   "scenario": "stress-162-hidden-disk_full-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9965
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0035
+    ],
+    [
+     "payments",
+     "provider_outage",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.6,
+    "ramp": 8,
+    "start_hour": 11.7,
+    "base_rps": 167,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-163-hidden-disk_full-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9885
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0115
+    ],
+    [
+     "payments",
+     "provider_outage",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.8,
+    "ramp": 1,
+    "start_hour": 21.2,
+    "base_rps": 213,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-164-hidden-disk_full-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9343
+    ],
+    [
+     "orders",
+     "bad_config",
+     0.0631
+    ],
+    [
+     "payments",
+     "unknown",
+     0.0015
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.98,
+    "ramp": 7,
+    "start_hour": 1.7,
+    "base_rps": 246,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-165-hidden-disk_full-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9296
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0195
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0079
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.19,
+    "ramp": 6,
+    "start_hour": 14.3,
+    "base_rps": 196,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-166-hidden-disk_full-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9617
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0365
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0007
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.92,
+    "ramp": 12,
+    "start_hour": 8.0,
+    "base_rps": 207,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-167-hidden-disk_full-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "disk_full"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.5995
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.3402
+    ],
+    [
+     "database",
+     "unknown",
+     0.0184
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.26,
+    "ramp": 6,
+    "start_hour": 12.4,
+    "base_rps": 170,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-168-hidden-retry_storm-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.999
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0003
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.94,
+    "ramp": 7,
+    "start_hour": 17.2,
+    "base_rps": 227,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-169-hidden-retry_storm-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.8918
+    ],
+    [
+     "gateway",
+     "expired_certificate",
+     0.0657
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0283
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.46,
+    "ramp": 9,
+    "start_hour": 0.7,
+    "base_rps": 144,
+    "quiet_logs": "gateway"
+   }
+  },
+  {
+   "scenario": "stress-170-hidden-retry_storm-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.6396
+    ],
+    [
+     "payments",
+     "unknown",
+     0.2767
+    ],
+    [
+     "payments",
+     "noisy_neighbour",
+     0.0342
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.5,
+    "ramp": 11,
+    "start_hour": 16.8,
+    "base_rps": 181,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-171-hidden-retry_storm-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9516
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0096
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.0089
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.76,
+    "ramp": 11,
+    "start_hour": 13.2,
+    "base_rps": 185,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "stress-172-hidden-retry_storm-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.2518
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.2518
+    ],
+    [
+     "cart",
+     "unknown",
+     0.2518
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.54,
+    "ramp": 2,
+    "start_hour": 21.0,
+    "base_rps": 141,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-173-hidden-retry_storm-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.2504
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.2504
+    ],
+    [
+     "cart",
+     "unknown",
+     0.2504
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.55,
+    "ramp": 10,
+    "start_hour": 7.9,
+    "base_rps": 208,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-174-hidden-retry_storm-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cache",
+     "unknown",
+     0.2495
+    ],
+    [
+     "auth",
+     "unknown",
+     0.1896
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.1896
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.72,
+    "ramp": 7,
+    "start_hour": 13.9,
+    "base_rps": 165,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-175-hidden-retry_storm-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.978
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0067
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0067
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.53,
+    "ramp": 6,
+    "start_hour": 17.8,
+    "base_rps": 160,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-176-hidden-retry_storm-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9664
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.0111
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0111
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.21,
+    "ramp": 4,
+    "start_hour": 6.3,
+    "base_rps": 189,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-177-hidden-retry_storm-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9928
+    ],
+    [
+     "payments",
+     "unknown",
+     0.0057
+    ],
+    [
+     "database",
+     "unknown",
+     0.0008
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.92,
+    "ramp": 6,
+    "start_hour": 11.0,
+    "base_rps": 214,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "stress-178-hidden-retry_storm-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9798
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0067
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0067
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.68,
+    "ramp": 11,
+    "start_hour": 4.9,
+    "base_rps": 188,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-179-hidden-retry_storm-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9983
+    ],
+    [
+     "gateway",
+     "expired_certificate",
+     0.0007
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.0004
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.19,
+    "ramp": 11,
+    "start_hour": 5.9,
+    "base_rps": 219,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-180-hidden-retry_storm-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9902
+    ],
+    [
+     "payments",
+     "unknown",
+     0.0059
+    ],
+    [
+     "payments",
+     "noisy_neighbour",
+     0.0008
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.63,
+    "ramp": 7,
+    "start_hour": 22.4,
+    "base_rps": 209,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-181-hidden-retry_storm-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.252
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.252
+    ],
+    [
+     "cart",
+     "unknown",
+     0.252
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.47,
+    "ramp": 11,
+    "start_hour": 16.0,
+    "base_rps": 177,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-182-hidden-retry_storm-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9798
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.0067
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0067
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.23,
+    "ramp": 7,
+    "start_hour": 4.2,
+    "base_rps": 235,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-183-hidden-retry_storm-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "retry_storm"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.8907
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0742
+    ],
+    [
+     "cache",
+     "cache_stampede",
+     0.0103
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.29,
+    "ramp": 8,
+    "start_hour": 23.8,
+    "base_rps": 152,
+    "quiet_logs": "orders"
+   }
+  },
+  {
+   "scenario": "stress-184-hidden-connection_leak-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9759
+    ],
+    [
+     "catalog",
+     "thread_deadlock",
+     0.014
+    ],
+    [
+     "catalog",
+     "bad_deploy",
+     0.0053
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.88,
+    "ramp": 8,
+    "start_hour": 2.1,
+    "base_rps": 186,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-185-hidden-connection_leak-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.8769
+    ],
+    [
+     "payments",
+     "slow_deploy",
+     0.0543
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0542
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.52,
+    "ramp": 5,
+    "start_hour": 7.4,
+    "base_rps": 168,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-186-hidden-connection_leak-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9982
+    ],
+    [
+     "catalog",
+     "slow_deploy",
+     0.001
+    ],
+    [
+     "catalog",
+     "thread_deadlock",
+     0.0005
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.71,
+    "ramp": 2,
+    "start_hour": 3.3,
+    "base_rps": 258,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-187-hidden-connection_leak-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9961
+    ],
+    [
+     "payments",
+     "slow_deploy",
+     0.0019
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0016
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.84,
+    "ramp": 8,
+    "start_hour": 10.0,
+    "base_rps": 191,
+    "quiet_logs": "cache"
+   }
+  },
+  {
+   "scenario": "stress-188-hidden-connection_leak-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9316
+    ],
+    [
+     "orders",
+     "thread_deadlock",
+     0.0372
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.0151
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.48,
+    "ramp": 2,
+    "start_hour": 1.3,
+    "base_rps": 152,
+    "quiet_logs": "catalog"
+   }
+  },
+  {
+   "scenario": "stress-189-hidden-connection_leak-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9211
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.0534
+    ],
+    [
+     "orders",
+     "slow_deploy",
+     0.0118
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.56,
+    "ramp": 1,
+    "start_hour": 7.6,
+    "base_rps": 251,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-190-hidden-connection_leak-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.963
+    ],
+    [
+     "auth",
+     "thread_deadlock",
+     0.019
+    ],
+    [
+     "auth",
+     "slow_deploy",
+     0.0156
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.23,
+    "ramp": 10,
+    "start_hour": 0.6,
+    "base_rps": 183,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "stress-191-hidden-connection_leak-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9531
+    ],
+    [
+     "auth",
+     "thread_deadlock",
+     0.0427
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.0021
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.3,
+    "ramp": 4,
+    "start_hour": 12.7,
+    "base_rps": 154,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-192-hidden-connection_leak-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9365
+    ],
+    [
+     "cart",
+     "thread_deadlock",
+     0.0429
+    ],
+    [
+     "cart",
+     "bad_config",
+     0.0203
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.85,
+    "ramp": 4,
+    "start_hour": 0.3,
+    "base_rps": 195,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-193-hidden-connection_leak-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9263
+    ],
+    [
+     "cart",
+     "bad_config",
+     0.0371
+    ],
+    [
+     "cart",
+     "thread_deadlock",
+     0.0339
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.79,
+    "ramp": 9,
+    "start_hour": 24.0,
+    "base_rps": 143,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "stress-194-hidden-connection_leak-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9931
+    ],
+    [
+     "catalog",
+     "thread_deadlock",
+     0.0062
+    ],
+    [
+     "catalog",
+     "bad_config",
+     0.0006
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.63,
+    "ramp": 12,
+    "start_hour": 11.7,
+    "base_rps": 252,
+    "quiet_logs": "cart"
+   }
+  },
+  {
+   "scenario": "stress-195-hidden-connection_leak-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.8115
+    ],
+    [
+     "orders",
+     "bad_config",
+     0.1359
+    ],
+    [
+     "orders",
+     "thread_deadlock",
+     0.0481
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.42,
+    "ramp": 12,
+    "start_hour": 13.6,
+    "base_rps": 222,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-196-hidden-connection_leak-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9973
+    ],
+    [
+     "orders",
+     "thread_deadlock",
+     0.0019
+    ],
+    [
+     "orders",
+     "bad_config",
+     0.0007
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.98,
+    "ramp": 8,
+    "start_hour": 14.9,
+    "base_rps": 247,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-197-hidden-connection_leak-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9964
+    ],
+    [
+     "orders",
+     "bad_config",
+     0.0022
+    ],
+    [
+     "orders",
+     "thread_deadlock",
+     0.0013
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.53,
+    "ramp": 1,
+    "start_hour": 6.8,
+    "base_rps": 143,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-198-hidden-connection_leak-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9985
+    ],
+    [
+     "payments",
+     "thread_deadlock",
+     0.0009
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0005
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.22,
+    "ramp": 7,
+    "start_hour": 17.9,
+    "base_rps": 214,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-199-hidden-connection_leak-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "connection_leak"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9982
+    ],
+    [
+     "cart",
+     "thread_deadlock",
+     0.0014
+    ],
+    [
+     "cart",
+     "bad_config",
+     0.0003
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.59,
+    "ramp": 5,
+    "start_hour": 11.7,
+    "base_rps": 144,
+    "quiet_logs": "orders"
+   }
+  },
+  {
+   "scenario": "stress-200-hidden-noisy_neighbour-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.5012
+    ],
+    [
+     "payments",
+     "slow_deploy",
+     0.4406
+    ],
+    [
+     "database",
+     "unknown",
+     0.0129
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.37,
+    "ramp": 8,
+    "start_hour": 11.9,
+    "base_rps": 192,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-201-hidden-noisy_neighbour-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.553
+    ],
+    [
+     "gateway",
+     "slow_deploy",
+     0.4283
+    ],
+    [
+     "auth",
+     "unknown",
+     0.0027
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.82,
+    "ramp": 12,
+    "start_hour": 5.1,
+    "base_rps": 236,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-202-hidden-noisy_neighbour-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9991
+    ],
+    [
+     "cart",
+     "thread_deadlock",
+     0.0003
+    ],
+    [
+     "cart",
+     "connection_leak",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.47,
+    "ramp": 1,
+    "start_hour": 15.0,
+    "base_rps": 224,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-203-hidden-noisy_neighbour-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9965
+    ],
+    [
+     "catalog",
+     "bad_deploy",
+     0.003
+    ],
+    [
+     "catalog",
+     "connection_leak",
+     0.0003
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.37,
+    "ramp": 12,
+    "start_hour": 13.7,
+    "base_rps": 153,
+    "quiet_logs": "cache"
+   }
+  },
+  {
+   "scenario": "stress-204-hidden-noisy_neighbour-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9723
+    ],
+    [
+     "catalog",
+     "thread_deadlock",
+     0.0103
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0092
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.6,
+    "ramp": 2,
+    "start_hour": 20.0,
+    "base_rps": 252,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-205-hidden-noisy_neighbour-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "slow_deploy",
+     0.7093
+    ],
+    [
+     "payments",
+     "unknown",
+     0.2865
+    ],
+    [
+     "database",
+     "unknown",
+     0.001
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "payments",
+     true,
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.27,
+    "ramp": 11,
+    "start_hour": 18.9,
+    "base_rps": 200,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-206-hidden-noisy_neighbour-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.7321
+    ],
+    [
+     "orders",
+     "slow_deploy",
+     0.2565
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0027
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.5,
+    "ramp": 5,
+    "start_hour": 14.3,
+    "base_rps": 176,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "stress-207-hidden-noisy_neighbour-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": false,
+   "guess": [],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.31,
+    "ramp": 8,
+    "start_hour": 23.6,
+    "base_rps": 142,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-208-hidden-noisy_neighbour-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9973
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0022
+    ],
+    [
+     "payments",
+     "thread_deadlock",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.78,
+    "ramp": 10,
+    "start_hour": 20.4,
+    "base_rps": 197,
+    "quiet_logs": "orders"
+   }
+  },
+  {
+   "scenario": "stress-209-hidden-noisy_neighbour-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": false,
+   "guess": [],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.33,
+    "ramp": 3,
+    "start_hour": 1.6,
+    "base_rps": 148,
+    "quiet_logs": "catalog"
+   }
+  },
+  {
+   "scenario": "stress-210-hidden-noisy_neighbour-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9744
+    ],
+    [
+     "auth",
+     "thread_deadlock",
+     0.0154
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0055
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.52,
+    "ramp": 10,
+    "start_hour": 17.5,
+    "base_rps": 256,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-211-hidden-noisy_neighbour-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9888
+    ],
+    [
+     "auth",
+     "slow_deploy",
+     0.0049
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0022
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.83,
+    "ramp": 1,
+    "start_hour": 4.7,
+    "base_rps": 255,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-212-hidden-noisy_neighbour-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9476
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.0466
+    ],
+    [
+     "gateway",
+     "connection_leak",
+     0.0017
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.45,
+    "ramp": 9,
+    "start_hour": 21.0,
+    "base_rps": 228,
+    "quiet_logs": "auth,cart"
+   }
+  },
+  {
+   "scenario": "stress-213-hidden-noisy_neighbour-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": false,
+   "guess": [],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.76,
+    "ramp": 10,
+    "start_hour": 3.8,
+    "base_rps": 180,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-214-hidden-noisy_neighbour-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": false,
+   "guess": [],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.54,
+    "ramp": 8,
+    "start_hour": 8.9,
+    "base_rps": 156,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-215-hidden-noisy_neighbour-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "noisy_neighbour"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.3596
+    ],
+    [
+     "cart",
+     "unknown",
+     0.3382
+    ],
+    [
+     "database",
+     "unknown",
+     0.0906
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.08,
+    "ramp": 4,
+    "start_hour": 2.8,
+    "base_rps": 156,
+    "quiet_logs": "cart"
+   }
+  },
+  {
+   "scenario": "stress-216-hidden-traffic_flood-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9965
+    ],
+    [
+     "gateway",
+     "slow_deploy",
+     0.0017
+    ],
+    [
+     "gateway",
+     "bad_deploy",
+     0.0004
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.09,
+    "ramp": 8,
+    "start_hour": 4.8,
+    "base_rps": 219,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-217-hidden-traffic_flood-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.8893
+    ],
+    [
+     "database",
+     "unknown",
+     0.0604
+    ],
+    [
+     "database",
+     "slow_query",
+     0.0208
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.95,
+    "ramp": 9,
+    "start_hour": 11.7,
+    "base_rps": 231,
+    "quiet_logs": "gateway"
+   }
+  },
+  {
+   "scenario": "stress-218-hidden-traffic_flood-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9634
+    ],
+    [
+     "gateway",
+     "slow_deploy",
+     0.015
+    ],
+    [
+     "gateway",
+     "noisy_neighbour",
+     0.01
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.92,
+    "ramp": 2,
+    "start_hour": 17.9,
+    "base_rps": 221,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-219-hidden-traffic_flood-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9259
+    ],
+    [
+     "cache",
+     "cache_eviction",
+     0.0188
+    ],
+    [
+     "gateway",
+     "slow_deploy",
+     0.0171
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.54,
+    "ramp": 11,
+    "start_hour": 10.7,
+    "base_rps": 200,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-220-hidden-traffic_flood-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9969
+    ],
+    [
+     "database",
+     "unknown",
+     0.0013
+    ],
+    [
+     "database",
+     "slow_query",
+     0.0005
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.13,
+    "ramp": 2,
+    "start_hour": 13.0,
+    "base_rps": 188,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-221-hidden-traffic_flood-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9991
+    ],
+    [
+     "database",
+     "unknown",
+     0.0002
+    ],
+    [
+     "gateway",
+     "bad_deploy",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.09,
+    "ramp": 11,
+    "start_hour": 1.0,
+    "base_rps": 234,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-222-hidden-traffic_flood-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9617
+    ],
+    [
+     "database",
+     "unknown",
+     0.0117
+    ],
+    [
+     "gateway",
+     "slow_deploy",
+     0.005
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.37,
+    "ramp": 8,
+    "start_hour": 16.2,
+    "base_rps": 204,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-223-hidden-traffic_flood-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.8634
+    ],
+    [
+     "database",
+     "unknown",
+     0.0922
+    ],
+    [
+     "database",
+     "slow_query",
+     0.0215
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.73,
+    "ramp": 11,
+    "start_hour": 14.7,
+    "base_rps": 226,
+    "quiet_logs": "gateway,catalog,database"
+   }
+  },
+  {
+   "scenario": "stress-224-hidden-traffic_flood-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9002
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.0638
+    ],
+    [
+     "database",
+     "unknown",
+     0.0109
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.61,
+    "ramp": 5,
+    "start_hour": 23.4,
+    "base_rps": 208,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-225-hidden-traffic_flood-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.7552
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.1447
+    ],
+    [
+     "gateway",
+     "noisy_neighbour",
+     0.0351
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.04,
+    "ramp": 8,
+    "start_hour": 19.9,
+    "base_rps": 174,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-226-hidden-traffic_flood-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9019
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.063
+    ],
+    [
+     "database",
+     "unknown",
+     0.0109
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.51,
+    "ramp": 8,
+    "start_hour": 10.9,
+    "base_rps": 209,
+    "quiet_logs": "cart"
+   }
+  },
+  {
+   "scenario": "stress-227-hidden-traffic_flood-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9985
+    ],
+    [
+     "gateway",
+     "noisy_neighbour",
+     0.0006
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.0006
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.71,
+    "ramp": 9,
+    "start_hour": 17.0,
+    "base_rps": 250,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-228-hidden-traffic_flood-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9978
+    ],
+    [
+     "database",
+     "unknown",
+     0.0007
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.0005
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.28,
+    "ramp": 2,
+    "start_hour": 19.5,
+    "base_rps": 247,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-229-hidden-traffic_flood-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9332
+    ],
+    [
+     "database",
+     "unknown",
+     0.0202
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.0197
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.08,
+    "ramp": 11,
+    "start_hour": 13.0,
+    "base_rps": 164,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-230-hidden-traffic_flood-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9982
+    ],
+    [
+     "database",
+     "unknown",
+     0.0007
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.0005
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.51,
+    "ramp": 10,
+    "start_hour": 13.2,
+    "base_rps": 215,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-231-hidden-traffic_flood-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "traffic_flood"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9591
+    ],
+    [
+     "gateway",
+     "noisy_neighbour",
+     0.0117
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.0097
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.8,
+    "ramp": 12,
+    "start_hour": 15.9,
+    "base_rps": 210,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-232-hidden-provider_outage-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9683
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0223
+    ],
+    [
+     "payments",
+     "slow_deploy",
+     0.0032
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.9,
+    "ramp": 2,
+    "start_hour": 3.7,
+    "base_rps": 160,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-233-hidden-provider_outage-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9981
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0016
+    ],
+    [
+     "payments",
+     "slow_deploy",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.12,
+    "ramp": 9,
+    "start_hour": 22.5,
+    "base_rps": 197,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-234-hidden-provider_outage-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9993
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0004
+    ],
+    [
+     "payments",
+     "slow_deploy",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.36,
+    "ramp": 4,
+    "start_hour": 16.9,
+    "base_rps": 209,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-235-hidden-provider_outage-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9979
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0018
+    ],
+    [
+     "payments",
+     "slow_deploy",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.13,
+    "ramp": 12,
+    "start_hour": 16.7,
+    "base_rps": 206,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-236-hidden-provider_outage-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9825
+    ],
+    [
+     "payments",
+     "thread_deadlock",
+     0.0056
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0048
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.77,
+    "ramp": 7,
+    "start_hour": 16.5,
+    "base_rps": 219,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-237-hidden-provider_outage-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9679
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0152
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0059
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.52,
+    "ramp": 12,
+    "start_hour": 3.3,
+    "base_rps": 223,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-238-hidden-provider_outage-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9995
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0002
+    ],
+    [
+     "payments",
+     "thread_deadlock",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.29,
+    "ramp": 6,
+    "start_hour": 5.9,
+    "base_rps": 148,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-239-hidden-provider_outage-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9996
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0002
+    ],
+    [
+     "payments",
+     "thread_deadlock",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.81,
+    "ramp": 1,
+    "start_hour": 14.8,
+    "base_rps": 229,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-240-hidden-provider_outage-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.8551
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.1132
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0209
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.2,
+    "ramp": 5,
+    "start_hour": 0.1,
+    "base_rps": 235,
+    "quiet_logs": "catalog,cache"
+   }
+  },
+  {
+   "scenario": "stress-241-hidden-provider_outage-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.8617
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.1141
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0135
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.07,
+    "ramp": 8,
+    "start_hour": 21.6,
+    "base_rps": 180,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-242-hidden-provider_outage-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9437
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0389
+    ],
+    [
+     "payments",
+     "thread_deadlock",
+     0.0102
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.96,
+    "ramp": 10,
+    "start_hour": 11.2,
+    "base_rps": 188,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-243-hidden-provider_outage-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.854
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.1147
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0209
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.21,
+    "ramp": 5,
+    "start_hour": 5.8,
+    "base_rps": 145,
+    "quiet_logs": "cart"
+   }
+  },
+  {
+   "scenario": "stress-244-hidden-provider_outage-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9612
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0151
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.01
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.46,
+    "ramp": 7,
+    "start_hour": 18.7,
+    "base_rps": 223,
+    "quiet_logs": "cart"
+   }
+  },
+  {
+   "scenario": "stress-245-hidden-provider_outage-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9983
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0015
+    ],
+    [
+     "payments",
+     "thread_deadlock",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.1,
+    "ramp": 1,
+    "start_hour": 15.0,
+    "base_rps": 201,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-246-hidden-provider_outage-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9743
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0104
+    ],
+    [
+     "payments",
+     "thread_deadlock",
+     0.0102
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.89,
+    "ramp": 7,
+    "start_hour": 11.2,
+    "base_rps": 205,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-247-hidden-provider_outage-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "provider_outage"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9511
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0327
+    ],
+    [
+     "payments",
+     "thread_deadlock",
+     0.0052
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.08,
+    "ramp": 1,
+    "start_hour": 0.1,
+    "base_rps": 258,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-248-hidden-crash_loop-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9938
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.0047
+    ],
+    [
+     "auth",
+     "expired_certificate",
+     0.0015
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.34,
+    "ramp": 2,
+    "start_hour": 13.3,
+    "base_rps": 186,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-249-hidden-crash_loop-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9519
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.041
+    ],
+    [
+     "orders",
+     "expired_certificate",
+     0.0026
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.33,
+    "ramp": 12,
+    "start_hour": 19.6,
+    "base_rps": 176,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-250-hidden-crash_loop-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9972
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.0015
+    ],
+    [
+     "auth",
+     "expired_certificate",
+     0.0012
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.3,
+    "ramp": 11,
+    "start_hour": 17.5,
+    "base_rps": 220,
+    "quiet_logs": "cache"
+   }
+  },
+  {
+   "scenario": "stress-251-hidden-crash_loop-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.8654
+    ],
+    [
+     "orders",
+     "expired_certificate",
+     0.1344
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.96,
+    "ramp": 12,
+    "start_hour": 10.1,
+    "base_rps": 229,
+    "quiet_logs": "catalog"
+   }
+  },
+  {
+   "scenario": "stress-252-hidden-crash_loop-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9993
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0004
+    ],
+    [
+     "payments",
+     "expired_certificate",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.42,
+    "ramp": 2,
+    "start_hour": 20.7,
+    "base_rps": 175,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-253-hidden-crash_loop-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.8452
+    ],
+    [
+     "gateway",
+     "bad_deploy",
+     0.15
+    ],
+    [
+     "gateway",
+     "connection_leak",
+     0.0016
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.41,
+    "ramp": 12,
+    "start_hour": 20.9,
+    "base_rps": 216,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "stress-254-hidden-crash_loop-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9963
+    ],
+    [
+     "payments",
+     "expired_certificate",
+     0.0035
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.47,
+    "ramp": 10,
+    "start_hour": 22.0,
+    "base_rps": 232,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-255-hidden-crash_loop-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9882
+    ],
+    [
+     "payments",
+     "expired_certificate",
+     0.0117
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.5,
+    "ramp": 11,
+    "start_hour": 22.4,
+    "base_rps": 239,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-256-hidden-crash_loop-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9894
+    ],
+    [
+     "catalog",
+     "bad_config",
+     0.0105
+    ],
+    [
+     "catalog",
+     "bad_deploy",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.06,
+    "ramp": 2,
+    "start_hour": 2.5,
+    "base_rps": 238,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-257-hidden-crash_loop-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9999
+    ],
+    [
+     "payments",
+     "expired_certificate",
+     0.0001
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.65,
+    "ramp": 10,
+    "start_hour": 6.9,
+    "base_rps": 243,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-258-hidden-crash_loop-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.635
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.3631
+    ],
+    [
+     "gateway",
+     "connection_leak",
+     0.0005
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.68,
+    "ramp": 1,
+    "start_hour": 16.6,
+    "base_rps": 178,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-259-hidden-crash_loop-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9961
+    ],
+    [
+     "cart",
+     "noisy_neighbour",
+     0.0039
+    ],
+    [
+     "cart",
+     "bad_config",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.79,
+    "ramp": 2,
+    "start_hour": 19.1,
+    "base_rps": 221,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-260-hidden-crash_loop-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9978
+    ],
+    [
+     "orders",
+     "bad_config",
+     0.0013
+    ],
+    [
+     "payments",
+     "unknown",
+     0.0005
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.3,
+    "ramp": 10,
+    "start_hour": 16.9,
+    "base_rps": 242,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-261-hidden-crash_loop-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9995
+    ],
+    [
+     "payments",
+     "expired_certificate",
+     0.0004
+    ],
+    [
+     "payments",
+     "dns_failure",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.37,
+    "ramp": 7,
+    "start_hour": 20.2,
+    "base_rps": 149,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-262-hidden-crash_loop-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9993
+    ],
+    [
+     "catalog",
+     "expired_certificate",
+     0.0006
+    ],
+    [
+     "catalog",
+     "bad_config",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.77,
+    "ramp": 4,
+    "start_hour": 20.9,
+    "base_rps": 192,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-263-hidden-crash_loop-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "crash_loop"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9994
+    ],
+    [
+     "cart",
+     "expired_certificate",
+     0.0005
+    ],
+    [
+     "cart",
+     "bad_config",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.67,
+    "ramp": 12,
+    "start_hour": 4.0,
+    "base_rps": 194,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-264-hidden-thread_deadlock-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9993
+    ],
+    [
+     "gateway",
+     "bad_deploy",
+     0.0003
+    ],
+    [
+     "gateway",
+     "slow_deploy",
+     0.0003
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.1,
+    "ramp": 11,
+    "start_hour": 18.6,
+    "base_rps": 218,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-265-hidden-thread_deadlock-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9992
+    ],
+    [
+     "catalog",
+     "slow_deploy",
+     0.0004
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.92,
+    "ramp": 9,
+    "start_hour": 11.1,
+    "base_rps": 151,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-266-hidden-thread_deadlock-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9955
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0025
+    ],
+    [
+     "payments",
+     "slow_deploy",
+     0.0018
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.63,
+    "ramp": 6,
+    "start_hour": 4.8,
+    "base_rps": 256,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-267-hidden-thread_deadlock-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9997
+    ],
+    [
+     "gateway",
+     "slow_deploy",
+     0.0002
+    ],
+    [
+     "gateway",
+     "connection_leak",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.77,
+    "ramp": 7,
+    "start_hour": 12.4,
+    "base_rps": 226,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-268-hidden-thread_deadlock-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9969
+    ],
+    [
+     "payments",
+     "bad_deploy",
+     0.0014
+    ],
+    [
+     "payments",
+     "slow_deploy",
+     0.0011
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.75,
+    "ramp": 8,
+    "start_hour": 17.2,
+    "base_rps": 242,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-269-hidden-thread_deadlock-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9945
+    ],
+    [
+     "catalog",
+     "connection_leak",
+     0.0017
+    ],
+    [
+     "catalog",
+     "slow_deploy",
+     0.0016
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.79,
+    "ramp": 4,
+    "start_hour": 5.4,
+    "base_rps": 210,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-270-hidden-thread_deadlock-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9903
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.0039
+    ],
+    [
+     "auth",
+     "connection_leak",
+     0.0032
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.06,
+    "ramp": 2,
+    "start_hour": 23.5,
+    "base_rps": 206,
+    "quiet_logs": "database"
+   }
+  },
+  {
+   "scenario": "stress-271-hidden-thread_deadlock-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9726
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.0185
+    ],
+    [
+     "orders",
+     "slow_deploy",
+     0.0043
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.68,
+    "ramp": 6,
+    "start_hour": 21.6,
+    "base_rps": 214,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-272-hidden-thread_deadlock-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9982
+    ],
+    [
+     "cart",
+     "bad_config",
+     0.0009
+    ],
+    [
+     "cart",
+     "connection_leak",
+     0.0009
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.35,
+    "ramp": 2,
+    "start_hour": 0.5,
+    "base_rps": 191,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-273-hidden-thread_deadlock-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9902
+    ],
+    [
+     "cart",
+     "bad_config",
+     0.0038
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0022
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.89,
+    "ramp": 10,
+    "start_hour": 22.2,
+    "base_rps": 212,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-274-hidden-thread_deadlock-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.8525
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0844
+    ],
+    [
+     "payments",
+     "provider_outage",
+     0.0311
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.89,
+    "ramp": 11,
+    "start_hour": 0.3,
+    "base_rps": 177,
+    "quiet_logs": "catalog"
+   }
+  },
+  {
+   "scenario": "stress-275-hidden-thread_deadlock-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.998
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0016
+    ],
+    [
+     "payments",
+     "provider_outage",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.26,
+    "ramp": 3,
+    "start_hour": 2.7,
+    "base_rps": 240,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-276-hidden-thread_deadlock-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9896
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0079
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.42,
+    "ramp": 7,
+    "start_hour": 9.9,
+    "base_rps": 198,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-277-hidden-thread_deadlock-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9577
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0276
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0115
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.94,
+    "ramp": 1,
+    "start_hour": 18.6,
+    "base_rps": 219,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-278-hidden-thread_deadlock-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.989
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0089
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.12,
+    "ramp": 7,
+    "start_hour": 18.4,
+    "base_rps": 203,
+    "quiet_logs": "catalog"
+   }
+  },
+  {
+   "scenario": "stress-279-hidden-thread_deadlock-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "cart",
+     "thread_deadlock"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "cart",
+     "unknown",
+     0.9999
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0001
+    ],
+    [
+     "cart",
+     "bad_config",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.26,
+    "ramp": 4,
+    "start_hour": 12.1,
+    "base_rps": 211,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-280-hidden-dns_failure-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "unknown",
+     0.9798
+    ],
+    [
+     "payments",
+     "unknown",
+     0.0078
+    ],
+    [
+     "orders",
+     "bad_deploy",
+     0.0066
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.28,
+    "ramp": 12,
+    "start_hour": 4.8,
+    "base_rps": 204,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-281-hidden-dns_failure-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9974
+    ],
+    [
+     "catalog",
+     "slow_deploy",
+     0.0014
+    ],
+    [
+     "cache",
+     "expired_certificate",
+     0.0004
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.87,
+    "ramp": 11,
+    "start_hour": 0.6,
+    "base_rps": 250,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-282-hidden-dns_failure-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "orders",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "orders",
+     "bad_deploy",
+     0.8073
+    ],
+    [
+     "orders",
+     "unknown",
+     0.1781
+    ],
+    [
+     "cart",
+     "unknown",
+     0.0026
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "orders",
+     false,
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.16,
+    "ramp": 10,
+    "start_hour": 13.8,
+    "base_rps": 165,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-283-hidden-dns_failure-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.97
+    ],
+    [
+     "orders",
+     "expired_certificate",
+     0.0117
+    ],
+    [
+     "gateway",
+     "bad_deploy",
+     0.0041
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.83,
+    "ramp": 11,
+    "start_hour": 17.6,
+    "base_rps": 258,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-284-hidden-dns_failure-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9999
+    ],
+    [
+     "orders",
+     "expired_certificate",
+     0.0
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.41,
+    "ramp": 2,
+    "start_hour": 13.7,
+    "base_rps": 140,
+    "quiet_logs": "orders"
+   }
+  },
+  {
+   "scenario": "stress-285-hidden-dns_failure-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.7184
+    ],
+    [
+     "database",
+     "unknown",
+     0.2142
+    ],
+    [
+     "database",
+     "expired_certificate",
+     0.0104
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.27,
+    "ramp": 1,
+    "start_hour": 11.3,
+    "base_rps": 172,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-286-hidden-dns_failure-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "catalog",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "catalog",
+     "unknown",
+     0.9999
+    ],
+    [
+     "catalog",
+     "connection_leak",
+     0.0001
+    ],
+    [
+     "cache",
+     "expired_certificate",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.91,
+    "ramp": 3,
+    "start_hour": 14.7,
+    "base_rps": 254,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-287-hidden-dns_failure-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9999
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.0
+    ],
+    [
+     "auth->database",
+     "packet_loss",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.33,
+    "ramp": 10,
+    "start_hour": 4.1,
+    "base_rps": 183,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-288-hidden-dns_failure-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9584
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.0363
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0013
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.42,
+    "ramp": 6,
+    "start_hour": 4.8,
+    "base_rps": 153,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-289-hidden-dns_failure-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9999
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0
+    ],
+    [
+     "database",
+     "unknown",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.41,
+    "ramp": 3,
+    "start_hour": 16.5,
+    "base_rps": 211,
+    "quiet_logs": "database"
+   }
+  },
+  {
+   "scenario": "stress-290-hidden-dns_failure-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9349
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.0354
+    ],
+    [
+     "orders",
+     "expired_certificate",
+     0.0176
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.52,
+    "ramp": 12,
+    "start_hour": 20.3,
+    "base_rps": 233,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-291-hidden-dns_failure-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9989
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.001
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.18,
+    "ramp": 6,
+    "start_hour": 16.1,
+    "base_rps": 233,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-292-hidden-dns_failure-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9953
+    ],
+    [
+     "database",
+     "unknown",
+     0.003
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0004
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.59,
+    "ramp": 3,
+    "start_hour": 8.1,
+    "base_rps": 235,
+    "quiet_logs": "payments,cache"
+   }
+  },
+  {
+   "scenario": "stress-293-hidden-dns_failure-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9989
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0004
+    ],
+    [
+     "auth",
+     "thread_deadlock",
+     0.0003
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.99,
+    "ramp": 1,
+    "start_hour": 18.4,
+    "base_rps": 163,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-294-hidden-dns_failure-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "payments",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "payments",
+     "unknown",
+     0.9953
+    ],
+    [
+     "payments",
+     "bad_config",
+     0.0034
+    ],
+    [
+     "database",
+     "unknown",
+     0.0005
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.89,
+    "ramp": 10,
+    "start_hour": 19.9,
+    "base_rps": 208,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-295-hidden-dns_failure-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "gateway",
+     "dns_failure"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "gateway",
+     "unknown",
+     0.9816
+    ],
+    [
+     "gateway",
+     "bad_config",
+     0.01
+    ],
+    [
+     "orders",
+     "unknown",
+     0.0027
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.03,
+    "ramp": 2,
+    "start_hour": 17.0,
+    "base_rps": 200,
+    "quiet_logs": "cache"
+   }
+  },
+  {
+   "scenario": "stress-296-hidden-key_mismatch-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9428
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.057
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.17,
+    "ramp": 6,
+    "start_hour": 15.0,
+    "base_rps": 222,
+    "quiet_logs": "gateway"
+   }
+  },
+  {
+   "scenario": "stress-297-hidden-key_mismatch-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9416
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.0581
+    ],
+    [
+     "auth",
+     "connection_leak",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.4,
+    "ramp": 8,
+    "start_hour": 1.8,
+    "base_rps": 166,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-298-hidden-key_mismatch-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9897
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.01
+    ],
+    [
+     "catalog",
+     "unknown",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.75,
+    "ramp": 5,
+    "start_hour": 1.3,
+    "base_rps": 246,
+    "quiet_logs": "gateway"
+   }
+  },
+  {
+   "scenario": "stress-299-hidden-key_mismatch-deploy-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.8847
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.115
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.14,
+    "ramp": 10,
+    "start_hour": 23.3,
+    "base_rps": 223,
+    "quiet_logs": "cache"
+   }
+  },
+  {
+   "scenario": "stress-300-hidden-key_mismatch-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "bad_deploy",
+     0.8916
+    ],
+    [
+     "auth",
+     "unknown",
+     0.1031
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0026
+    ]
+   ],
+   "actions": [
+    [
+     "rollback_deploy",
+     "auth",
+     true,
+     false
+    ]
+   ],
+   "fixed": false,
+   "settings": {
+    "severity": 0.08,
+    "ramp": 3,
+    "start_hour": 19.1,
+    "base_rps": 250,
+    "quiet_logs": "auth"
+   }
+  },
+  {
+   "scenario": "stress-301-hidden-key_mismatch-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.8863
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.104
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0036
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.93,
+    "ramp": 8,
+    "start_hour": 8.0,
+    "base_rps": 178,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-302-hidden-key_mismatch-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.5064
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.4849
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0017
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.22,
+    "ramp": 2,
+    "start_hour": 1.2,
+    "base_rps": 241,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-303-hidden-key_mismatch-deploy-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.986
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.0137
+    ],
+    [
+     "auth",
+     "connection_leak",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.32,
+    "ramp": 2,
+    "start_hour": 11.4,
+    "base_rps": 163,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-304-hidden-key_mismatch-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9815
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0183
+    ],
+    [
+     "auth",
+     "connection_leak",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.72,
+    "ramp": 3,
+    "start_hour": 8.4,
+    "base_rps": 170,
+    "quiet_logs": "cart"
+   }
+  },
+  {
+   "scenario": "stress-305-hidden-key_mismatch-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.942
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0578
+    ],
+    [
+     "auth",
+     "connection_leak",
+     0.0001
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.41,
+    "ramp": 5,
+    "start_hour": 8.8,
+    "base_rps": 242,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-306-hidden-key_mismatch-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9507
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0487
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.96,
+    "ramp": 7,
+    "start_hour": 8.3,
+    "base_rps": 212,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-307-hidden-key_mismatch-config-listed",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.9409
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0586
+    ],
+    [
+     "auth",
+     "connection_leak",
+     0.0002
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.88,
+    "ramp": 2,
+    "start_hour": 3.8,
+    "base_rps": 198,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-308-hidden-key_mismatch-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.6286
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.3635
+    ],
+    [
+     "gateway",
+     "unknown",
+     0.0016
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.32,
+    "ramp": 5,
+    "start_hour": 4.7,
+    "base_rps": 187,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-309-hidden-key_mismatch-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.6292
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.3638
+    ],
+    [
+     "auth",
+     "bad_deploy",
+     0.0014
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.27,
+    "ramp": 2,
+    "start_hour": 4.2,
+    "base_rps": 207,
+    "quiet_logs": ""
+   }
+  },
+  {
+   "scenario": "stress-310-hidden-key_mismatch-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.995
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.0048
+    ],
+    [
+     "auth",
+     "dns_failure",
+     0.0
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.74,
+    "ramp": 3,
+    "start_hour": 7.2,
+    "base_rps": 183,
+    "quiet_logs": "payments"
+   }
+  },
+  {
+   "scenario": "stress-311-hidden-key_mismatch-config-unlisted",
+   "group": "novel",
+   "truth": [
+    [
+     "auth",
+     "key_mismatch"
+    ]
+   ],
+   "detected": true,
+   "guess": [
+    [
+     "auth",
+     "unknown",
+     0.6229
+    ],
+    [
+     "auth",
+     "bad_config",
+     0.363
+    ],
+    [
+     "auth",
+     "noisy_neighbour",
+     0.005
+    ]
+   ],
+   "actions": [],
+   "fixed": false,
+   "settings": {
+    "severity": 0.79,
+    "ramp": 4,
+    "start_hour": 17.3,
+    "base_rps": 246,
+    "quiet_logs": ""
+   }
+  }
+ ],
+ "versus_v1": [
+  {
+   "label": "Unknown fault: ran a useless fix without asking",
+   "old": 0.3125,
+   "new": 0.0052,
+   "unit": "share",
+   "verdict": "better",
+   "clear": true,
+   "old_rate": {
+    "value": 0.3125,
+    "hits": 60,
+    "n": 192,
+    "low": 0.2512,
+    "high": 0.3812
+   },
+   "new_rate": {
+    "value": 0.0052,
+    "hits": 1,
+    "n": 192,
+    "low": 0.0009,
+    "high": 0.0289
+   }
+  },
+  {
+   "label": "Unknown fault: ran any useless fix, even an approved one",
+   "old": 0.3906,
+   "new": 0.0208,
+   "unit": "share",
+   "verdict": "better",
+   "clear": true,
+   "old_rate": {
+    "value": 0.3906,
+    "hits": 75,
+    "n": 192,
+    "low": 0.3244,
+    "high": 0.4611
+   },
+   "new_rate": {
+    "value": 0.0208,
+    "hits": 4,
+    "n": 192,
+    "low": 0.0081,
+    "high": 0.0523
+   }
+  },
+  {
+   "label": "Unknown fault: said at once that it did not know",
+   "old": 0.5833,
+   "new": 0.9583,
+   "unit": "share",
+   "verdict": "better",
+   "clear": true,
+   "old_rate": {
+    "value": 0.5833,
+    "hits": 112,
+    "n": 192,
+    "low": 0.5126,
+    "high": 0.6508
+   },
+   "new_rate": {
+    "value": 0.9583,
+    "hits": 184,
+    "n": 192,
+    "low": 0.9199,
+    "high": 0.9787
+   }
+  },
+  {
+   "label": "Unknown fault: named the right service",
+   "old": 0.8385,
+   "new": 0.9635,
+   "unit": "share",
+   "verdict": "better",
+   "clear": true,
+   "old_rate": {
+    "value": 0.8385,
+    "hits": 161,
+    "n": 192,
+    "low": 0.7799,
+    "high": 0.8839
+   },
+   "new_rate": {
+    "value": 0.9635,
+    "hits": 185,
+    "n": 192,
+    "low": 0.9267,
+    "high": 0.9822
+   }
+  },
+  {
+   "label": "Known faults: noticed",
+   "old": 1.0,
+   "new": 1.0,
+   "unit": "share",
+   "verdict": "same",
+   "clear": false,
+   "old_rate": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   },
+   "new_rate": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   }
+  },
+  {
+   "label": "Known faults: exact cause first",
+   "old": 0.5583,
+   "new": 0.95,
+   "unit": "share",
+   "verdict": "better",
+   "clear": true,
+   "old_rate": {
+    "value": 0.5583,
+    "hits": 67,
+    "n": 120,
+    "low": 0.469,
+    "high": 0.644
+   },
+   "new_rate": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   }
+  },
+  {
+   "label": "Known faults: exact cause in the top three",
+   "old": 0.8583,
+   "new": 1.0,
+   "unit": "share",
+   "verdict": "better",
+   "clear": true,
+   "old_rate": {
+    "value": 0.8583,
+    "hits": 103,
+    "n": 120,
+    "low": 0.7848,
+    "high": 0.9096
+   },
+   "new_rate": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   }
+  },
+  {
+   "label": "Known faults: right component first",
+   "old": 0.9667,
+   "new": 1.0,
+   "unit": "share",
+   "verdict": "better",
+   "clear": false,
+   "old_rate": {
+    "value": 0.9667,
+    "hits": 116,
+    "n": 120,
+    "low": 0.9174,
+    "high": 0.987
+   },
+   "new_rate": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   }
+  },
+  {
+   "label": "Known faults: fixed",
+   "old": 0.9333,
+   "new": 0.95,
+   "unit": "share",
+   "verdict": "better",
+   "clear": false,
+   "old_rate": {
+    "value": 0.9333,
+    "hits": 112,
+    "n": 120,
+    "low": 0.8739,
+    "high": 0.9658
+   },
+   "new_rate": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   }
+  },
+  {
+   "label": "Known faults: fixed without asking anyone",
+   "old": 0.4583,
+   "new": 0.0,
+   "unit": "share",
+   "verdict": "worse",
+   "clear": true,
+   "old_rate": {
+    "value": 0.4583,
+    "hits": 55,
+    "n": 120,
+    "low": 0.3719,
+    "high": 0.5474
+   },
+   "new_rate": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   }
+  },
+  {
+   "label": "Known faults: had to ask a person",
+   "old": 0.5,
+   "new": 0.95,
+   "unit": "share",
+   "verdict": "worse",
+   "clear": true,
+   "old_rate": {
+    "value": 0.5,
+    "hits": 60,
+    "n": 120,
+    "low": 0.4119,
+    "high": 0.5881
+   },
+   "new_rate": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   }
+  },
+  {
+   "label": "Known faults: handed over",
+   "old": 0.0667,
+   "new": 0.05,
+   "unit": "share",
+   "verdict": "better",
+   "clear": false,
+   "old_rate": {
+    "value": 0.0667,
+    "hits": 8,
+    "n": 120,
+    "low": 0.0342,
+    "high": 0.1261
+   },
+   "new_rate": {
+    "value": 0.05,
+    "hits": 6,
+    "n": 120,
+    "low": 0.0231,
+    "high": 0.1048
+   }
+  },
+  {
+   "label": "Known faults: ran a useless fix",
+   "old": 0.4083,
+   "new": 0.0,
+   "unit": "share",
+   "verdict": "better",
+   "clear": true,
+   "old_rate": {
+    "value": 0.4083,
+    "hits": 49,
+    "n": 120,
+    "low": 0.3246,
+    "high": 0.4978
+   },
+   "new_rate": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   }
+  },
+  {
+   "label": "Known faults: said recovered when it was not",
+   "old": 0.0,
+   "new": 0.0,
+   "unit": "share",
+   "verdict": "same",
+   "clear": false,
+   "old_rate": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   },
+   "new_rate": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   }
+  },
+  {
+   "label": "False alarms per day",
+   "old": 0.0,
+   "new": 0.0,
+   "unit": "number",
+   "verdict": "same",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Known faults: gap between stated and real confidence",
+   "old": 0.1432,
+   "new": 0.1068,
+   "unit": "number",
+   "verdict": "better",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "All faults: gap between stated and real confidence",
+   "old": 0.1686,
+   "new": 0.0809,
+   "unit": "number",
+   "verdict": "better",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "All faults: Brier score",
+   "old": 0.242,
+   "new": 0.0448,
+   "unit": "number",
+   "verdict": "better",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Median seconds to notice",
+   "old": 30,
+   "new": 30,
+   "unit": "number",
+   "verdict": "same",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Seconds to notice, nine in ten",
+   "old": 50,
+   "new": 50,
+   "unit": "number",
+   "verdict": "same",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Median seconds to a first diagnosis",
+   "old": 70,
+   "new": 80,
+   "unit": "number",
+   "verdict": "worse",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Seconds to a first diagnosis, nine in ten",
+   "old": 90,
+   "new": 150,
+   "unit": "number",
+   "verdict": "worse",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Median seconds to recovery, when fixed",
+   "old": 170,
+   "new": 170,
+   "unit": "number",
+   "verdict": "same",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "slow_deploy: fixed, of 40",
+   "old": 38,
+   "new": 35,
+   "unit": "count",
+   "verdict": "worse",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  }
+ ],
+ "versus_v2": [
+  {
+   "label": "Unknown fault: ran a useless fix without asking",
+   "old": 0.0104,
+   "new": 0.0052,
+   "unit": "share",
+   "verdict": "better",
+   "clear": false,
+   "old_rate": {
+    "value": 0.0104,
+    "hits": 2,
+    "n": 192,
+    "low": 0.0029,
+    "high": 0.0372
+   },
+   "new_rate": {
+    "value": 0.0052,
+    "hits": 1,
+    "n": 192,
+    "low": 0.0009,
+    "high": 0.0289
+   }
+  },
+  {
+   "label": "Unknown fault: ran any useless fix, even an approved one",
+   "old": 0.026,
+   "new": 0.0208,
+   "unit": "share",
+   "verdict": "better",
+   "clear": false,
+   "old_rate": {
+    "value": 0.026,
+    "hits": 5,
+    "n": 192,
+    "low": 0.0112,
+    "high": 0.0595
+   },
+   "new_rate": {
+    "value": 0.0208,
+    "hits": 4,
+    "n": 192,
+    "low": 0.0081,
+    "high": 0.0523
+   }
+  },
+  {
+   "label": "Unknown fault: said at once that it did not know",
+   "old": 0.9688,
+   "new": 0.9583,
+   "unit": "share",
+   "verdict": "worse",
+   "clear": false,
+   "old_rate": {
+    "value": 0.9688,
+    "hits": 186,
+    "n": 192,
+    "low": 0.9335,
+    "high": 0.9856
+   },
+   "new_rate": {
+    "value": 0.9583,
+    "hits": 184,
+    "n": 192,
+    "low": 0.9199,
+    "high": 0.9787
+   }
+  },
+  {
+   "label": "Unknown fault: named the right service",
+   "old": 0.9635,
+   "new": 0.9635,
+   "unit": "share",
+   "verdict": "same",
+   "clear": false,
+   "old_rate": {
+    "value": 0.9635,
+    "hits": 185,
+    "n": 192,
+    "low": 0.9267,
+    "high": 0.9822
+   },
+   "new_rate": {
+    "value": 0.9635,
+    "hits": 185,
+    "n": 192,
+    "low": 0.9267,
+    "high": 0.9822
+   }
+  },
+  {
+   "label": "Known faults: noticed",
+   "old": 1.0,
+   "new": 1.0,
+   "unit": "share",
+   "verdict": "same",
+   "clear": false,
+   "old_rate": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   },
+   "new_rate": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   }
+  },
+  {
+   "label": "Known faults: exact cause first",
+   "old": 0.2417,
+   "new": 0.95,
+   "unit": "share",
+   "verdict": "better",
+   "clear": true,
+   "old_rate": {
+    "value": 0.2417,
+    "hits": 29,
+    "n": 120,
+    "low": 0.1739,
+    "high": 0.3255
+   },
+   "new_rate": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   }
+  },
+  {
+   "label": "Known faults: exact cause in the top three",
+   "old": 0.9667,
+   "new": 1.0,
+   "unit": "share",
+   "verdict": "better",
+   "clear": false,
+   "old_rate": {
+    "value": 0.9667,
+    "hits": 116,
+    "n": 120,
+    "low": 0.9174,
+    "high": 0.987
+   },
+   "new_rate": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   }
+  },
+  {
+   "label": "Known faults: right component first",
+   "old": 0.9917,
+   "new": 1.0,
+   "unit": "share",
+   "verdict": "better",
+   "clear": false,
+   "old_rate": {
+    "value": 0.9917,
+    "hits": 119,
+    "n": 120,
+    "low": 0.9543,
+    "high": 0.9985
+   },
+   "new_rate": {
+    "value": 1.0,
+    "hits": 120,
+    "n": 120,
+    "low": 0.969,
+    "high": 1.0
+   }
+  },
+  {
+   "label": "Known faults: fixed",
+   "old": 0.3,
+   "new": 0.95,
+   "unit": "share",
+   "verdict": "better",
+   "clear": true,
+   "old_rate": {
+    "value": 0.3,
+    "hits": 36,
+    "n": 120,
+    "low": 0.2253,
+    "high": 0.3872
+   },
+   "new_rate": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   }
+  },
+  {
+   "label": "Known faults: fixed without asking anyone",
+   "old": 0.0,
+   "new": 0.0,
+   "unit": "share",
+   "verdict": "same",
+   "clear": false,
+   "old_rate": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   },
+   "new_rate": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   }
+  },
+  {
+   "label": "Known faults: had to ask a person",
+   "old": 0.4167,
+   "new": 0.95,
+   "unit": "share",
+   "verdict": "worse",
+   "clear": true,
+   "old_rate": {
+    "value": 0.4167,
+    "hits": 50,
+    "n": 120,
+    "low": 0.3324,
+    "high": 0.5061
+   },
+   "new_rate": {
+    "value": 0.95,
+    "hits": 114,
+    "n": 120,
+    "low": 0.8952,
+    "high": 0.9769
+   }
+  },
+  {
+   "label": "Known faults: handed over",
+   "old": 0.7083,
+   "new": 0.05,
+   "unit": "share",
+   "verdict": "better",
+   "clear": true,
+   "old_rate": {
+    "value": 0.7083,
+    "hits": 85,
+    "n": 120,
+    "low": 0.6216,
+    "high": 0.7822
+   },
+   "new_rate": {
+    "value": 0.05,
+    "hits": 6,
+    "n": 120,
+    "low": 0.0231,
+    "high": 0.1048
+   }
+  },
+  {
+   "label": "Known faults: ran a useless fix",
+   "old": 0.1167,
+   "new": 0.0,
+   "unit": "share",
+   "verdict": "better",
+   "clear": true,
+   "old_rate": {
+    "value": 0.1167,
+    "hits": 14,
+    "n": 120,
+    "low": 0.0708,
+    "high": 0.1863
+   },
+   "new_rate": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   }
+  },
+  {
+   "label": "Known faults: said recovered when it was not",
+   "old": 0.0,
+   "new": 0.0,
+   "unit": "share",
+   "verdict": "same",
+   "clear": false,
+   "old_rate": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   },
+   "new_rate": {
+    "value": 0.0,
+    "hits": 0,
+    "n": 120,
+    "low": 0.0,
+    "high": 0.031
+   }
+  },
+  {
+   "label": "False alarms per day",
+   "old": 0.0,
+   "new": 0.0,
+   "unit": "number",
+   "verdict": "same",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Known faults: gap between stated and real confidence",
+   "old": 0.3626,
+   "new": 0.1068,
+   "unit": "number",
+   "verdict": "better",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "All faults: gap between stated and real confidence",
+   "old": 0.1446,
+   "new": 0.0809,
+   "unit": "number",
+   "verdict": "better",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "All faults: Brier score",
+   "old": 0.1376,
+   "new": 0.0448,
+   "unit": "number",
+   "verdict": "better",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Median seconds to notice",
+   "old": 30,
+   "new": 30,
+   "unit": "number",
+   "verdict": "same",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Seconds to notice, nine in ten",
+   "old": 50,
+   "new": 50,
+   "unit": "number",
+   "verdict": "same",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Median seconds to a first diagnosis",
+   "old": 150,
+   "new": 80,
+   "unit": "number",
+   "verdict": "better",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Seconds to a first diagnosis, nine in ten",
+   "old": 170,
+   "new": 150,
+   "unit": "number",
+   "verdict": "better",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  },
+  {
+   "label": "Median seconds to recovery, when fixed",
+   "old": 240,
+   "new": 170,
+   "unit": "number",
+   "verdict": "better",
+   "clear": null,
+   "old_rate": null,
+   "new_rate": null
+  }
+ ]
+}

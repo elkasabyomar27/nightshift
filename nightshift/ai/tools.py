@@ -32,7 +32,11 @@ class CaseTools:
                 {},
             ),
             "dependencies": (self.dependencies, "Which service calls which", {}),
-            "recent_changes": (self.recent_changes, "Deploys, settings and key changes", {}),
+            "recent_changes": (
+                self.recent_changes,
+                "Deploys, settings and key changes. Kind running-*: what a service says it runs",
+                {},
+            ),
             "read_metric": (
                 self.read_metric,
                 "Recent values of one metric",

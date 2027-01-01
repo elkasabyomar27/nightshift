@@ -153,6 +153,11 @@ and the one replay of version 3 on version 2's old scenarios.
 
 - The author now knows all four unknown faults from the older versions. The responder was still not
   run on them in practice. There, one *known* cause is hidden from the responder instead.
+- That practice flatters it, because training saw those kinds unnamed. Plain practice gave no useless
+  fix in 126. With weights that never met the kind, version 2 ran one in 21 of 126, 2 of them
+  unasked. This was not repeated for version 3.
+- Useless fixes without asking are rare, not impossible. In practice with unknown faults right after
+  a harmless change, version 3 ran 1 in 192 unasked and 4 in all. Version 2 ran 2 and 5.
 - The shop now also sends out what each service runs. In the changed shop, versions 1 and 2 gave
   exactly their old results.
 - Older scores are unchanged: version 1 in `results/v1` (88.0% exact cause first, on its 420

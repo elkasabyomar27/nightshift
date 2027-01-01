@@ -43,7 +43,21 @@ EXTERNAL = "card-provider"
 
 Level = Literal["INFO", "WARN", "ERROR"]
 SpanStatus = Literal["ok", "error", "timeout", "unreachable"]
-ChangeKind = Literal["deploy", "config", "key-rotation", "job", "scale"]
+ChangeKind = Literal[
+    # written in the change list by whoever made the change
+    "deploy", "config", "key-rotation", "job", "scale",
+    # read from the service itself: what it now runs, whether or not anybody wrote it down
+    "running-release", "running-settings", "running-key",
+]  # fmt: skip
+
+#: How a listed change shows up when the service is asked what it runs.
+RUNNING: dict[ChangeKind, ChangeKind] = {
+    "deploy": "running-release",
+    "config": "running-settings",
+    "key-rotation": "running-key",
+}
+#: A reading may come this many ticks after the change.
+READING_DELAY = 6
 
 
 def link(caller: str, callee: str) -> str:

@@ -133,13 +133,24 @@ def test_two_unconnected_proven_faults_do_not_cast_doubt_on_each_other() -> None
 
 
 def test_it_says_so_when_it_cannot_tell(session: Make) -> None:
-    """Failing requests, no release on record, nothing in the logs: three causes fit."""
-    shop, responder = session(telltale=0.0, unrecorded=1.0)
+    """Failing requests, nothing in the logs, and two changes that nobody listed: both fit."""
+    shop, responder = session(telltale=0.0, unrecorded=1.0, reading_loss=0.0)
+    shop.harmless_change("payments", "deploy", listed=False)
     shop.inject("bad_config", "payments", 0.8)
     settle(shop, responder, 30)
     incident = responder.incidents[0]
     assert incident.attempts == [] and shop.active_faults
     assert any(s.title.startswith("Cannot tell") for s in incident.steps)
+
+
+def test_it_hands_over_when_no_change_shows_anywhere(session: Make) -> None:
+    """The report of the new settings got lost too. That looks like an unknown fault."""
+    shop, responder = session(telltale=0.0, unrecorded=1.0, reading_loss=1.0)
+    shop.inject("bad_config", "payments", 0.8)
+    settle(shop, responder, 30)
+    incident = responder.incidents[0]
+    assert incident.attempts == [] and incident.outcome == "handed over"
+    assert incident.diagnoses[0].top.cause == "unknown"
 
 
 @pytest.mark.parametrize("kind", ["clock_skew", "descriptor_exhaustion"])

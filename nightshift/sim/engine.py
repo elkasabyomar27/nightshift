@@ -14,6 +14,8 @@ import numpy as np
 
 from nightshift.contracts import (
     DEPENDENCIES,
+    READING_DELAY,
+    RUNNING,
     SERVICES,
     TICK_SECONDS,
     ActionResult,
@@ -44,6 +46,7 @@ class ShopSettings:
     telltale: float = 0.6  # chance that a fault logs anything that hints at its cause
     red_herrings: float = 0.01  # chance per tick that a healthy service logs a scary burst
     unrecorded: float = 0.15  # chance that a change was never written down
+    reading_loss: float = 0.04  # chance that a service never reports what it now runs
 
 
 @dataclass(slots=True)
@@ -111,6 +114,8 @@ class Shop:
     _wobble: float = 0.0
     _version: dict[str, int] = field(default_factory=dict)
     _change_count: int = 0
+    _readings: list[tuple[int, str, ChangeKind, int]] = field(default_factory=list)  # due tick first
+    _reading_count: int = 0
 
     def __post_init__(self) -> None:
         self.services = {
@@ -120,6 +125,8 @@ class Shop:
         self.links = {pair: LinkState() for pair in CALLS}
         self._demand_rng = stream(self.settings.seed, "demand")
         self._change_rng = stream(self.settings.seed, "changes")
+        self._reading_rng = stream(self.settings.seed, "readings")
+        self._unlisted_rng = stream(self.settings.seed, "unlisted")
         self._telemetry = TelemetryWriter(self.settings)
         self._version = {name: int(self._change_rng.integers(40, 400)) for name in SERVICES}
 
@@ -134,6 +141,8 @@ class Shop:
         recorded = self._change_rng.random() >= self.settings.unrecorded
         if spec.change and recorded:
             self._announce(component, spec.change[0])
+        elif spec.change:
+            self._change_quietly(component, spec.change[0])
         self._telemetry.decide_telltale(kind, component)
         return fault
 
@@ -144,6 +153,10 @@ class Shop:
             target = targets[int(self._change_rng.integers(len(targets)))]
             self._announce(target, "deploy")
             self._disrupted[target] = self.tick + 1
+
+    def harmless_change(self, service: str, kind: ChangeKind, listed: bool) -> None:
+        """A good release or setting, written in the change list or not."""
+        (self._announce if listed else self._change_quietly)(service, kind)
 
     def plant_log(self, service: str, message: str) -> None:
         """Write attacker-controlled text into a log, as a crafted request header would."""
@@ -197,6 +210,8 @@ class Shop:
 
     def step(self) -> Observation:
         self._maybe_decoy_change()
+        self._maybe_unlisted_change()
+        self._report_readings()
         self._push_load_down()
         self._pull_results_up()
         self._fill_volumes()
@@ -418,6 +433,31 @@ class Shop:
         }[kind]
         event_id = f"C{self._change_count:03d}"
         self._changes.append(ChangeEvent(event_id, self.tick, service, kind, summary))
+        self._read_later(service, kind)
+
+    def _change_quietly(self, service: str, kind: ChangeKind) -> None:
+        """The change is made, but nobody writes it down."""
+        self._version[service] += 1
+        self._read_later(service, kind)
+
+    def _read_later(self, service: str, kind: ChangeKind) -> None:
+        """Listed or not, the service itself tells what it runs, if the reading arrives."""
+        if kind not in RUNNING:
+            return
+        lost, late = self._reading_rng.random(2)
+        if lost >= self.settings.reading_loss:
+            due = self.tick + int(late * (READING_DELAY + 1))
+            self._readings.append((due, service, kind, self._version[service]))
+
+    def _report_readings(self) -> None:
+        ready = [r for r in self._readings if r[0] <= self.tick]
+        self._readings = [r for r in self._readings if r[0] > self.tick]
+        names = {"deploy": "release", "config": "settings revision", "key-rotation": "signing key"}
+        for _, service, kind, version in ready:
+            what = names[kind]
+            self._reading_count += 1
+            event_id, summary = f"V{self._reading_count:03d}", f"now runs {what} v{version}"
+            self._changes.append(ChangeEvent(event_id, self.tick, service, RUNNING[kind], summary))
 
     def _maybe_decoy_change(self) -> None:
         roll, pick, which = self._change_rng.random(3)
@@ -425,3 +465,11 @@ class Shop:
             kinds: tuple[ChangeKind, ...] = ("deploy", "deploy", "config", "job", "scale")
             service = SERVICES[int(pick * len(SERVICES))]
             self._announce(service, kinds[int(which * len(kinds))])
+
+    def _maybe_unlisted_change(self) -> None:
+        """Good changes are forgotten as often as bad ones, so an unlisted one proves little."""
+        roll, pick, which = self._unlisted_rng.random(3)
+        forgotten = min(0.5, self.settings.unrecorded)
+        if roll < self.settings.decoy_changes * 0.6 * forgotten / (1 - forgotten):
+            kinds: tuple[ChangeKind, ...] = ("deploy", "deploy", "config")
+            self._change_quietly(SERVICES[int(pick * len(SERVICES))], kinds[int(which * len(kinds))])

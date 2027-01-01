@@ -1,9 +1,9 @@
-"""Usage: python -m nightshift.evaluation tune | fresh [--seed N --why TEXT] [--old]
+"""Usage: python -m nightshift.evaluation tune | stress | fresh3 [--seed N --why TEXT] [--old]
 
-``tune`` (and version 1's ``dev``) may be run as often as you like. The held-out splits,
-``fresh`` and version 1's ``heldout``, refuse to run unless the responder and simulator are
-committed, and add a line to the ledger every time. ``fresh`` always scores version 1's
-responder too, on the same incidents; ``--old`` does that for any split.
+``tune`` and ``stress`` (and version 1's ``dev``) may be run as often as you like. The held-out
+splits, ``fresh3`` and the spent ``fresh`` and ``heldout``, refuse to run unless the responder and
+simulator are committed, and add a line to the ledger every time. ``fresh3`` always scores the
+responders of versions 1 and 2 too, on the same incidents; ``--old`` does that for any split.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from nightshift.evaluation.restart_baseline import restart_loudest
 from nightshift.evaluation.scenarios import PLANS, build
 from nightshift.evaluation.score import best_thresholds, compare, exact, rate, said_unknown, summarise
 from nightshift.evaluation.simulate import Run, run_scenario
-from nightshift.evaluation.versions import VERSION_1, run_old
+from nightshift.evaluation.versions import VERSIONS, run_old
 from nightshift.evaluation.versus import side_by_side
 
 RESULTS = Path(__file__).resolve().parents[2] / "results"
@@ -64,12 +64,12 @@ def _failures(runs: list[Run]) -> list[dict[str, Any]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m nightshift.evaluation")
-    parser.add_argument("split", choices=["dev", "tune", "heldout", "fresh"])
+    parser.add_argument("split", choices=["dev", "tune", "stress", "heldout", "fresh", "fresh3"])
     parser.add_argument("--seed", type=int, help="fresh seed range, if logic changed")
     parser.add_argument("--why", default="first and only planned run", help="recorded in the ledger")
-    parser.add_argument("--old", action="store_true", help="score version 1's responder as well")
+    parser.add_argument("--old", action="store_true", help="score versions 1 and 2 as well")
     args = parser.parse_args()
-    unseen = args.split in ("heldout", "fresh")
+    unseen = args.split in ("heldout", "fresh", "fresh3")
 
     if unseen and _git("status", "--porcelain", "--", *FROZEN):
         sys.exit("Commit the simulator, responder and evaluation first; held-out needs a freeze.")
@@ -102,14 +102,16 @@ def main() -> None:
         line |= {"top1": top1, "why": args.why}
         with (RESULTS / "heldout_ledger.jsonl").open("a", encoding="utf-8") as ledger:
             ledger.write(json.dumps(line) + "\n")
-    if args.split == "fresh" or args.old:
-        before = run_old(args.split, args.seed)
-        old = {**report, "commit": VERSION_1, "summary": summarise(before),
-               "comparison": compare(before, setting), "failures": _failures(before)}  # fmt: skip
-        _save(f"{args.split}_old", old, before)
-        report["versus"] = side_by_side(old["summary"], report["summary"])
-        _save(args.split, report, runs)
-        _print(old)
+    if args.split == "fresh3" or args.old:
+        plain = dict(report)
+        for name, commit in VERSIONS.items():
+            before = run_old(args.split, args.seed, commit)
+            old = {**plain, "commit": commit, "summary": summarise(before),
+                   "comparison": compare(before, setting), "failures": _failures(before)}  # fmt: skip
+            _save(f"{args.split}_{name}", old, before)
+            report[f"versus_{name}"] = side_by_side(old["summary"], report["summary"])
+            _save(args.split, report, runs)
+            _print(old)
     _print(report)
 
 
@@ -149,9 +151,11 @@ def _print(report: dict[str, Any]) -> None:
         print(f"  thresholds {key:26s} {show(value)}")
     if restarted := report["comparison"].get("restart_loudest_fixed"):
         print(f"  restart loudest, fixed     {show(restarted)}")
-    for row in report.get("versus", []):
-        clear = "" if row["clear"] is None else " clear" if row["clear"] else " within noise"
-        print(f"  {row['label']:58s} {row['old']:8} -> {row['new']:8}  {row['verdict']}{clear}")
+    for name in VERSIONS:
+        print(f"\nagainst {name}")
+        for row in report.get(f"versus_{name}", []):
+            clear = "" if row["clear"] is None else " clear" if row["clear"] else " within noise"
+            print(f"  {row['label']:58s} {row['old']:8} -> {row['new']:8}  {row['verdict']}{clear}")
     for key in ("calibration", "confidence", "calibration_all", "confidence_all", "novel_by_kind"):
         print(f"\n{key}", report["summary"][key])
 

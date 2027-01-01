@@ -70,6 +70,9 @@ def run_scenario(scenario: Scenario, make: MakeResponder | None = None) -> Run:
     watcher = ThresholdWatcher()
     handled: Incident | None = None
     for tick in range(total):
+        if scenario.coincidence and tick == scenario.onset - scenario.coincidence[2]:
+            kind, listed, _ = scenario.coincidence
+            shop.harmless_change(scenario.faults[0].component, kind, listed)
         if tick == scenario.onset:
             for fault in scenario.faults:
                 shop.inject(fault.kind, fault.component, fault.severity, fault.ramp)

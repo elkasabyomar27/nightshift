@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 from nightshift.contracts import EDGES, ActionResult, Actuator
 from nightshift.responder.model import Diagnosis, Hypothesis
-from nightshift.responder.runbook import ACTIONS, CAUSES, UNKNOWN
+from nightshift.responder.runbook import ACTIONS, CAUSES, CHANGES, UNKNOWN, UNLISTED
 
 MIN_CONFIDENCE = 0.80  # that this repair is right, to run it without asking
 # Below these a proposal would be a guess, so hand over instead of asking.
@@ -59,9 +59,16 @@ class SafeActuator:
             return Verdict(False, False, ("The last change has not settled yet",))
 
         sure = repair_confidence(hypothesis, diagnosis)
-        shown = proven(hypothesis, diagnosis)
+        clues = proofs(hypothesis, diagnosis)
+        shown = bool(clues)
         if sure < (MIN_TO_ASK_WITH_PROOF if shown else MIN_TO_ASK):
             why = f"Only {sure:.0%} sure of the best repair, too little to propose it"
+            return Verdict(False, False, (why,))
+
+        top = diagnosis.top
+        stranger = top is not None and top.key == (hypothesis.component, UNKNOWN)
+        if stranger and shown and clues <= CHANGES:
+            why = "Something changed there, but the trouble looks more like an unknown fault"
             return Verdict(False, False, (why,))
 
         action = ACTIONS[cause.action]
@@ -79,6 +86,8 @@ class SafeActuator:
             )
         if not shown:
             reasons.append(f"Nothing seen so far is specific to this cause ({cause.title.lower()})")
+        elif clues <= UNLISTED:
+            reasons.append("The only telling clue is a change that is not in the change list")
         if not backed_beyond_logs(hypothesis, diagnosis):
             reasons.append("Only log text points to this cause, and logs can be forged")
         return Verdict(True, bool(reasons), tuple(reasons))
@@ -151,12 +160,17 @@ def best_repair(diagnosis: Diagnosis) -> Hypothesis | None:
 
 def proven(hypothesis: Hypothesis, diagnosis: Diagnosis) -> bool:
     """True if a telling clue was seen for this cause, or for another with the same repair."""
+    return bool(proofs(hypothesis, diagnosis))
+
+
+def proofs(hypothesis: Hypothesis, diagnosis: Diagnosis) -> frozenset[str]:
+    """The telling clues seen for this cause, or for another with the same repair."""
     seen = {e.feature for e in diagnosis.evidence if e.component == hypothesis.component}
     repair = CAUSES[hypothesis.cause].action
     same = {h.cause for h in diagnosis.hypotheses
             if h.component == hypothesis.component and h.cause in CAUSES
             and CAUSES[h.cause].action == repair and h.confidence >= 0.1}  # fmt: skip
-    return any(seen & set(CAUSES[c].proof) for c in same | {hypothesis.cause})
+    return frozenset(seen & {p for c in same | {hypothesis.cause} for p in CAUSES[c].proof})
 
 
 def telling_clues(hypothesis: Hypothesis, diagnosis: Diagnosis) -> frozenset[str]:

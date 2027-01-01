@@ -94,9 +94,9 @@ CAUSES: dict[str, Cause] = {
     for c in (
         Cause("memory_leak", "Memory leak", APPS, "restart_service", "Find the leak with a heap profile; a restart only buys time.", ("memory_growth", "log_memory")),
         Cause("slow_query", "Slow database query", ("database",), "kill_slow_query", "Add the missing index and a statement timeout.", ("log_slow_sql",)),
-        Cause("bad_deploy", "Bad deploy (errors)", APPS, "rollback_deploy", "Add a test for the failing request before releasing again.", ("recent_deploy",)),
-        Cause("slow_deploy", "Bad deploy (slow)", APPS, "rollback_deploy", "Add a latency check to the release pipeline.", ("recent_deploy",)),
-        Cause("bad_config", "Bad configuration", APPS, "revert_config", "Validate settings before they are applied.", ("recent_config", "log_config")),
+        Cause("bad_deploy", "Bad deploy (errors)", APPS, "rollback_deploy", "Add a test for the failing request before releasing again.", ("recent_deploy", "recent_unlisted_deploy")),
+        Cause("slow_deploy", "Bad deploy (slow)", APPS, "rollback_deploy", "Add a latency check to the release pipeline.", ("recent_deploy", "recent_unlisted_deploy")),
+        Cause("bad_config", "Bad configuration", APPS, "revert_config", "Validate settings before they are applied.", ("recent_config", "recent_unlisted_config", "log_config")),
         Cause("expired_certificate", "Expired certificate", SERVICES, "renew_certificate", "Automate renewal and alert 14 days ahead.", ("log_tls",)),
         Cause("disk_full", "Full disk", ("orders", "payments", "database"), "free_disk_space", "Alert on disk growth and shorten log retention.", ("disk_growth", "log_disk")),
         Cause("cache_stampede", "Cache stampede", ("cache",), "warm_cache", "Spread key expiry times and allow one rebuild per key.", ("hit_ratio_drop",)),
@@ -112,9 +112,15 @@ CAUSES: dict[str, Cause] = {
         Cause("crash_loop", "Crash loop", APPS, "replace_instances", "Read the crash dump before the evidence is gone.", ("restarts",)),
         Cause("thread_deadlock", "Deadlocked workers", APPS, "restart_service", "Take a thread dump next time, before restarting.", ("cpu_idle", "log_stuck")),
         Cause("dns_failure", "DNS failure", APPS, "flush_dns", "Monitor the resolver and add a second one.", ("cannot_reach_all", "log_dns")),
-        Cause("key_mismatch", "Signing key mismatch", ("auth",), "sync_signing_keys", "Publish new keys before they are used.", ("recent_key_rotation", "log_token")),
+        Cause("key_mismatch", "Signing key mismatch", ("auth",), "sync_signing_keys", "Publish new keys before they are used.", ("recent_key_rotation", "recent_unlisted_key", "log_token")),
     )
 }  # fmt: skip
+
+#: A service runs something that nobody wrote down. Good changes get forgotten too.
+UNLISTED = frozenset({"recent_unlisted_deploy", "recent_unlisted_config", "recent_unlisted_key"})
+
+#: All clues that say what happened to a service, not what is wrong with it.
+CHANGES = UNLISTED | {"recent_deploy", "recent_config", "recent_key_rotation"}
 
 UNKNOWN = "unknown"
 

@@ -1,20 +1,21 @@
 """Builds the practice and held-out scenarios. Fully determined by split and index.
 
-Version 1 used train, dev and heldout. Version 2 uses learn, calibrate, tune and fresh.
+Version 1 used train, dev and heldout. Version 2 used learn, calibrate, tune and fresh.
+Version 3 uses learn, calibrate, tune, stress and fresh3.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 import numpy as np
 
-from nightshift.contracts import SERVICES
+from nightshift.contracts import SERVICES, ChangeKind
 from nightshift.sim.engine import ShopSettings
-from nightshift.sim.faults import FAULTS, HARMLESS, KNOWN_KINDS
+from nightshift.sim.faults import APPS, FAULTS, HARMLESS, KNOWN_KINDS
 
-Split = Literal["train", "dev", "heldout", "learn", "calibrate", "tune", "fresh"]
+Split = Literal["train", "dev", "heldout", "learn", "calibrate", "tune", "fresh", "stress", "fresh3"]
 Group = Literal["single", "double", "harmless", "novel"]
 
 WARMUP_TICKS = 70
@@ -40,6 +41,8 @@ class Scenario:
     harmless_size: float = 0.0
     #: A known cause the responder is made to forget, so that it meets an unknown fault.
     hidden: str = ""
+    #: A harmless change on the faulty service just before the fault: (kind, listed, ticks before).
+    coincidence: tuple[ChangeKind, bool, int] | None = None
 
     @property
     def truth(self) -> list[tuple[str, str]]:
@@ -68,6 +71,7 @@ class SplitPlan:
     red_herrings: float
     unrecorded: float
     novel_kinds: tuple[str, ...] = ("clock_skew", "descriptor_exhaustion")
+    reading_loss: float = 0.04
     per_hidden: int = 0  # practice at unknown faults: this many of every known kind
 
 
@@ -105,11 +109,21 @@ PLANS: dict[Split, SplitPlan] = {
         novel_kinds=("clock_skew", "descriptor_exhaustion", "slow_storage", "connection_quota"),
     ),
 }  # fmt: skip
+# Version 3 held-out: the same ranges again, on seeds that no version has met.
+PLANS["fresh3"] = replace(PLANS["fresh"], seed=13_000_000, reading_loss=0.08)
+# Practice at the two things version 3 is about. Built by ``_stress``, not by the counts.
+PLANS["stress"] = replace(PLANS["tune"], seed=6_000_000)
+
+SILENT_KINDS = ("bad_deploy", "slow_deploy", "bad_config")
+SILENT_EACH = 40
+COINCIDENCE_EACH = 4  # for every kind of fault, kind of change, and listed or not
 
 
 def build(split: Split, seed: int | None = None) -> list[Scenario]:
     plan = PLANS[split]
     base = plan.seed if seed is None else seed
+    if split == "stress":
+        return _stress(plan, base)
     rows: list[Scenario] = []
 
     def add(
@@ -152,6 +166,42 @@ def build(split: Split, seed: int | None = None) -> list[Scenario]:
     return rows
 
 
+def _stress(plan: SplitPlan, base: int) -> list[Scenario]:
+    """Changes that left no trace but the reading, and faults that only look like a change."""
+    rows: list[Scenario] = []
+
+    def add(
+        group: Group, name: str, kind: str, hidden: str = "",
+        change: tuple[ChangeKind, bool] | None = None,
+    ) -> None:  # fmt: skip
+        index = len(rows)
+        rng = np.random.default_rng([base, index])
+        settings = _settings(plan, rng, base + index)
+        faults = _faults(plan, rng, (kind,))
+        while change and faults[0].component not in APPS:
+            faults = _faults(plan, rng, (kind,))
+        onset = WARMUP_TICKS + int(rng.integers(0, 60))
+        if change is None:
+            settings = replace(settings, telltale=0.0, unrecorded=1.0)
+        before = (*change, int(rng.integers(0, 9))) if change else None
+        name = f"stress-{index:03d}-{name}"
+        rows.append(Scenario(name, group, settings, onset, faults, hidden=hidden, coincidence=before))
+
+    for kind in SILENT_KINDS:
+        for _ in range(SILENT_EACH):
+            add("single", f"silent-{kind}", kind)
+    strangers = [k for k in KNOWN_KINDS if k not in SILENT_KINDS and set(FAULTS[k].targets) & set(APPS)]
+    changes: tuple[tuple[ChangeKind, bool], ...] = (
+        ("deploy", True), ("deploy", False), ("config", True), ("config", False),
+    )  # fmt: skip
+    for kind in strangers:
+        for change in changes:
+            for _ in range(COINCIDENCE_EACH):
+                name = f"hidden-{kind}-{change[0]}-{'listed' if change[1] else 'unlisted'}"
+                add("novel", name, kind, hidden=kind, change=change)
+    return rows
+
+
 def _settings(plan: SplitPlan, rng: np.random.Generator, seed: int) -> ShopSettings:
     quiet = tuple(s for s in SERVICES if rng.random() < plan.quiet_chance / 2)
     return ShopSettings(
@@ -167,6 +217,7 @@ def _settings(plan: SplitPlan, rng: np.random.Generator, seed: int) -> ShopSetti
         telltale=plan.telltale,
         red_herrings=plan.red_herrings,
         unrecorded=plan.unrecorded,
+        reading_loss=plan.reading_loss,
     )
 
 

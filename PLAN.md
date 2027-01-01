@@ -188,3 +188,22 @@ repair after another, and that habit ran the useless fixes on unknown faults.
   unasked nor approved.
 - Time to first diagnosis and confidence are changed only if `tune` shows a gain that does not cost
   any of the above.
+
+## What practice showed, written before the freeze
+
+- The new evidence alone broke the first rule: approved useless fixes on `stress` rose from 5 to 12
+  of 192. Most came from asking about a recent change while "unknown" was ahead. So when "unknown"
+  on the same service fits better, a change alone, listed or not, is no longer a reason to ask. That
+  brought it to 4 of 192, and 1 unasked against 2. On `tune` both stay at 0 of 126. The cost there:
+  2 of 352 known faults fewer are fixed than without this rule.
+- Silent, unlisted changes fixed on `stress`: 114 of 120, where version 2 fixed 36. `stress` is the
+  easy case for this, as the responder was worked on while looking at it.
+- Speed: two shorter waits were tried, 80 seconds instead of 120, and stopping once the ranking
+  stands still. Each saved 10 seconds for the slowest tenth on `tune` and lost one silent bad
+  setting on `stress`. Neither was kept.
+- Confidence: retraining left the gap on known faults about the same (4.1 to 4.5 points on `tune`).
+  Nothing was set by hand to improve it.
+- One older test got a new setup. "It says so when it cannot tell" used a silent, unlisted bad
+  setting as its example of a tie. That is the case version 3 solves, so it now uses two unlisted
+  changes at once. If the service's own report is lost as well, version 3 no longer calls it a tie.
+  It says "unknown", because most changes do leave a report, and hands over.

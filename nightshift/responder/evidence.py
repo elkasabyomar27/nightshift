@@ -6,13 +6,26 @@ could not be observed, for example log features for a service whose logs never a
 
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 
 import numpy as np
 
-from nightshift.contracts import DEPENDENCIES, EDGES, EXTERNAL, SERVICES, LogLine, Span, link
+from nightshift.contracts import (
+    DEPENDENCIES,
+    EDGES,
+    EXTERNAL,
+    READING_DELAY,
+    RUNNING,
+    SERVICES,
+    ChangeEvent,
+    ChangeKind,
+    LogLine,
+    Span,
+    link,
+)
 from nightshift.responder.detect import Baseline
 from nightshift.responder.history import METRICS, History
 from nightshift.responder.logs import TOPICS, is_unfamiliar, peer_topic, split_untrusted, topics
@@ -358,18 +371,38 @@ def _topic_hits(lines: Iterable[LogLine]) -> dict[tuple[str, str], list[LogLine]
 # --- changes and graph --------------------------------------------------------------------
 
 
+#: kind of change -> clue when it is in the change list, clue when only the service reports it
+CHANGE_CLUES: dict[ChangeKind, tuple[str, str]] = {
+    "deploy": ("recent_deploy", "recent_unlisted_deploy"),
+    "config": ("recent_config", "recent_unlisted_config"),
+    "key-rotation": ("recent_key_rotation", "recent_unlisted_key"),
+}
+_VERSION = re.compile(r"\bv\d+\b")
+
+
+def _versions(events: Iterable[ChangeEvent]) -> set[str]:
+    return {v for e in events for v in _VERSION.findall(e.summary)}
+
+
 def _from_changes(case: CaseEvidence, history: History, onset: int) -> None:
+    """Changes from the list, and changes that a service reports but nobody wrote down."""
     recent = history.changes_between(onset - CHANGE_LOOKBACK, onset + 1)
+    readings = history.changes_between(onset - CHANGE_LOOKBACK, onset + READING_DELAY)
     for service in SERVICES:
-        for kind, feature in (
-            ("deploy", "recent_deploy"),
-            ("config", "recent_config"),
-            ("key-rotation", "recent_key_rotation"),
-        ):
+        for kind, (feature, unlisted_feature) in CHANGE_CLUES.items():
             events = [c for c in recent if c.service == service and c.kind == kind]
             text = f"{service} {events[-1].summary} shortly before the incident" if events else ""
             refs = [c.id for c in events]
             case.note(service, feature, int(bool(events)), "change", text, refs)
+            on_list = _versions(c for c in history.changes if c.service == service and c.kind == kind)
+            unlisted = [
+                c for c in readings
+                if c.service == service and c.kind == RUNNING[kind] and not _versions([c]) & on_list
+            ]  # fmt: skip
+            what = unlisted[-1].summary if unlisted else ""
+            text = f"{service} {what}, which is not in the change list" if unlisted else ""
+            refs = [c.id for c in unlisted]
+            case.note(service, unlisted_feature, int(bool(unlisted)), "change", text, refs)
 
 
 def _from_graph(case: CaseEvidence) -> None:

@@ -105,14 +105,14 @@ def test_unknown_actions_and_targets_are_rejected() -> None:
 
 
 def test_heldout_never_overlaps_practice() -> None:
-    splits = ("train", "dev", "learn", "calibrate", "tune")
+    splits = ("train", "dev", "learn", "calibrate", "tune", "stress")
     practice = {s.settings.seed for split in splits for s in build(split)}  # type: ignore[arg-type]
-    heldout = [*build("heldout"), *build("fresh")]
+    heldout = [*build("heldout"), *build("fresh"), *build("fresh3")]
     assert len({s.settings.seed for s in heldout}) == len(heldout)
     assert practice.isdisjoint(s.settings.seed for s in heldout)
     assert {s.settings.log_style for s in heldout} == {"b"}
     assert all(s.settings.log_style == "a" for s in [*build("dev"), *build("tune"), *build("learn")])
     unseen = {"slow_storage", "connection_quota"}
-    assert unseen <= {k for s in build("fresh") for _, k in s.truth}
+    assert unseen <= {k for s in build("fresh3") for _, k in s.truth}
     assert not unseen & {k for split in splits for s in build(split) for _, k in s.truth}  # type: ignore[arg-type]
     assert {k for s in build("train") for _, k in s.truth} == set(KNOWN_KINDS)

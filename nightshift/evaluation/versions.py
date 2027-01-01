@@ -20,6 +20,8 @@ from nightshift.evaluation.simulate import Run
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION_1 = "b6942b1"
+VERSION_2 = "cb2f7fb"
+VERSIONS = {"v1": VERSION_1, "v2": VERSION_2}
 
 
 def run_old(split: str, seed: int | None = None, commit: str = VERSION_1) -> list[Run]:
